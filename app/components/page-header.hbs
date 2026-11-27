@@ -23,5 +23,12 @@
       {{yield to="subtitle"}}
     </AuHeading>
   {{/if}}
-
+  {{#if @historyPage}}
+    <PageLastEdited
+      @page={{@historyPage}}
+      @organization={{@historyOrganization}}
+      @record={{@historyRecord}}
+      @date={{@historyDate}}
+    />
+  {{/if}}
 </header>

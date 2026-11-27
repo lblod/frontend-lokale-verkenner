@@ -15,7 +15,11 @@ import { isNameChangeType } from 'frontend-organization-portal/models/change-eve
 <template>
   <div class="au-c-body-container au-c-body-container--scroll">
     <div class="au-o-box au-o-flow au-o-flow--large">
-      <PageHeader>
+      <PageHeader
+        @historyPage="change-event"
+        @historyOrganization={{@model.organization.id}}
+        @historyRecord={{@model.changeEvent.id}}
+      >
         <:title>
           Veranderingsgebeurtenis:
           {{@model.changeEvent.type.label}}

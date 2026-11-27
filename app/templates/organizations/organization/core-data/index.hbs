@@ -1,6 +1,10 @@
 <div class="au-c-body-container au-c-body-container--scroll">
   <div class="au-o-box au-o-flow au-o-flow--large">
-    <PageHeader>
+    <PageHeader
+      @historyPage="core-data"
+      @historyOrganization={{@model.organization.id}}
+      @historyDate={{unless this.showAbbData @model.kboOrganization.modified}}
+    >
       <:title>Kerngegevens</:title>
       <:subtitle>{{@model.organization.abbName}}
         ({{@model.organization.classification.label}})
@@ -26,10 +30,6 @@
           {{/unless}}
         {{else if @model.kboOrganization.modified}}
           <div class="au-u-text-right">
-            <AuPill @icon="clock-rewind">
-              Laatst Gewijzigd op
-              {{date-format @model.kboOrganization.modified}}
-            </AuPill>
             <ReportWrongData />
           </div>
         {{/if}}
