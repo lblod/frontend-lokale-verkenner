@@ -9,6 +9,7 @@ import PageHeader from 'frontend-organization-portal/components/page-header';
 import ReportWrongData from 'frontend-organization-portal/components/report-wrong-data';
 import SecuredArea from 'frontend-organization-portal/components/secured-area';
 import isAdditionalQualificationChangeEvent from 'frontend-organization-portal/helpers/is-additional-qualification-change-event';
+import { array } from '@ember/helper';
 import dateFormat from 'frontend-organization-portal/helpers/date-format';
 import { isNameChangeType } from 'frontend-organization-portal/models/change-event-type';
 
@@ -18,7 +19,12 @@ import { isNameChangeType } from 'frontend-organization-portal/models/change-eve
       <PageHeader
         @historyPage="change-event"
         @historyOrganization={{@model.organization.id}}
-        @historyRecord={{@model.changeEvent.id}}
+        @historyRecordIds={{array
+          @model.changeEvent.id
+          @model.currentChangeEventResult.id
+          @model.changeEvent.decision.id
+          @model.changeEvent.decision.hasDecisionActivity.id
+        }}
       >
         <:title>
           Veranderingsgebeurtenis:

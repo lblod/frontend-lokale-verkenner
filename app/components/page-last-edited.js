@@ -2,40 +2,73 @@ import Component from '@glimmer/component';
 import { service } from '@ember/service';
 import { restartableTask } from 'ember-concurrency';
 import { trackedTask } from 'reactiveweb/ember-concurrency';
+import { getLastEdited } from 'frontend-organization-portal/utils/get-last-edited';
+
+const siteChanges = ['site', 'organization-core-data', 'new-organisation'];
+const eventChanges = ['change-event', 'change-event-edit', 'new-organisation'];
+const pages = {
+  'core-data': {
+    aggregates: ['organization-core-data', 'new-organisation'],
+    detailAggregates: ['site', 'change-event', 'change-event-edit'],
+  },
+  sites: {
+    aggregates: ['site'],
+    detailAggregates: ['organization-core-data', 'new-organisation'],
+    recordTypes: ['sites', 'addresses', 'contact-points'],
+  },
+  site: { detailAggregates: siteChanges },
+  'change-events': { aggregates: eventChanges },
+  'change-event': { detailAggregates: eventChanges },
+  'related-organizations': { aggregates: ['related-organizations'] },
+};
+
+const historyRole =
+  /^(?:ABBOrganisatiePortaal(?:Gebruiker|Erediensten)-)?(?:editeerder|valideerder)$/;
 
 export default class PageLastEditedComponent extends Component {
   @service session;
+  @service role;
+  @service changeRequests;
+
+  get canSeeHistory() {
+    if (!this.session.isAuthenticated) return false;
+    const role = this.role.activeRole;
+    return (
+      historyRole.test(role ?? '') ||
+      (this.session.isMockLoginSession && role === 'Gebruiker')
+    );
+  }
 
   loadHistory = restartableTask(
-    async (authenticated, page, organization, record) => {
-      if (!authenticated || !organization) return null;
-
-      const params = new URLSearchParams({ page, organization });
-      if (record) params.set('record', record);
+    async (allowed, page, organization, recordIds, date) => {
+      if (!allowed || !organization) return null;
+      if (date) return { date };
 
       try {
-        const response = await fetch(`/page-edit-history?${params}`, {
-          headers: { Accept: 'application/json' },
-        });
-        return response.ok ? await response.json() : null;
+        return {
+          date: await getLastEdited(this.changeRequests, {
+            ...pages[page],
+            organization,
+            recordIds,
+          }),
+        };
       } catch {
-        return null;
+        return { date: null };
       }
     },
   );
 
   history = trackedTask(this, this.loadHistory, () => [
-    this.session.isAuthenticated,
+    this.canSeeHistory,
     this.args.page,
     this.args.organization,
-    this.args.record,
+    this.args.recordIds,
+    this.args.date,
   ]);
 
   get result() {
-    return this.history.isFinished ? this.history.value : null;
-  }
-
-  get date() {
-    return this.args.date ?? this.result?.date;
+    return this.canSeeHistory && this.history.isFinished
+      ? this.history.value
+      : null;
   }
 }

@@ -3,6 +3,13 @@
     <PageHeader
       @historyPage="core-data"
       @historyOrganization={{@model.organization.id}}
+      @historyRecordIds={{array
+        @model.organization.id
+        @model.organization.primarySite.id
+        @model.organization.primarySite.address.id
+        @model.primaryContact.id
+        @model.secondaryContact.id
+      }}
       @historyDate={{unless this.showAbbData @model.kboOrganization.modified}}
     >
       <:title>Kerngegevens</:title>

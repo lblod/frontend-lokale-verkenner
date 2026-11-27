@@ -3,7 +3,12 @@
     <PageHeader
       @historyPage="site"
       @historyOrganization={{@model.organization.id}}
-      @historyRecord={{@model.site.id}}
+      @historyRecordIds={{array
+        @model.site.id
+        @model.site.address.id
+        @model.primaryContact.id
+        @model.secondaryContact.id
+      }}
     >
       <:title>Vestiging: {{@model.site.address.fullAddress}}</:title>
       <:subtitle>{{@model.organization.abbName}}</:subtitle>

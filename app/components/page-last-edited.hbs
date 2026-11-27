@@ -1,9 +1,9 @@
 {{#if this.result}}
   <div class="au-u-margin-top-tiny" data-test-page-last-edited>
     <AuPill @icon="clock-rewind">
-      {{#if this.date}}
-        Laatst bewerkt op
-        {{date-format this.date}}
+      {{#if this.result.date}}
+        Laatst bewerkt:
+        {{date-time-format this.result.date}}
       {{else}}
         Datum laatste bewerking onbekend
       {{/if}}
