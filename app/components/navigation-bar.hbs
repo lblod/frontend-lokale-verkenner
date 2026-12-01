@@ -25,6 +25,14 @@
               @route={{breadcrumb.data.route}}
               @model={{breadcrumb.data.model}}
               @models={{breadcrumb.data.models}}
+              @icon={{if
+                (and
+                  (eq breadcrumb.data.route "organizations")
+                  this.isOrganizationDetailRoute
+                )
+                "arrow-left"
+              }}
+              @iconAlignment="left"
             >
               {{breadcrumb.title}}
             </AuLink>
