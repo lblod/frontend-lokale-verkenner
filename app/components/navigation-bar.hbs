@@ -9,11 +9,13 @@
           </a>
         </li>
       {{/if}}
-      <li class="au-c-list-horizontal__item">
-        <AuLink @route="index" @icon="arrow-left" @iconAlignment="left">
-          Overzicht
-        </AuLink>
-      </li>
+      {{#unless this.isOrganizationDetailRoute}}
+        <li class="au-c-list-horizontal__item">
+          <AuLink @route="index" @icon="arrow-left" @iconAlignment="left">
+            Overzicht
+          </AuLink>
+        </li>
+      {{/unless}}
       {{#each (breadcrumbs) as |breadcrumb|}}
         <li class="au-c-list-horizontal__item">
           {{#if (is-last breadcrumb (breadcrumbs))}}
