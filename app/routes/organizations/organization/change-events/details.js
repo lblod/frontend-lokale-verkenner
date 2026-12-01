@@ -18,6 +18,7 @@ export default class OrganizationsOrganizationChangeEventsDetailsRoute extends R
         include: [
           'type',
           'decision',
+          'missing-decision-link-reason',
           'original-organizations',
           'resulting-organizations',
           'results.resulting-organization',

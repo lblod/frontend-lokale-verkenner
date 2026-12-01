@@ -5,6 +5,7 @@ import { authenticateSession } from 'ember-simple-auth/test-support';
 import { setupApplicationTest } from 'frontend-organization-portal/tests/helpers';
 import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
 import { CHANGE_EVENT_TYPE } from 'frontend-organization-portal/models/change-event-type';
+import { DECISION_LINK_REASON } from 'frontend-organization-portal/constants/decision-link-reasons';
 
 function jsonResponse(status, body) {
   return new Response(JSON.stringify(body), {
@@ -82,6 +83,19 @@ function typeResource(id) {
   return { type: 'change-event-types', id, attributes: { label: TYPES[id] } };
 }
 
+const DECISION_LINK_REASONS = [
+  {
+    type: 'concept',
+    id: DECISION_LINK_REASON.UNKNOWN,
+    attributes: { label: 'Link niet gekend' },
+  },
+  {
+    type: 'concept',
+    id: DECISION_LINK_REASON.NONE,
+    attributes: { label: 'Geen link beschikbaar' },
+  },
+];
+
 function optionTexts() {
   return [...document.querySelectorAll('.ember-power-select-option')].map(
     (option) => option.textContent.trim(),
@@ -138,7 +152,13 @@ module('Acceptance | veranderingsgebeurtenis aanvragen', function (hooks) {
     sinon
       .stub(adapter, 'findMany')
       .resolves({ data: [structuredClone(QUALIFICATION)] });
-    sinon.stub(adapter, 'query').resolves({ data: [] });
+    sinon
+      .stub(adapter, 'query')
+      .callsFake(async (store, schema) =>
+        schema.modelName === 'concept'
+          ? { data: structuredClone(DECISION_LINK_REASONS) }
+          : { data: [] },
+      );
     sinon
       .stub(adapter, 'findAll')
       .callsFake(async (store, schema) =>
@@ -274,9 +294,9 @@ module('Acceptance | veranderingsgebeurtenis aanvragen', function (hooks) {
   }
 
   /**
-   * The besluit the page hands to the change-request service on submit.
+   * The records the page hands to the change-request service on submit.
    */
-  async function submitDecision(assert, context) {
+  async function submitRecords(assert, context) {
     const service = context.owner.lookup('service:change-requests');
     const submit = sinon.stub(service, 'submit').resolves({
       get: () => ({ id: 'new-org' }),
@@ -285,11 +305,14 @@ module('Acceptance | veranderingsgebeurtenis aanvragen', function (hooks) {
     await click('[data-test-submit-request]');
     assert.true(submit.calledOnce, 'the request is sent');
     const records = submit.firstCall.args[2];
-    const decisions = records.filter(
-      (record) => record.constructor.modelName === 'decision',
-    );
-    assert.strictEqual(decisions.length, 1, 'one besluit in the request');
-    return decisions[0];
+    return {
+      decision: records.find(
+        (record) => record.constructor.modelName === 'decision',
+      ),
+      changeEvent: records.find(
+        (record) => record.constructor.modelName === 'change-event',
+      ),
+    };
   }
 
   test('the besluit asks whether a link is available, with three options', async function (assert) {
@@ -343,7 +366,7 @@ module('Acceptance | veranderingsgebeurtenis aanvragen', function (hooks) {
       .doesNotExist('the link row is gone');
   });
 
-  test('a besluit with a text only is saved without links', async function (assert) {
+  test('a besluit with a text only is saved on the change event, without a besluit', async function (assert) {
     await fillOprichting(this.owner);
 
     await click('#decision-links-yes-text');
@@ -351,17 +374,21 @@ module('Acceptance | veranderingsgebeurtenis aanvragen', function (hooks) {
       '#decision-links-text-input',
       'Besluit van de gemeenteraad van 1 oktober 2026',
     );
-    const decision = await submitDecision(assert, this);
+    const { decision, changeEvent } = await submitRecords(assert, this);
 
+    assert.notOk(decision, 'no besluit without a link or a date');
     assert.strictEqual(
-      decision.description,
+      changeEvent.missingDecisionLinkReason?.id,
+      DECISION_LINK_REASON.UNKNOWN,
+      'the reason says the link is not known',
+    );
+    assert.strictEqual(
+      changeEvent.note,
       'Besluit van de gemeenteraad van 1 oktober 2026',
     );
-    assert.deepEqual(decision.documentLinks, [], 'no links are saved');
-    assert.notOk(decision.geenLinkBeschikbaar, 'no no-link message');
   });
 
-  test('a besluit that says no link is available is saved with its message', async function (assert) {
+  test('a besluit that says no link is available is saved on the change event, without a besluit', async function (assert) {
     await fillOprichting(this.owner);
 
     await click('#decision-links-no');
@@ -369,13 +396,17 @@ module('Acceptance | veranderingsgebeurtenis aanvragen', function (hooks) {
       '#decision-links-none-input',
       'Het besluit is niet online beschikbaar.',
     );
-    const decision = await submitDecision(assert, this);
+    const { decision, changeEvent } = await submitRecords(assert, this);
 
+    assert.notOk(decision, 'no besluit without a link or a date');
     assert.strictEqual(
-      decision.geenLinkBeschikbaar,
+      changeEvent.missingDecisionLinkReason?.id,
+      DECISION_LINK_REASON.NONE,
+      'the reason says no link is available',
+    );
+    assert.strictEqual(
+      changeEvent.note,
       'Het besluit is niet online beschikbaar.',
     );
-    assert.deepEqual(decision.documentLinks, [], 'no links are saved');
-    assert.notOk(decision.description, 'no text');
   });
 });

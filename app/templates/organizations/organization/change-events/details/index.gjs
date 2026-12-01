@@ -85,22 +85,22 @@ import { isNameChangeType } from 'frontend-organization-portal/models/change-eve
                     </Item>
                   {{/if}}
                 {{/let}}
-                {{#if @model.changeEvent.decision.description}}
-                  <Item>
-                    <:label>Beschrijving van het besluit</:label>
-                    <:content>
-                      {{@model.changeEvent.decision.description}}
-                    </:content>
-                  </Item>
-                {{/if}}
-                {{#if @model.changeEvent.decision.geenLinkBeschikbaar}}
-                  <Item>
-                    <:label>Geen link beschikbaar</:label>
-                    <:content>
-                      {{@model.changeEvent.decision.geenLinkBeschikbaar}}
-                    </:content>
-                  </Item>
-                {{/if}}
+              {{/if}}
+              {{#if @model.changeEvent.missingDecisionLinkReason}}
+                <Item>
+                  <:label>Reden ontbrekende besluitlink</:label>
+                  <:content>
+                    {{@model.changeEvent.missingDecisionLinkReason.label}}
+                  </:content>
+                </Item>
+              {{/if}}
+              {{#if @model.changeEvent.note}}
+                <Item>
+                  <:label>Meer uitleg</:label>
+                  <:content>
+                    {{@model.changeEvent.note}}
+                  </:content>
+                </Item>
               {{/if}}
               {{#if @model.changeEvent.isWerkingsgebiedChangeEvent}}
                 {{! Old change events didn't persist this value }}

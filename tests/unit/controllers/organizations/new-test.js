@@ -14,6 +14,7 @@ import { ID_NAME } from 'frontend-organization-portal/models/identifier';
 import { ORGANIZATION_STATUS } from 'frontend-organization-portal/models/organization-status-code';
 import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
 import { CHANGE_EVENT_TYPE } from 'frontend-organization-portal/models/change-event-type';
+import { DECISION_LINK_REASON } from 'frontend-organization-portal/constants/decision-link-reasons';
 
 const AGB_URI = `http://data.vlaanderen.be/id/concept/BestuurseenheidClassificatieCode/${CLASSIFICATION.AGB.id}`;
 const REQUEST_ID = '25e29be4-7c4e-4044-9357-2196fa23a17e';
@@ -72,6 +73,8 @@ module('Unit | Controller | organizations/new', function (hooks) {
       oprichting,
       theme,
       qualification,
+      unknownReason,
+      noLinkReason,
     ] = store.push({
       data: [
         {
@@ -100,6 +103,16 @@ module('Unit | Controller | organizations/new', function (hooks) {
           type: 'additional-qualification-code',
           id: 'qualification-1',
           attributes: { label: 'Erkend' },
+        },
+        {
+          type: 'concept',
+          id: DECISION_LINK_REASON.UNKNOWN,
+          attributes: { label: 'Link niet gekend' },
+        },
+        {
+          type: 'concept',
+          id: DECISION_LINK_REASON.NONE,
+          attributes: { label: 'Geen link beschikbaar' },
         },
       ],
     });
@@ -163,7 +176,12 @@ module('Unit | Controller | organizations/new', function (hooks) {
       decision,
     };
     controller.set('model', model);
-    return { organization, ...model };
+    return {
+      organization,
+      ...model,
+      unknownReason,
+      noLinkReason,
+    };
   }
 
   test('it offers the classifications the service allows and names the button after who submits', function (assert) {
@@ -506,71 +524,89 @@ module('Unit | Controller | organizations/new', function (hooks) {
     assert.strictEqual(await form.changeEvent.decision, null);
   });
 
-  test('a besluit with a text only is submitted with the text and without links', async function (assert) {
+  test('a besluit whose link is not known carries the reason and the explanation on the change event, without a besluit', async function (assert) {
     const { controller } = this;
     const form = setupForm(this.store, controller);
     form.decision.documentLinks = [];
-    form.decision.description =
-      'Besluit van de gemeenteraad van 1 oktober 2026';
+    form.changeEvent.missingDecisionLinkReason = form.unknownReason;
+    form.changeEvent.note =
+      '  Besluit van de gemeenteraad van 1 oktober 2026  ';
     this.submit.rejects(new ChangeRequestError('Nee.', { status: 403 }));
 
     await controller.submitRequestTask.perform({ preventDefault() {} });
 
     assert.false(controller.hasValidationErrors);
     const records = this.submit.firstCall.args[2];
-    assert.true(
+    assert.notOk(
       records.some((record) => record.constructor.modelName === 'decision'),
-      'the besluit is part of the request',
+      'no besluit without a link or a date',
     );
-    assert.strictEqual(await form.changeEvent.decision, form.decision);
-    const decision = records.find(
-      (record) => record.constructor.modelName === 'decision',
+    const changeEvent = records.find(
+      (record) => record.constructor.modelName === 'change-event',
     );
     assert.strictEqual(
-      decision.description,
-      'Besluit van de gemeenteraad van 1 oktober 2026',
+      changeEvent.missingDecisionLinkReason,
+      form.unknownReason,
+      'the reason is stored on the change event',
     );
-    assert.deepEqual(decision.documentLinks, [], 'no links');
-    assert.notOk(decision.geenLinkBeschikbaar, 'no no-link message');
+    assert.strictEqual(
+      changeEvent.note,
+      'Besluit van de gemeenteraad van 1 oktober 2026',
+      'the explanation, trimmed',
+    );
   });
 
-  test('a besluit that says no link is available is submitted with its message and neither links nor text', async function (assert) {
+  test('a besluit with no link available carries the reason and the explanation on the change event, without a besluit', async function (assert) {
     const { controller } = this;
     const form = setupForm(this.store, controller);
     form.decision.documentLinks = [];
-    form.decision.geenLinkBeschikbaar =
-      'Het besluit is niet online beschikbaar.';
+    form.changeEvent.missingDecisionLinkReason = form.noLinkReason;
+    form.changeEvent.note = 'Het besluit is niet online beschikbaar.';
     this.submit.rejects(new ChangeRequestError('Nee.', { status: 403 }));
 
     await controller.submitRequestTask.perform({ preventDefault() {} });
 
     assert.false(controller.hasValidationErrors);
-    const decision = this.submit.firstCall.args[2].find(
-      (record) => record.constructor.modelName === 'decision',
+    const records = this.submit.firstCall.args[2];
+    assert.notOk(
+      records.some((record) => record.constructor.modelName === 'decision'),
+      'no besluit without a link or a date',
+    );
+    const changeEvent = records.find(
+      (record) => record.constructor.modelName === 'change-event',
     );
     assert.strictEqual(
-      decision.geenLinkBeschikbaar,
+      changeEvent.missingDecisionLinkReason,
+      form.noLinkReason,
+      'the reason is stored on the change event',
+    );
+    assert.strictEqual(
+      changeEvent.note,
       'Het besluit is niet online beschikbaar.',
     );
-    assert.deepEqual(decision.documentLinks, [], 'no links');
-    assert.notOk(decision.description, 'no text');
   });
 
-  test('a besluit with links only carries neither a text nor a no-link message', async function (assert) {
+  test('a besluit with links keeps the reason and the explanation off the change event', async function (assert) {
     const { controller } = this;
-    setupForm(this.store, controller);
+    const form = setupForm(this.store, controller);
+    form.changeEvent.note = '   ';
     this.submit.rejects(new ChangeRequestError('Nee.', { status: 403 }));
 
     await controller.submitRequestTask.perform({ preventDefault() {} });
 
-    const decision = this.submit.firstCall.args[2].find(
+    const records = this.submit.firstCall.args[2];
+    const decision = records.find(
       (record) => record.constructor.modelName === 'decision',
     );
     assert.deepEqual(decision.documentLinks, [
       'https://aalst.be/besluiten/2026/123',
     ]);
-    assert.notOk(decision.description, 'no text');
-    assert.notOk(decision.geenLinkBeschikbaar, 'no no-link message');
+    assert.notOk(form.changeEvent.missingDecisionLinkReason, 'no reason');
+    assert.strictEqual(
+      form.changeEvent.note,
+      null,
+      'an empty explanation is no explanation',
+    );
   });
 
   test('an untouched besluit is left out of the request, as before', async function (assert) {
@@ -587,6 +623,10 @@ module('Unit | Controller | organizations/new', function (hooks) {
         (record) => record.constructor.modelName === 'decision',
       ),
       'no besluit in the request',
+    );
+    assert.notOk(
+      form.changeEvent.missingDecisionLinkReason,
+      'no reason on the change event',
     );
   });
 

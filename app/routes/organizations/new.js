@@ -1,12 +1,13 @@
 import Route from '@ember/routing/route';
 import { service } from '@ember/service';
-import { findRecord } from '@warp-drive/legacy/compat/builders';
+import { findRecord, query } from '@warp-drive/legacy/compat/builders';
 import {
   createPrimaryContact,
   createSecondaryContact,
 } from 'frontend-organization-portal/models/contact-point';
 import { ID_NAME } from 'frontend-organization-portal/models/identifier';
 import { CHANGE_EVENT_TYPE } from 'frontend-organization-portal/models/change-event-type';
+import { DECISION_LINK_REASON_SCHEME_ID } from 'frontend-organization-portal/constants/decision-link-reasons';
 
 /**
  * The form that requests a new organisation. It opens for who may request
@@ -62,6 +63,13 @@ export default class OrganizationsNewRoute extends Route {
       description: 'Oprichting',
       decision,
     });
+    const { content: decisionLinkReasons } = await this.store.request(
+      query('concept', {
+        'filter[in-scheme][:id:]': DECISION_LINK_REASON_SCHEME_ID,
+        'page[size]': 10,
+        sort: 'label',
+      }),
+    );
 
     return {
       primarySite: this.store.createRecord('site'),
@@ -76,6 +84,7 @@ export default class OrganizationsNewRoute extends Route {
       structuredIdentifierSharepoint,
       changeEvent,
       decision,
+      decisionLinkReasons,
     };
   }
 

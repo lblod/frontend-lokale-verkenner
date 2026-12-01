@@ -2,6 +2,7 @@ import { module, test } from 'qunit';
 import sinon from 'sinon';
 import { setupTest } from 'frontend-organization-portal/tests/helpers';
 import NewRoute from 'frontend-organization-portal/routes/organizations/organization/change-events/new';
+import { DECISION_LINK_REASON } from 'frontend-organization-portal/constants/decision-link-reasons';
 
 module(
   'Unit | Route | organizations/organization/change-events/new',
@@ -63,6 +64,20 @@ module(
           { type: 'additional-qualification-codes', id: 'qualification-1' },
         ],
       });
+      sinon.stub(adapter, 'query').resolves({
+        data: [
+          {
+            type: 'concept',
+            id: DECISION_LINK_REASON.UNKNOWN,
+            attributes: { label: 'Link niet gekend' },
+          },
+          {
+            type: 'concept',
+            id: DECISION_LINK_REASON.NONE,
+            attributes: { label: 'Geen link beschikbaar' },
+          },
+        ],
+      });
 
       const model = await route.model();
 
@@ -87,6 +102,11 @@ module(
       );
       assert.strictEqual(model.organization, organization);
       assert.true(model.changeEvent.isNew);
+      assert.deepEqual(
+        model.decisionLinkReasons.map(({ id }) => id),
+        [DECISION_LINK_REASON.UNKNOWN, DECISION_LINK_REASON.NONE],
+        'the reasons a besluit link is missing are loaded',
+      );
     });
   },
 );

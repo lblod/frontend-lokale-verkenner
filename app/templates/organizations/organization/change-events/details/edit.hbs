@@ -102,6 +102,8 @@
                 <:content>
                   <ChangeEvents::DecisionDocumentLinks
                     @decision={{@model.decision}}
+                    @changeEvent={{@model.changeEvent}}
+                    @reasons={{@model.decisionLinkReasons}}
                     @errors={{@model.decision.error.documentLinks}}
                   />
                 </:content>

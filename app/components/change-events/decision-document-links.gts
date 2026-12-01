@@ -10,32 +10,37 @@ import Component from '@glimmer/component';
 import type Owner from '@ember/owner';
 import { tracked } from '@glimmer/tracking';
 import TrimInput from 'frontend-organization-portal/components/trim-input';
+import { DECISION_LINK_REASON } from 'frontend-organization-portal/constants/decision-link-reasons';
+import type Concept from 'frontend-organization-portal/models/concept';
 
 type Choice = 'links' | 'text' | 'none';
 
+interface ChangeEvent {
+  note?: string | null;
+  missingDecisionLinkReason?: Concept | null;
+}
+
 interface Decision {
   documentLinks: string[];
-  description?: string | null;
-  geenLinkBeschikbaar?: string | null;
   removeError: (propName: string) => void;
-  error?: {
-    description?: { message: string };
-    geenLinkBeschikbaar?: { message: string };
-  } & Record<string, { message: string }>;
 }
 
 interface Signature {
   Args: {
     decision: Decision;
+    changeEvent: ChangeEvent;
+    reasons: Concept[];
     errors?: Array<{ message: string }>;
   };
 }
 
 /**
  * The links to the besluit: one or more links, a text when the link is not
- * known, or a message saying no link is available. One value per option:
- * links live in `documentLinks`, the text in `description` and the message in
- * `geenLinkBeschikbaar`; picking an option clears the values of the others.
+ * known, or a message saying no link is available. The answer lives on the
+ * change event: the picked reason in `missingDecisionLinkReason` and the
+ * explanation in `note`, whichever of the two text options was picked. Links
+ * stay on the besluit in `documentLinks`; picking an option clears the values
+ * of the others.
  */
 export default class DecisionDocumentLinks extends Component<Signature> {
   @tracked choice?: Choice;
@@ -47,12 +52,13 @@ export default class DecisionDocumentLinks extends Component<Signature> {
   constructor(owner: Owner, args: Signature['Args']) {
     super(owner, args);
 
-    if (this.args.decision.documentLinks?.some((link) => link)) {
-      this.choice = 'links';
-    } else if (this.args.decision.description) {
+    const reasonId = args.changeEvent.missingDecisionLinkReason?.id;
+    if (reasonId === DECISION_LINK_REASON.UNKNOWN) {
       this.choice = 'text';
-    } else if (this.args.decision.geenLinkBeschikbaar) {
+    } else if (reasonId === DECISION_LINK_REASON.NONE) {
       this.choice = 'none';
+    } else if (args.decision.documentLinks?.some((link) => link)) {
+      this.choice = 'links';
     }
   }
 
@@ -72,34 +78,24 @@ export default class DecisionDocumentLinks extends Component<Signature> {
   handleChoiceChange(value?: string) {
     this.choice = value as Choice | undefined;
 
-    const { decision } = this.args;
+    const { decision, changeEvent } = this.args;
     if (this.choice !== 'links') {
       this.links = [];
       decision.documentLinks = [];
       decision.removeError('documentLinks');
     }
-    if (this.choice !== 'text') {
-      decision.description = null;
-      decision.removeError('description');
-    }
-    if (this.choice !== 'none') {
-      decision.geenLinkBeschikbaar = null;
-      decision.removeError('geenLinkBeschikbaar');
+
+    if (!this.choice || this.choice === 'links') {
+      changeEvent.missingDecisionLinkReason = null;
+      changeEvent.note = null;
+    } else {
+      changeEvent.missingDecisionLinkReason = this.#reasonFor(this.choice);
     }
   }
 
   @action
-  setDescription(event: Event) {
-    this.args.decision.description = (
-      event.target as HTMLTextAreaElement
-    ).value;
-  }
-
-  @action
-  setGeenLinkBeschikbaar(event: Event) {
-    this.args.decision.geenLinkBeschikbaar = (
-      event.target as HTMLTextAreaElement
-    ).value;
+  setNote(event: Event) {
+    this.args.changeEvent.note = (event.target as HTMLTextAreaElement).value;
   }
 
   @action
@@ -121,6 +117,14 @@ export default class DecisionDocumentLinks extends Component<Signature> {
 
     // We clear all errors for this field for now.
     this.args.decision.removeError('documentLinks');
+  }
+
+  #reasonFor(choice: Choice) {
+    const id =
+      choice === 'text'
+        ? DECISION_LINK_REASON.UNKNOWN
+        : DECISION_LINK_REASON.NONE;
+    return this.args.reasons.find((reason) => reason.id === id) ?? null;
   }
 
   <template>
@@ -202,16 +206,10 @@ export default class DecisionDocumentLinks extends Component<Signature> {
       <AuTextarea
         id="decision-links-text-input"
         @width="block"
-        @error={{if @decision.error.description true false}}
         class="au-u-margin-top-small"
-        value={{@decision.description}}
-        {{on "input" this.setDescription}}
+        value={{@changeEvent.note}}
+        {{on "input" this.setNote}}
       />
-      {{#if @decision.error.description}}
-        <AuHelpText @error={{true}}>
-          {{@decision.error.description.message}}
-        </AuHelpText>
-      {{/if}}
     {{/if}}
 
     {{#if this.showNoLink}}
@@ -221,16 +219,10 @@ export default class DecisionDocumentLinks extends Component<Signature> {
       <AuTextarea
         id="decision-links-none-input"
         @width="block"
-        @error={{if @decision.error.geenLinkBeschikbaar true false}}
         class="au-u-margin-top-small"
-        value={{@decision.geenLinkBeschikbaar}}
-        {{on "input" this.setGeenLinkBeschikbaar}}
+        value={{@changeEvent.note}}
+        {{on "input" this.setNote}}
       />
-      {{#if @decision.error.geenLinkBeschikbaar}}
-        <AuHelpText @error={{true}}>
-          {{@decision.error.geenLinkBeschikbaar.message}}
-        </AuHelpText>
-      {{/if}}
     {{/if}}
   </template>
 }
