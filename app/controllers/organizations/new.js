@@ -297,6 +297,8 @@ export default class OrganizationsNewController extends Controller {
     decision.documentLinks = decision.documentLinks.filter((link) =>
       link?.trim(),
     );
+    // An explanation left empty is no explanation
+    changeEvent.note = changeEvent.note?.trim() || null;
 
     const requiresKboNumber = requiresKbo(organization);
     await Promise.all([

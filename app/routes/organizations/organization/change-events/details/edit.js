@@ -1,6 +1,8 @@
 import Route from '@ember/routing/route';
 import { service } from '@ember/service';
+import { query } from '@warp-drive/legacy/compat/builders';
 import { CHANGE_EVENT_TYPE } from 'frontend-organization-portal/models/change-event-type';
+import { DECISION_LINK_REASON_SCHEME_ID } from 'frontend-organization-portal/constants/decision-link-reasons';
 
 export default class OrganizationsOrganizationChangeEventsDetailsEditRoute extends Route {
   @service router;
@@ -26,6 +28,14 @@ export default class OrganizationsOrganizationChangeEventsDetailsEditRoute exten
       ...detailsPageModel,
       changeEvent,
     };
+    const { content: decisionLinkReasons } = await this.store.request(
+      query('concept', {
+        'filter[in-scheme][:id:]': DECISION_LINK_REASON_SCHEME_ID,
+        'page[size]': 10,
+        sort: 'label',
+      }),
+    );
+    model.decisionLinkReasons = decisionLinkReasons;
 
     if (canAddDecisionInformation) {
       let decision = await changeEvent.decision;
