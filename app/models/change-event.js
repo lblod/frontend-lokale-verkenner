@@ -18,12 +18,21 @@ import {
 export default class ChangeEventModel extends AbstractValidationModel {
   @attr('date') date;
   @attr description;
+  // The explanation of a missing besluit link, for whichever of the two
+  // reasons the form offers was picked.
+  @attr note;
 
   @belongsTo('change-event-type', {
     inverse: null,
     async: false,
   })
   type;
+
+  @belongsTo('concept', {
+    inverse: null,
+    async: false,
+  })
+  missingDecisionLinkReason;
 
   @belongsTo('decision', {
     inverse: null,
@@ -62,6 +71,7 @@ export default class ChangeEventModel extends AbstractValidationModel {
             .messages({ 'any.required': 'Vul de datum in' })
         : Joi.date().empty(null).optional(),
       description: validateStringOptional(),
+      note: validateStringOptional(),
       type: validateBelongsToRequired('Selecteer een type'),
       decision: validateBelongsToOptional(),
       resultingOrganizations: Joi.when('type.id', {

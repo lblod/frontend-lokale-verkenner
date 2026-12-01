@@ -58,6 +58,8 @@ export default class OrganizationsOrganizationChangeEventsDetailsEditController 
       decision.documentLinks = decision.documentLinks.filter((link) =>
         link.trim(),
       );
+      // An explanation left empty is no explanation
+      changeEvent.note = changeEvent.note?.trim() || null;
     }
 
     await changeEvent.validate();

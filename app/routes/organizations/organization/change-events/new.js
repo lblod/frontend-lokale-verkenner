@@ -1,5 +1,7 @@
 import Route from '@ember/routing/route';
 import { service } from '@ember/service';
+import { query } from '@warp-drive/legacy/compat/builders';
+import { DECISION_LINK_REASON_SCHEME_ID } from 'frontend-organization-portal/constants/decision-link-reasons';
 
 /**
  * The form that requests a veranderingsgebeurtenis about the organisation
@@ -44,11 +46,19 @@ export default class OrganizationsOrganizationChangeEventsNewRoute extends Route
       originalOrganizations: [organization],
     });
     const decision = this.store.createRecord('decision');
+    const { content: decisionLinkReasons } = await this.store.request(
+      query('concept', {
+        'filter[in-scheme][:id:]': DECISION_LINK_REASON_SCHEME_ID,
+        'page[size]': 10,
+        sort: 'label',
+      }),
+    );
 
     return {
       organization,
       changeEvent,
       decision,
+      decisionLinkReasons,
       currentScopeLabel,
     };
   }
