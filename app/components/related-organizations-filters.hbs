@@ -1,0 +1,65 @@
+<AuAccordion
+  class="related-organizations-filters au-u-background-gray-100 au-u-padding"
+  @buttonLabel="Filters"
+  @iconClosed="nav-down"
+  @iconOpen="nav-up"
+  @isOpenInitially={{@isOpenInitially}}
+>
+  <form
+    class="au-o-grid au-o-grid--small"
+    {{on "reset" this.reset}}
+    {{on "submit" this.preventSubmit}}
+  >
+    <div class="au-o-grid__item au-u-1-4@medium">
+      <AuLabel for="related-organizations-filters-role">Type relatie</AuLabel>
+      <MembershipRoleSelect
+        @options={{@model.selectableRoleLabels}}
+        @selected={{@selectedRole}}
+        @onChange={{@onSelectedRoleChange}}
+        @allowClear={{true}}
+        @id="related-organizations-filters-role"
+      />
+    </div>
+    <div class="au-o-grid__item au-u-1-4@medium">
+      <AuLabel for="related-organizations-filters-start-date">Startdatum relatie</AuLabel>
+      <AuDatePicker
+        @id="related-organizations-filters-start-date"
+        @value={{@startDate}}
+        @onChange={{@onStartDateChange}}
+      />
+    </div>
+    <div class="au-o-grid__item au-u-1-4@medium">
+      <AuLabel for="related-organizations-filters-end-date">Einddatum relatie</AuLabel>
+      <AuDatePicker
+        @id="related-organizations-filters-end-date"
+        @value={{@endDate}}
+        @onChange={{@onEndDateChange}}
+      />
+    </div>
+    <div class="au-o-grid__item au-u-1-4@medium">
+      <AuFieldset as |f|>
+        <f.legend>Toon enkel</f.legend>
+        <f.content>
+          <AuCheckbox
+            @checked={{@activeRelationsOnly}}
+            @onChange={{@onActiveRelationsOnlyChange}}
+          >
+            Actieve relaties
+          </AuCheckbox>
+          <AuCheckbox
+            @checked={{@activeOrganizationsOnly}}
+            @onChange={{@onActiveOrganizationsOnlyChange}}
+          >
+            Actieve organisaties
+          </AuCheckbox>
+        </f.content>
+      </AuFieldset>
+    </div>
+    <div class="au-o-grid__item au-u-1-1">
+      <AuButton @skin="link" type="reset">
+        <AuIcon @icon="cross" @alignment="left" />
+        Herstel alle filters
+      </AuButton>
+    </div>
+  </form>
+</AuAccordion>

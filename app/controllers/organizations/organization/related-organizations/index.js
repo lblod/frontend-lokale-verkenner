@@ -1,5 +1,7 @@
 import Controller from '@ember/controller';
+import { action } from '@ember/object';
 import { tracked } from '@glimmer/tracking';
+import { filterRelatedOrganizations } from 'frontend-organization-portal/utils/filter-related-organizations';
 
 export default class OrganizationsOrganizationRelatedOrganizationsIndexController extends Controller {
   queryParams = [
@@ -8,6 +10,9 @@ export default class OrganizationsOrganizationRelatedOrganizationsIndexControlle
     'size',
     'organizationStatus',
     'selectedRoleLabel',
+    'startDate',
+    'endDate',
+    'activeRelationsOnly',
   ];
 
   @tracked sort = 'name';
@@ -15,8 +20,52 @@ export default class OrganizationsOrganizationRelatedOrganizationsIndexControlle
   @tracked size = 500;
   @tracked organizationStatus = true;
   @tracked selectedRoleLabel;
+  @tracked startDate;
+  @tracked endDate;
+  @tracked activeRelationsOnly = true;
+
+  get hasActiveFilter() {
+    return Boolean(
+      this.selectedRoleLabel ||
+      this.startDate ||
+      this.endDate ||
+      !this.activeRelationsOnly ||
+      !this.organizationStatus,
+    );
+  }
+
+  get filteredRelatedOrganizations() {
+    return filterRelatedOrganizations(this.model.relatedOrganizations, {
+      activeRelationsOnly: this.activeRelationsOnly,
+      startDate: toDate(this.startDate),
+      endDate: toDate(this.endDate),
+    });
+  }
 
   reset() {
     this.selectedRoleLabel = undefined;
+    this.startDate = undefined;
+    this.endDate = undefined;
+    this.activeRelationsOnly = true;
+    this.organizationStatus = true;
   }
+
+  @action resetFilters() {
+    this.page = 0;
+    this.sort = 'name';
+    this.reset();
+  }
+}
+
+function toDate(value) {
+  if (!value) {
+    return null;
+  }
+
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) {
+    return null;
+  }
+
+  return date;
 }

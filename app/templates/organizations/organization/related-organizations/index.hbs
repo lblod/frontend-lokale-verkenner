@@ -54,16 +54,29 @@
       </div>
     {{/if}}
 
+    <RelatedOrganizationsFilters
+      @model={{@model}}
+      @isOpenInitially={{this.hasActiveFilter}}
+      @selectedRole={{this.selectedRoleLabel}}
+      @onSelectedRoleChange={{fn (mut this.selectedRoleLabel)}}
+      @startDate={{this.startDate}}
+      @onStartDateChange={{fn (mut this.startDate)}}
+      @endDate={{this.endDate}}
+      @onEndDateChange={{fn (mut this.endDate)}}
+      @activeRelationsOnly={{this.activeRelationsOnly}}
+      @onActiveRelationsOnlyChange={{fn (mut this.activeRelationsOnly)}}
+      @activeOrganizationsOnly={{this.organizationStatus}}
+      @onActiveOrganizationsOnlyChange={{fn (mut this.organizationStatus)}}
+      @onReset={{this.resetFilters}}
+    />
+
     <div>
       <RelatedOrganizationsViewTable
-        @model={{@model}}
+        @rows={{this.filteredRelatedOrganizations}}
         id="relatedOrganizations"
-        @organizationStatus={{this.organizationStatus}}
-        @onOrganizationStatusChange={{fn (mut this.organizationStatus)}}
         @sort={{this.sort}}
         @page={{this.page}}
         @size={{this.size}}
-        @selectedRole={{this.selectedRoleLabel}}
       />
     </div>
   </div>

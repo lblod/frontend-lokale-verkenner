@@ -14,6 +14,9 @@ export default class OrganizationsOrganizationRelatedOrganizationsIndexRoute ext
     page: { refreshModel: true },
     organizationStatus: { refreshModel: true, replace: true },
     selectedRoleLabel: { refreshModel: true, replace: true },
+    startDate: { replace: true },
+    endDate: { replace: true },
+    activeRelationsOnly: { replace: true },
   };
 
   /**
