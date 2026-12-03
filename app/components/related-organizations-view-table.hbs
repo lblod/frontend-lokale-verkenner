@@ -45,8 +45,6 @@
         @label="Organisatie"
         @currentSorting={{@sort}}
       />
-      {{! TODO: Use same grey as other non-sorted columns}}
-      <th>Status organisatie</th>
       <AuDataTableThSortable
         @field="start-date"
         @label="Startdatum relatie"
@@ -82,12 +80,18 @@
             {{organization.organizationName}}
           </AuLink>
         {{/if}}
-      </td>
-      <td>
-        <OrganizationStatus
-          @id={{organization.organizationStatus.id}}
-          @label={{organization.organizationStatus.label}}
-        />
+        <AuTooltip as |tooltip|>
+          <span class="au-u-margin-left-tiny" {{tooltip.target}}>
+            <OrganizationStatus
+              @id={{organization.organizationStatus.id}}
+              @label={{organization.organizationStatus.label}}
+            />
+          </span>
+          <tooltip.Content>
+            De organisatie is
+            {{organization.organizationStatus.label}}
+          </tooltip.Content>
+        </AuTooltip>
       </td>
       <td>
         {{if organization.startDate (date-format organization.startDate)}}
