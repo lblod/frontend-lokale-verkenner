@@ -1,0 +1,13 @@
+/* ==================================
+   #RELATED ORGANIZATIONS FILTERS
+   ================================== */
+
+.related-organizations-filters {
+  // Arrow next to the "Filters" title, on its left. The accordion renders the
+  // icon group after the title, in a space-between toolbar; growing the title
+  // group keeps the toolbar's gap between the arrow and the title.
+  .au-c-accordion__toggle > .au-c-toolbar__group:first-child {
+    order: 1;
+    flex: 1;
+  }
+}
