@@ -82,7 +82,7 @@
             </div>
           {{/if}}
           <div class="au-o-grid__item au-u-1-2@small au-u-1-1@medium">
-            <AuLabel for="classification">Type</AuLabel>
+            <AuLabel for="classification">Type organisatie</AuLabel>
             <ClassificationMultipleSelect
               @selected={{this.classificationIds}}
               @onChange={{this.setClassificationIds}}
@@ -111,14 +111,6 @@
               @onChange={{this.setOrganizationStatus}}
               @allowClear={{true}}
               @id="statuses"
-            />
-          </div>
-          <div class="au-o-grid__item au-u-1-2@small au-u-1-1@medium">
-            <AuLabel for="vendor">Digitaal platform</AuLabel>
-            <VendorSelect
-              @selected={{this.vendor}}
-              @onChange={{this.setVendor}}
-              @id="vendor"
             />
           </div>
           <div class="au-o-grid__item">

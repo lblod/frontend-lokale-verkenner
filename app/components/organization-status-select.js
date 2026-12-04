@@ -2,6 +2,7 @@ import Component from '@glimmer/component';
 import { service } from '@ember/service';
 import { task } from 'ember-concurrency';
 import { findAll } from '@warp-drive/legacy/compat/builders';
+import { ORGANIZATION_STATUS } from 'frontend-organization-portal/models/organization-status-code';
 
 export default class OrganizationStatusSelectComponent extends Component {
   @service store;
@@ -33,6 +34,14 @@ export default class OrganizationStatusSelectComponent extends Component {
     const { content: statuses } = await this.store.request(
       findAll('organization-status-code'),
     );
+
+    // A new organisation cannot start "In oprichting"
+    if (this.args.excludeInFormation) {
+      return statuses.filter(
+        (status) => status.id !== ORGANIZATION_STATUS.IN_FORMATION,
+      );
+    }
+
     return statuses;
   });
 }

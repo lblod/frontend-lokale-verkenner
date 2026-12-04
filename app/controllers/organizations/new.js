@@ -29,7 +29,7 @@ const OUTCOME_UNKNOWN_MESSAGE =
 
 /**
  * The form that requests a new organisation: the organisation with its
- * KBO and SharePoint identifiers, its primary site with address and contact
+ * KBO identifier, its primary site with address and contact
  * points, and its oprichting as a change event with its date, its result and
  * the link to the besluit, submitted as one change request (aggregate
  * `new-organisation`). The service checks that the session may request an
@@ -126,7 +126,6 @@ export default class OrganizationsNewController extends Controller {
       this.model.secondaryContact.error ||
       (requiresKbo(this.currentOrganizationModel) &&
         this.model.identifierKBO.error) ||
-      this.model.identifierSharepoint.error ||
       this.model.changeEvent.error ||
       this.model.decision.error,
     );
@@ -275,9 +274,7 @@ export default class OrganizationsNewController extends Controller {
       address,
       contact,
       secondaryContact,
-      identifierSharepoint,
       identifierKBO,
-      structuredIdentifierSharepoint,
       structuredIdentifierKBO,
       changeEvent,
       decision,
@@ -306,7 +303,6 @@ export default class OrganizationsNewController extends Controller {
       requiresKboNumber
         ? identifierKBO.validate()
         : identifierKBO.resetErrors(),
-      identifierSharepoint.validate(),
       // The date of the oprichting, which a new change event requires
       changeEvent.validate(),
       decision.validate(),
@@ -345,13 +341,6 @@ export default class OrganizationsNewController extends Controller {
         identifierKBO,
       );
       identifiers.push(identifierKBO);
-    }
-    if (structuredIdentifierSharepoint.localId?.trim()) {
-      records.push(
-        setEmptyStringsToNull(structuredIdentifierSharepoint),
-        identifierSharepoint,
-      );
-      identifiers.push(identifierSharepoint);
     }
     organization.identifiers = identifiers;
     if (this.contactDataEditable) {
@@ -519,8 +508,6 @@ export default class OrganizationsNewController extends Controller {
       model.secondaryContact,
       model.identifierKBO,
       model.structuredIdentifierKBO,
-      model.identifierSharepoint,
-      model.structuredIdentifierSharepoint,
       model.changeEvent,
       model.decision,
       this.changeEventResult,
