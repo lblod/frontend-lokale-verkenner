@@ -140,9 +140,6 @@ module('Acceptance | aanvragen', function (hooks) {
             data: {
               type: 'accounts',
               id,
-              attributes: {
-                roles: ['ABBOrganisatiePortaalGebruiker-beheerder'],
-              },
               relationships: {
                 user: { data: { type: 'users', id: 'user-1' } },
               },
@@ -215,6 +212,11 @@ module('Acceptance | aanvragen', function (hooks) {
     });
 
     await authenticateSession({
+      data: {
+        attributes: {
+          roles: ['ABBOrganisatiePortaalGebruiker-beheerder'],
+        },
+      },
       relationships: {
         account: { data: { type: 'accounts', id: 'account-1' } },
         group: { data: { type: 'groups', id: 'org-abb' } },
@@ -376,6 +378,11 @@ module('Acceptance | aanvragen', function (hooks) {
   test('a failed request offers its requester no hertoepassing either: the requester withdraws it', async function (assert) {
     this.canDecide = false;
     await authenticateSession({
+      data: {
+        attributes: {
+          roles: ['ABBOrganisatiePortaalGebruiker-beheerder'],
+        },
+      },
       relationships: {
         account: { data: { type: 'accounts', id: 'account-1' } },
         group: { data: { type: 'groups', id: 'org-aalst' } },

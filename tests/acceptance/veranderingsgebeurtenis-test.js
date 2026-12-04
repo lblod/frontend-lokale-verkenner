@@ -114,9 +114,6 @@ module('Acceptance | veranderingsgebeurtenis aanvragen', function (hooks) {
             data: {
               type: 'accounts',
               id,
-              attributes: {
-                roles: ['ABBOrganisatiePortaalGebruiker-beheerder'],
-              },
               relationships: {
                 user: { data: { type: 'users', id: 'user-1' } },
               },
@@ -206,6 +203,11 @@ module('Acceptance | veranderingsgebeurtenis aanvragen', function (hooks) {
     });
 
     await authenticateSession({
+      data: {
+        attributes: {
+          roles: ['ABBOrganisatiePortaalGebruiker-beheerder'],
+        },
+      },
       relationships: {
         account: { data: { type: 'accounts', id: 'account-1' } },
         group: { data: { type: 'groups', id: 'org-agb' } },
