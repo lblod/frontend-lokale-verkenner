@@ -7,7 +7,6 @@ import { CLASSIFICATION } from 'frontend-organization-portal/models/administrati
 import { tracked } from '@glimmer/tracking';
 import { query as queryBuilder } from '@warp-drive/legacy/compat/builders';
 import { getClassificationIdsForRole } from 'frontend-organization-portal/utils/classification-identifiers';
-import { convertClassificationToGroups } from '../utils/group-classifications';
 
 export default class ClassificationMultipleSelectComponent extends Component {
   @service store;
@@ -15,14 +14,6 @@ export default class ClassificationMultipleSelectComponent extends Component {
 
   @tracked oldId;
   @tracked newId;
-
-  get groupedClassifications() {
-    if (this.classifications.isRunning) {
-      return [];
-    }
-
-    return convertClassificationToGroups(this.classifications.value);
-  }
 
   get selectedClassifications() {
     let selectionArray = [];

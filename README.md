@@ -227,7 +227,7 @@ or an organisation that manages others) and offers only the classifications
 the service allows (`ClassificationSelect @allowedIds`). It submits the
 organisation (an `administrative-units` or `registered-organizations`
 document, as the classification demands; a Vlaamse gemeenschapscommissie is
-an administrative unit), its KBO and SharePoint identifiers, its primary site
+an administrative unit), its KBO identifier, its primary site
 with address and contact points (OP's "Maatschappelijke zetel" as the site
 type of an AGB, APB, IGS, politiezone, hulpverleningszone, OCMW-vereniging,
 PEVA or Andere; the primary site is not also one of its `sites`), and the
@@ -559,20 +559,19 @@ accepts the types that belong to it.
 
 | Aggregate                | Page                                                     | Records, in the order they are sent                                                                                                                                                                                                                                     |
 | ------------------------ | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `organization-core-data` | Kerngegevens (`core-data/edit`)                          | the address and the contact points when changed, the primary site when new or when a contact point was added, the KBO (when the type requires one) and SharePoint structured identifiers and identifiers, the organisation                                              |
+| `organization-core-data` | Kerngegevens (`core-data/edit`)                          | the address and the contact points when changed, the primary site when new or when a contact point was added, the KBO structured identifier and identifier (when the type requires one), the organisation                                                               |
 | `site`                   | Vestigingen (`sites/new`, `sites/site/edit`)             | the contact points and the address when changed (always for a new site), the site, the organisation: always on `sites/new`, where it links the new site through its `sites` or `primary-site` relationship, and on `sites/site/edit` when the primary site changes      |
-| `new-organisation`       | Nieuwe organisatie (`organizations/new`)                 | the KBO and SharePoint structured identifiers and identifiers, the contact points, the address and the primary site, the besluit when one was filled in, the oprichting (change event) and its result, the organisation                                                 |
+| `new-organisation`       | Nieuwe organisatie (`organizations/new`)                 | the KBO structured identifier and identifier, the contact points, the address and the primary site, the besluit when one was filled in, the oprichting (change event) and its result, the organisation                                                                  |
 | `change-event`           | Veranderingsgebeurtenis (`change-events/new`)            | the besluit when the type asks for one and one was filled in, the change event, its result, the organisation with the fields the event changes                                                                                                                          |
 | `related-organizations`  | Gerelateerde organisaties (`related-organizations/edit`) | the deleted memberships with their periods, the periods, the memberships that link them (the organisation is link-only in this aggregate)                                                                                                                               |
 | `change-event-edit`      | Veranderingsgebeurtenis (`change-events/details/edit`)   | the besluit when the type asks for one and one was filled in (deleted when the user cleared it), its beslissingsactiviteit when its end date changed, the change event, its result when the resulting name changed, the organisation when the corrected name follows it |
 
-The edit routes create a placeholder for a contact point the site lacks and
-for a missing SharePoint identifier. A new record is always dirty, so a
-placeholder is only submitted, and linked from the site or the organisation,
-once the user filled it in (`hasUserInput` in `app/utils/records.js`: an
-attribute with a value other than the ones the route set, such as the `type`
-of a contact point); otherwise every save would create an empty contact point
-or identifier and change `contacts` or `identifiers`, lists nobody edited, so
+The edit routes create a placeholder for a contact point the site lacks. A
+new record is always dirty, so a placeholder is only submitted, and linked
+from the site, once the user filled it in (`hasUserInput` in
+`app/utils/records.js`: an attribute with a value other than the ones the
+route set, such as the `type` of a contact point); otherwise every save would
+create an empty contact point and change `contacts`, a list nobody edited, so
 that a save of the kerngegevens without changes would still write.
 
 The kerngegevens page shows the juridische vorm, the werkingsgebied (its

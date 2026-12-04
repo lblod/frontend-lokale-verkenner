@@ -46,23 +46,16 @@ export default class OrganizationsOrganizationCoreDataIndexRoute extends Route {
 
     const scopeLabel = await this.scopeOfOperation.getScopeLabel(organization);
 
-    const kboOrganization = await organization.kboOrganization;
-    const kboContacts = (await kboOrganization?.contacts) ?? [];
-
-    const vendors = await organization.vendors;
     const contentThemes = await organization.contentThemes;
 
     return {
       organization,
-      kboOrganization,
       resultedFrom,
       isCity,
       primaryContact: findPrimaryContact(contacts),
       secondaryContact: findSecondaryContact(contacts),
       regions,
       scopeLabel,
-      kboContact: findPrimaryContact(kboContacts),
-      vendors,
       contentThemes,
     };
   }
