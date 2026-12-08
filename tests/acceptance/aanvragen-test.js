@@ -594,6 +594,11 @@ module('Acceptance | aanvragen', function (hooks) {
   test('the requester reads the rejection in its banner and contests from it, and answers a question from its banner', async function (assert) {
     this.canDecide = false;
     await authenticateSession({
+      data: {
+        attributes: {
+          roles: ['ABBOrganisatiePortaalGebruiker-beheerder'],
+        },
+      },
       relationships: {
         account: { data: { type: 'accounts', id: 'account-1' } },
         group: { data: { type: 'groups', id: 'org-aalst' } },
