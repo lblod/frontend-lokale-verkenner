@@ -8,10 +8,12 @@ export default class OrganizationsRoute extends Route {
   @service changeRequests;
 
   async beforeModel(transition) {
-    this.session.requireAuthentication(transition, 'login');
+    if (!this.session.requireAuthentication(transition, 'login')) {
+      return;
+    }
 
     if (!this.role.activeRole) {
-      return this.router.transitionTo('index');
+      return this.router.replaceWith('unauthorized');
     }
 
     // Whether the session may request a new organisation decides whether the
