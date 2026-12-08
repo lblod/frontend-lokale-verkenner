@@ -31,8 +31,11 @@ export default class OrganizationStatusSelectComponent extends Component {
   }
 
   loadOrganizationStatusesTask = task(async () => {
+    // Wait for the list from the backend: the store may already hold one
+    // status (the route of the creation form loads "Actief" to prefill the
+    // field), and findAll would then answer with only that one.
     const { content: statuses } = await this.store.request(
-      findAll('organization-status-code'),
+      findAll('organization-status-code', { reload: true }),
     );
 
     // A new organisation cannot start "In oprichting"
