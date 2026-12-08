@@ -11,7 +11,11 @@
       {{/if}}
       {{#if (eq this.router.currentRouteName "aanvragen.index")}}
         <li class="au-c-list-horizontal__item">
-          <AuLink @route="organizations" @icon="arrow-left" @iconAlignment="left">
+          <AuLink
+            @route="organizations"
+            @icon="arrow-left"
+            @iconAlignment="left"
+          >
             Organisaties
           </AuLink>
         </li>
