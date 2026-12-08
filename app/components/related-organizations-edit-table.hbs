@@ -29,7 +29,9 @@
       <th>Startdatum relatie</th>
       <th>Einddatum relatie</th>
       <th>Status relatie</th>
-      <th></th>
+      {{#if @canDeleteRelationships}}
+        <th></th>
+      {{/if}}
     </c.header>
 
     <c.body as |membership|>
@@ -142,22 +144,24 @@
             />
           {{/let}}
         </td>
-        <td>
-          <AuButton
-            @alert={{true}}
-            @disabled={{or
-              membership.isNotRemovableByUser
-              @removeRelatedOrganization.isRunning
-            }}
-            @loading={{@removeRelatedOrganization.isRunning}}
-            @icon="bin"
-            @iconAlignment="left"
-            @skin="link"
-            {{on "click" (perform @removeRelatedOrganization membership)}}
-          >
-            Verwijder
-          </AuButton>
-        </td>
+        {{#if @canDeleteRelationships}}
+          <td>
+            <AuButton
+              @alert={{true}}
+              @disabled={{or
+                membership.isNotRemovableByUser
+                @removeRelatedOrganization.isRunning
+              }}
+              @loading={{@removeRelatedOrganization.isRunning}}
+              @icon="bin"
+              @iconAlignment="left"
+              @skin="link"
+              {{on "click" (perform @removeRelatedOrganization membership)}}
+            >
+              Verwijder
+            </AuButton>
+          </td>
+        {{/if}}
       {{/unless}}
     </c.body>
   </t.content>

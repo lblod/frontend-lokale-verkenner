@@ -15,6 +15,7 @@ import {
 import { isEmptyPeriod } from 'frontend-organization-portal/utils/period-of-time';
 
 export default class OrganizationsOrganizationRelatedOrganizationsEditController extends Controller {
+  @service changeRequests;
   @service router;
   @service store;
 
@@ -32,6 +33,10 @@ export default class OrganizationsOrganizationRelatedOrganizationsEditController
 
   @tracked nonActiveMembership;
   @tracked nonActiveRelatedOrganization;
+
+  get canDeleteRelationships() {
+    return this.changeRequests.rights?.canDecide === true;
+  }
 
   get hasValidationErrors() {
     // Removed rows are hidden, so their errors can never be shown; they are
