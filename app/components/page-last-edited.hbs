@@ -1,12 +1,44 @@
-{{#if this.result}}
-  <div class="au-u-margin-top-tiny" data-test-page-last-edited>
-    <AuPill @icon="clock-rewind">
+<AuButtonGroup class="au-c-button-group--align-right">
+  {{yield}}
+  {{#if this.canSeeHistory}}
+    <AuButton
+      @skin="secondary"
+      @icon="eye"
+      @iconAlignment="left"
+      @disabled={{not this.result.request}}
+      aria-haspopup="dialog"
+      data-test-view-last-change
+      {{on "click" this.openDetails}}
+    >
+      Bekijk wijzigingen
+    </AuButton>
+  {{/if}}
+</AuButtonGroup>
+
+{{#if this.canSeeHistory}}
+  <div
+    class="page-last-edited__status au-u-margin-top-tiny"
+    role="status"
+    data-test-page-last-edited
+  >
+    <AuPill @icon="clock-rewind" class="au-u-word-nowrap">
+      Laatst bewerkt:
       {{#if this.result.date}}
-        Laatst bewerkt:
         {{date-time-format this.result.date}}
+      {{else if this.result.error}}
+        Niet beschikbaar
+      {{else if this.result}}
+        n.v.t.
       {{else}}
-        Datum laatste bewerking onbekend
+        Laden…
       {{/if}}
     </AuPill>
   </div>
+{{/if}}
+
+{{#if this.showDetails}}
+  <PageChangeHistory
+    @history={{this.openedHistory}}
+    @onClose={{this.closeDetails}}
+  />
 {{/if}}

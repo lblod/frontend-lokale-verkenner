@@ -1,0 +1,43 @@
+.page-last-edited__status {
+  min-inline-size: 34ch;
+}
+
+.page-change-history__entry {
+  border: 1px solid var(--au-divider-color);
+  border-radius: var(--au-radius);
+}
+
+.page-change-history__entry + .page-change-history__entry {
+  margin-block-start: $au-unit-tiny;
+}
+
+.page-change-history__summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: $au-unit-tiny;
+  padding: $au-unit-tiny $au-unit-small;
+  font-size: var(--au-h6);
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--au-gray-100);
+  }
+
+  &:focus-visible {
+    outline: var(--au-outline);
+  }
+}
+
+.page-change-history__date {
+  font-size: var(--au-base);
+}
+
+.page-change-history__details {
+  padding: $au-unit-small;
+  border-top: 1px solid var(--au-divider-color);
+}
+
+.page-change-history__entry[open] .page-change-history__chevron {
+  transform: rotate(90deg);
+}

@@ -1,5 +1,7 @@
 import Component from '@glimmer/component';
+import { action } from '@ember/object';
 import { service } from '@ember/service';
+import { tracked } from '@glimmer/tracking';
 import { restartableTask } from 'ember-concurrency';
 import { trackedTask } from 'reactiveweb/ember-concurrency';
 import { getLastEdited } from 'frontend-organization-portal/utils/get-last-edited';
@@ -46,6 +48,8 @@ export default class PageLastEditedComponent extends Component {
   @service session;
   @service role;
   @service changeRequests;
+
+  @tracked openedHistory = null;
 
   get canSeeHistory() {
     if (!this.session.isAuthenticated || !this.args.organization) return false;
@@ -97,5 +101,19 @@ export default class PageLastEditedComponent extends Component {
   get result() {
     if (!this.canSeeHistory || !this.history.isFinished) return null;
     return this.history.value;
+  }
+
+  get showDetails() {
+    return this.openedHistory && this.openedHistory === this.result;
+  }
+
+  @action
+  openDetails() {
+    this.openedHistory = this.result;
+  }
+
+  @action
+  closeDetails() {
+    this.openedHistory = null;
   }
 }
