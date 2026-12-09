@@ -79,7 +79,8 @@ export default class OrganizationsOrganizationRelatedOrganizationsIndexRoute ext
       selectableRoles,
       selectableRoleLabels,
       loadMembershipsTaskInstance: this.loadMembershipsTask.perform(params),
-      loadedRelatedOrganizations: this.loadMembershipsTask.lastSuccessful?.value,
+      loadedRelatedOrganizations:
+        this.loadMembershipsTask.lastSuccessful?.value,
     };
   }
 
