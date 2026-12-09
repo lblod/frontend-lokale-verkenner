@@ -6,13 +6,14 @@
       </AuHeading>
       {{#if @historyPage}}
         <div class="au-u-text-right">
-          {{yield to="action"}}
           <PageLastEdited
             @page={{@historyPage}}
             @organization={{@historyOrganization}}
             @recordIds={{@historyRecordIds}}
             @date={{@historyDate}}
-          />
+          >
+            {{yield to="action"}}
+          </PageLastEdited>
         </div>
       {{else}}
         {{yield to="action"}}
