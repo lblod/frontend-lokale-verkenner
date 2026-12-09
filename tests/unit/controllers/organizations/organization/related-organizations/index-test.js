@@ -27,7 +27,9 @@ module(
       const instance = this.owner.lookup(
         'controller:organizations/organization/related-organizations/index',
       );
-      instance.model = { relatedOrganizations: rows };
+      instance.model = {
+        loadMembershipsTaskInstance: { isFinished: true, value: rows },
+      };
       return instance;
     }
 
@@ -116,6 +118,46 @@ module(
       assert.strictEqual(ctrl.page, 0);
       assert.strictEqual(ctrl.sort, 'name');
       assert.false(ctrl.hasActiveFilter);
+    });
+
+    test('it shows the table loader while the memberships load', function (assert) {
+      const ctrl = controller.call(this, []);
+      const taskInstance = { isRunning: true };
+      ctrl.model = { loadMembershipsTaskInstance: taskInstance };
+
+      assert.true(ctrl.showTableLoader);
+
+      taskInstance.isRunning = false;
+
+      assert.false(ctrl.showTableLoader, 'the loader is hidden once loaded');
+    });
+
+    test('it shows the stale rows while a new load is running', function (assert) {
+      const ctrl = controller.call(this, []);
+      const taskInstance = { isRunning: true, value: ['new'] };
+      ctrl.model = {
+        loadMembershipsTaskInstance: taskInstance,
+        loadedRelatedOrganizations: ['previous'],
+      };
+
+      assert.deepEqual(
+        ctrl.relatedOrganizations,
+        ['previous'],
+        'the previous rows are used while the task runs',
+      );
+
+      // A new tracked model object invalidates the getters, like Ember
+      // provides when the route's model hook runs again.
+      ctrl.model = {
+        ...ctrl.model,
+        loadMembershipsTaskInstance: { isFinished: true, value: ['new'] },
+      };
+
+      assert.deepEqual(
+        ctrl.relatedOrganizations,
+        ['new'],
+        'the finished result is used',
+      );
     });
   },
 );
