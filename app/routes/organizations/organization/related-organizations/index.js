@@ -1,5 +1,6 @@
 import Route from '@ember/routing/route';
 import { service } from '@ember/service';
+import { keepLatestTask } from 'ember-concurrency';
 import { query } from '@warp-drive/legacy/compat/builders';
 import { ORGANIZATION_STATUS } from '../../../../models/organization-status-code';
 import { getRelationStatus } from 'frontend-organization-portal/utils/relation-status';
@@ -69,12 +70,32 @@ export default class OrganizationsOrganizationRelatedOrganizationsIndexRoute ext
   }
 
   async model(params) {
+    const { organization, roles, selectableRoles, selectableRoleLabels } =
+      this.modelFor('organizations.organization.related-organizations');
+
+    return {
+      organization,
+      roles,
+      selectableRoles,
+      selectableRoleLabels,
+      loadMembershipsTaskInstance: this.loadMembershipsTask.perform(params),
+      loadedRelatedOrganizations: this.loadMembershipsTask.lastSuccessful?.value,
+    };
+  }
+
+  /**
+   * Load the memberships keeping the previously loaded data available while a
+   * new query is running, so the table can show its previous content with a
+   * loading state instead of the whole page reloading.
+   */
+  loadMembershipsTask = keepLatestTask(async (params) => {
     // Note: We use queries instead of following the membership relations in
     // `organization`. This allows us to offload the role and inactive filtering
     // to the backend instead of doing these in the frontend.
 
-    const { organization, roles, selectableRoles, selectableRoleLabels } =
-      this.modelFor('organizations.organization.related-organizations');
+    const { organization, roles } = this.modelFor(
+      'organizations.organization.related-organizations',
+    );
 
     const selectedRoleModel = this.getRoleModel(
       params.selectedRoleLabel,
@@ -200,14 +221,8 @@ export default class OrganizationsOrganizationRelatedOrganizationsIndexRoute ext
       );
     }
 
-    return {
-      organization,
-      relatedOrganizations,
-      roles,
-      selectableRoles,
-      selectableRoleLabels,
-    };
-  }
+    return relatedOrganizations;
+  });
 
   resetController(controller) {
     super.resetController(...arguments);

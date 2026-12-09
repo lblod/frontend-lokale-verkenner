@@ -1,46 +1,40 @@
 <div class="au-c-body-container au-c-body-container--scroll">
-  <div class="au-o-box au-o-flow au-o-flow--large">
-    <PageHeader>
-      <:title>Gerelateerde organisaties</:title>
-      <:subtitle>{{@model.organization.abbName}}
-        ({{@model.organization.classification.label}})
-      </:subtitle>
-      <:action>
-        {{#if
-          (not
-            (or
-              @model.organization.isDistrict
-              @model.organization.isProvince
-              @model.organization.isRepresentativeBody
-              @model.organization.isAndere
-            )
+  <PageHeader class="au-o-box">
+    <:title>Gerelateerde organisaties</:title>
+    <:subtitle>{{@model.organization.abbName}}
+      ({{@model.organization.classification.label}})
+    </:subtitle>
+    <:action>
+      {{#if
+        (not
+          (or
+            @model.organization.isDistrict
+            @model.organization.isProvince
+            @model.organization.isRepresentativeBody
+            @model.organization.isAndere
           )
-        }}
-          <SecuredArea>
-            <:edit>
-              <AuLink
-                @route="organizations.organization.related-organizations.edit"
-                @skin="button-secondary"
-                @icon="pencil"
-                @iconAlignment="left"
-              >
-                Bewerk
-              </AuLink>
-            </:edit>
-            <:readOnly>
-              <ReportWrongData />
-            </:readOnly>
-          </SecuredArea>
-        {{/if}}
-      </:action>
-    </PageHeader>
+        )
+      }}
+        <SecuredArea>
+          <:edit>
+            <AuLink
+              @route="organizations.organization.related-organizations.edit"
+              @skin="button-secondary"
+              @icon="pencil"
+              @iconAlignment="left"
+            >
+              Bewerk
+            </AuLink>
+          </:edit>
+          <:readOnly>
+            <ReportWrongData />
+          </:readOnly>
+        </SecuredArea>
+      {{/if}}
+    </:action>
+  </PageHeader>
 
-    <p>
-      Dit register bevat enkel organisaties die in regelgeving als afzonderlijke
-      organisatietypes worden omschreven. Dit register brengt uitsluitend de
-      onderlinge relaties tussen deze opgenomen organisatietypes in kaart.
-    </p>
-
+  <div class="au-o-box">
     {{#if @model.organization.isWorshipAdministrativeUnit}}
       <div>
         Om de gerelateerde gemeenten te zien, ga naar
@@ -70,14 +64,20 @@
       @onReset={{this.resetFilters}}
     />
 
-    <div>
-      <RelatedOrganizationsViewTable
-        @rows={{this.filteredRelatedOrganizations}}
-        id="relatedOrganizations"
-        @sort={{this.sort}}
-        @page={{this.page}}
-        @size={{this.size}}
-      />
-    </div>
+    <p>
+      Dit register bevat enkel organisaties die in regelgeving als
+      afzonderlijke organisatietypes worden omschreven. Dit register brengt
+      uitsluitend de onderlinge relaties tussen deze opgenomen
+      organisatietypes in kaart.
+    </p>
   </div>
+
+  <RelatedOrganizationsViewTable
+    @rows={{this.filteredRelatedOrganizations}}
+    @isLoading={{this.showTableLoader}}
+    id="relatedOrganizations"
+    @sort={{this.sort}}
+    @page={{this.page}}
+    @size={{this.size}}
+  />
 </div>

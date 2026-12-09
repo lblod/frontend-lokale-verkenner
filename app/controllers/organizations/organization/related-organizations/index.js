@@ -17,7 +17,7 @@ export default class OrganizationsOrganizationRelatedOrganizationsIndexControlle
 
   @tracked sort = 'name';
   @tracked page = 0;
-  @tracked size = 500;
+  @tracked size = 20;
   @tracked organizationStatus = true;
   @tracked selectedRoleLabel;
   @tracked startDate;
@@ -34,12 +34,28 @@ export default class OrganizationsOrganizationRelatedOrganizationsIndexControlle
     );
   }
 
+  /**
+   * The loaded memberships: the fresh result once the load finished, or the
+   * previously loaded rows while a new load is running, so the table keeps
+   * showing data instead of reloading the page.
+   */
+  get relatedOrganizations() {
+    const load = this.model.loadMembershipsTaskInstance;
+    return load?.isFinished
+      ? (load.value ?? [])
+      : (this.model.loadedRelatedOrganizations ?? []);
+  }
+
   get filteredRelatedOrganizations() {
-    return filterRelatedOrganizations(this.model.relatedOrganizations, {
+    return filterRelatedOrganizations(this.relatedOrganizations, {
       activeRelationsOnly: this.activeRelationsOnly,
       startDate: toDate(this.startDate),
       endDate: toDate(this.endDate),
     });
+  }
+
+  get showTableLoader() {
+    return this.model.loadMembershipsTaskInstance.isRunning;
   }
 
   reset() {
