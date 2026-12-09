@@ -3,23 +3,40 @@ import { service } from '@ember/service';
 import { restartableTask } from 'ember-concurrency';
 import { trackedTask } from 'reactiveweb/ember-concurrency';
 import { getLastEdited } from 'frontend-organization-portal/utils/get-last-edited';
+import {
+  findPageChanges,
+  listPageChangeCandidates,
+} from 'frontend-organization-portal/utils/page-change-requests';
 
 const siteChanges = ['site', 'organization-core-data', 'new-organisation'];
 const eventChanges = ['change-event', 'change-event-edit', 'new-organisation'];
 const pages = {
   'core-data': {
-    aggregates: ['organization-core-data', 'new-organisation'],
-    detailAggregates: ['site', 'change-event', 'change-event-edit'],
+    directAggregates: ['organization-core-data', 'new-organisation'],
+    recordCheckAggregates: ['site', 'change-event', 'change-event-edit'],
+    recordTypes: ['identifiers', 'structured-identifiers'],
   },
   sites: {
-    aggregates: ['site'],
-    detailAggregates: ['organization-core-data', 'new-organisation'],
+    directAggregates: ['site'],
+    recordCheckAggregates: ['organization-core-data', 'new-organisation'],
     recordTypes: ['sites', 'addresses', 'contact-points'],
+    organizationRelationships: ['sites', 'primary-site'],
   },
-  site: { detailAggregates: siteChanges },
-  'change-events': { aggregates: eventChanges },
-  'change-event': { detailAggregates: eventChanges },
-  'related-organizations': { aggregates: ['related-organizations'] },
+  site: { recordCheckAggregates: siteChanges },
+  'change-events': {
+    directAggregates: eventChanges,
+    recordTypes: [
+      'change-events',
+      'change-event-results',
+      'decisions',
+      'decision-activities',
+    ],
+  },
+  'change-event': { recordCheckAggregates: eventChanges },
+  'related-organizations': {
+    directAggregates: ['related-organizations'],
+    recordTypes: ['memberships', 'periods-of-time'],
+  },
 };
 
 const historyRole =
@@ -31,7 +48,7 @@ export default class PageLastEditedComponent extends Component {
   @service changeRequests;
 
   get canSeeHistory() {
-    if (!this.session.isAuthenticated) return false;
+    if (!this.session.isAuthenticated || !this.args.organization) return false;
     const role = this.role.activeRole;
     return (
       historyRole.test(role ?? '') ||
@@ -41,19 +58,30 @@ export default class PageLastEditedComponent extends Component {
 
   loadHistory = restartableTask(
     async (allowed, page, organization, recordIds, date) => {
-      if (!allowed || !organization) return null;
+      if (!allowed) return null;
       if (date) return { date };
 
       try {
-        return {
-          date: await getLastEdited(this.changeRequests, {
-            ...pages[page],
-            organization,
-            recordIds,
-          }),
+        const options = {
+          ...pages[page],
+          organization,
+          recordIds,
         };
+        const candidates = await listPageChangeCandidates(
+          this.changeRequests,
+          options,
+        );
+        const requests = await findPageChanges(
+          this.changeRequests,
+          candidates,
+          options,
+          1,
+        );
+        const latest = getLastEdited(requests);
+        if (!latest) return { date: null };
+        return { ...latest, candidates, options };
       } catch {
-        return { date: null };
+        return { error: true };
       }
     },
   );
@@ -67,8 +95,7 @@ export default class PageLastEditedComponent extends Component {
   ]);
 
   get result() {
-    return this.canSeeHistory && this.history.isFinished
-      ? this.history.value
-      : null;
+    if (!this.canSeeHistory || !this.history.isFinished) return null;
+    return this.history.value;
   }
 }
