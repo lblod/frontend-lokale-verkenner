@@ -19,6 +19,7 @@
       <:action>
         {{#if this.showAbbData}}
           {{#unless @model.organization.isRepresentativeBody}}
+          <ReportWrongData />
             <SecuredArea>
               <:edit>
                 <div class="au-u-text-right">
@@ -30,18 +31,15 @@
                   >
                     Bewerk
                   </AuLink>
-                  <ReportWrongData />
                 </div>
               </:edit>
             </SecuredArea>
           {{/unless}}
-        {{else if @model.kboOrganization.modified}}
-          <div class="au-u-text-right">
-            <ReportWrongData />
-          </div>
         {{/if}}
       </:action>
     </PageHeader>
+
+    
 
     <AuTabs as |Tab|>
       <Tab>
