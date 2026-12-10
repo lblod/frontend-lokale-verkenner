@@ -19,7 +19,7 @@
       <:action>
         {{#if this.showAbbData}}
           {{#unless @model.organization.isRepresentativeBody}}
-          <ReportWrongData />
+            <ReportWrongData />
             <SecuredArea>
               <:edit>
                 <div class="au-u-text-right">
@@ -38,8 +38,6 @@
         {{/if}}
       </:action>
     </PageHeader>
-
-    
 
     <AuTabs as |Tab|>
       <Tab>
