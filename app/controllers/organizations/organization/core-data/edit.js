@@ -90,18 +90,8 @@ export default class OrganizationsOrganizationCoreDataEditController extends Con
       this.model.address.error ||
       this.model.contact.error ||
       this.model.secondaryContact.error ||
-      (requiresKbo(this.model.organization) &&
-        this.model.identifierKBO?.error) ||
-      this.model.identifierSharepoint.error
+      (requiresKbo(this.model.organization) && this.model.identifierKBO?.error)
     );
-  }
-
-  get vendorsString() {
-    const vendors = this.model.organization.hasMany('vendors').value();
-    if (!vendors || !vendors.length) {
-      return 'Loket voor Lokale Besturen';
-    }
-    return vendors.map((item) => item.name).join(', ');
   }
 
   @action
@@ -135,19 +125,14 @@ export default class OrganizationsOrganizationCoreDataEditController extends Con
       address,
       contact,
       secondaryContact,
-      identifierSharepoint,
       identifierKBO,
-      structuredIdentifierSharepoint,
       structuredIdentifierKBO,
     } = this.model;
 
     // The juridische vorm, the werkingsgebied and the qualifications change
     // through a veranderingsgebeurtenis only: the request carries them as
     // they are, and a value the data lacks is not this page's to fill in.
-    await Promise.all([
-      organization.validate({ relaxMandatoryFoundingOrganization: true }),
-      identifierSharepoint.validate(),
-    ]);
+    await organization.validate({ relaxMandatoryFoundingOrganization: true });
     for (const key of CHANGE_EVENT_KEYS) {
       organization.removeError(key);
     }
@@ -219,24 +204,6 @@ export default class OrganizationsOrganizationCoreDataEditController extends Con
       if (requiresKboNumber) {
         records.push(setEmptyStringsToNull(structuredIdentifierKBO));
         records.push(identifierKBO);
-      }
-
-      // FIXME: If uncommented existing SharePoint identifier is not removed
-      // when user removes the value in the form. Commenting it a quick, dirty
-      // fix because it overwrites the previous value with an empty string
-      // instead of leaving it untouched.
-      // structuredIdentifierSharepoint = setEmptyStringsToNull(
-      //   structuredIdentifierSharepoint,
-      // );
-      // The route creates the SharePoint identifier when the organisation
-      // has none; it is only created when the user filled it in, otherwise
-      // it stays out of the request, and so out of `identifiers`.
-      if (
-        !identifierSharepoint.isNew ||
-        hasUserInput(structuredIdentifierSharepoint)
-      ) {
-        records.push(structuredIdentifierSharepoint);
-        records.push(identifierSharepoint);
       }
 
       records.push(setEmptyStringsToNull(organization));
@@ -356,7 +323,6 @@ export default class OrganizationsOrganizationCoreDataEditController extends Con
       contact,
       secondaryContact,
       structuredIdentifierKBO,
-      structuredIdentifierSharepoint,
     } = this.model;
 
     return [
@@ -366,7 +332,6 @@ export default class OrganizationsOrganizationCoreDataEditController extends Con
       [contact, PRIMARY_CONTACT_LABELS],
       [secondaryContact, SECONDARY_CONTACT_LABELS],
       [structuredIdentifierKBO, { 'local-id': ID_NAME.KBO }],
-      [structuredIdentifierSharepoint, { 'local-id': ID_NAME.SHAREPOINT }],
     ];
   }
 
@@ -384,9 +349,7 @@ export default class OrganizationsOrganizationCoreDataEditController extends Con
       address,
       contact,
       secondaryContact,
-      identifierSharepoint,
       identifierKBO,
-      structuredIdentifierSharepoint,
       structuredIdentifierKBO,
     } = this.model;
 
@@ -402,19 +365,13 @@ export default class OrganizationsOrganizationCoreDataEditController extends Con
       secondaryContact,
       address,
       identifierKBO,
-      identifierSharepoint,
     ]) {
       if (isLoaded(record)) {
         record.reset();
       }
     }
-    for (let record of [
-      structuredIdentifierKBO,
-      structuredIdentifierSharepoint,
-    ]) {
-      if (isLoaded(record)) {
-        record.rollbackAttributes();
-      }
+    if (isLoaded(structuredIdentifierKBO)) {
+      structuredIdentifierKBO.rollbackAttributes();
     }
   }
 

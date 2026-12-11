@@ -47,6 +47,12 @@ const LABELS = {
 
 const CREATABLE = [CLASSIFICATION.AGB.id, CLASSIFICATION.PROJECTVERENIGING.id];
 
+const STATUSES = [
+  { id: '63cc561de9188d64ba5840a42ae8f0d6', label: 'Actief' },
+  { id: 'd02c4e12bf88d2fdf5123b07f29c9311', label: 'Niet actief' },
+  { id: 'abf4fee82019f88cf122f986830621ab', label: 'In oprichting' },
+];
+
 function codeResource(id) {
   return {
     type: 'administrative-unit-classification-codes',
@@ -117,6 +123,16 @@ module('Acceptance | nieuwe organisatie aanvragen', function (hooks) {
         case 'organization-classification-code':
         case 'administrative-unit-classification-code':
           return { data: codeResource(id) };
+        case 'organization-status-code':
+          return {
+            data: {
+              type: 'organization-status-codes',
+              id,
+              attributes: {
+                label: STATUSES.find((status) => status.id === id)?.label,
+              },
+            },
+          };
         default:
           return { data: null };
       }
@@ -129,7 +145,18 @@ module('Acceptance | nieuwe organisatie aanvragen', function (hooks) {
       }
       return { data: [] };
     });
-    sinon.stub(adapter, 'findAll').resolves({ data: [] });
+    sinon.stub(adapter, 'findAll').callsFake(async (store, schema) => {
+      if (schema.modelName === 'organization-status-code') {
+        return {
+          data: STATUSES.map(({ id, label }) => ({
+            type: 'organization-status-codes',
+            id,
+            attributes: { label },
+          })),
+        };
+      }
+      return { data: [] };
+    });
     this.fetch = sinon.stub(window, 'fetch').callsFake(async (url) => {
       const { pathname } = new URL(url, window.location.origin);
       if (pathname === '/change-requests/permissions') {
@@ -170,6 +197,12 @@ module('Acceptance | nieuwe organisatie aanvragen', function (hooks) {
       .dom('#change-event-date')
       .exists('the oprichting card, with its date');
     assert.dom('#kbo-identifier').doesNotExist('no type chosen yet');
+    assert
+      .dom('#organization-legal-name')
+      .exists('the juridische naam, which fills in the naam');
+    assert
+      .dom('#organization-abb-name')
+      .doesNotExist('no Naam field to fill in');
 
     await click('#classification-select');
     assert.deepEqual(
@@ -187,6 +220,21 @@ module('Acceptance | nieuwe organisatie aanvragen', function (hooks) {
       .dom('#kbo-identifier')
       .exists('an AGB is registered with its KBO number');
     assert.dom('#legal-form-select').exists();
+  });
+
+  test('the status select offers the two statuses without "In oprichting", prefilled with "Actief"', async function (assert) {
+    await visit('/organisaties/nieuwe-organisatie');
+
+    assert
+      .dom('#status-select')
+      .includesText('Actief', 'the organisation starts as active');
+
+    await click('#status-select');
+    assert.deepEqual(
+      optionTexts().sort(),
+      ['Actief', 'Niet actief'],
+      'no "In oprichting" for a new organisation',
+    );
   });
 
   test('a KBO number that is not ten digits is explained on the field, and nothing is sent', async function (assert) {

@@ -55,7 +55,6 @@ const AGB = {
     identifiers: { data: [{ type: 'identifiers', id: 'identifier-kbo' }] },
     'primary-site': { data: null },
     'content-themes': { data: [{ type: 'concepts', id: 'theme-1' }] },
-    vendors: { data: [] },
   },
 };
 
@@ -223,6 +222,13 @@ module('Acceptance | kerngegevens bewerken', function (hooks) {
     assert.dom('#locations-select').doesNotExist();
     assert.dom('#additional-qualifications-select').doesNotExist();
     assert.dom('#organization-legal-name').exists('the rest stays editable');
+    assert.dom('#organization-abb-name').doesNotExist('no Naam field');
+    assert
+      .dom('#sharepoint-identifier')
+      .doesNotExist('no SharePoint identificator field');
+    assert
+      .dom('#edit-core-info-form')
+      .doesNotIncludeText('Digitaal platform', 'no Digitaal platform item');
   });
 
   test('a save whose apply failed keeps saving blocked and links to the kept request', async function (assert) {
@@ -257,6 +263,27 @@ module('Acceptance | kerngegevens bewerken', function (hooks) {
     await triggerEvent('#edit-core-info-form', 'submit');
 
     assert.strictEqual(submits(), 1, 'a second save sends nothing');
+  });
+
+  test('the view shows no tabs, no Naam item, and links the KBO number to the KBO website', async function (assert) {
+    await visit('/organisaties/org-agb/kerngegevens');
+
+    assert.dom('.au-c-tabs').doesNotExist('no KBO and ABB tabs');
+    assert
+      .dom('.au-c-card')
+      .includesText('AGB Aalst', 'the juridische naam is shown');
+    const labels = [...document.querySelectorAll('.au-c-card-item__label')].map(
+      (label) => label.textContent.trim(),
+    );
+    assert.notOk(labels.includes('Naam'), 'no Naam item');
+    assert.notOk(labels.includes('SharePoint identificator'));
+    assert.notOk(labels.includes('Digitaal platform'));
+    assert.ok(labels.includes('KBO nummer'));
+    assert
+      .dom(
+        'a[href="https://kbopub.economie.fgov.be/kbopub/zoeknummerform.html?nummer=0123456789"]',
+      )
+      .exists('the KBO number links to the organisation on the KBO website');
   });
 
   test('a KBO number another organisation holds is shown on the KBO field, in Dutch', async function (assert) {

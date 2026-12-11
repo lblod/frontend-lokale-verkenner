@@ -6,7 +6,6 @@ import { CENTRAL_WORSHIP_SERVICE_BLACKLIST } from 'frontend-organization-portal/
 import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
 import { query as queryBuilder } from '@warp-drive/legacy/compat/builders';
 import { getClassificationIdsForRole } from 'frontend-organization-portal/utils/classification-identifiers';
-import { convertClassificationToGroups } from 'frontend-organization-portal/utils/group-classifications';
 
 export default class ClassificationSelectComponent extends Component {
   @service store;
@@ -70,7 +69,7 @@ export default class ClassificationSelectComponent extends Component {
       this.args.onChange(codes.slice()[0]);
     }
 
-    return convertClassificationToGroups(codes);
+    return codes;
   });
 
   classifications = trackedTask(this, this.loadClassificationsTask, () => [
