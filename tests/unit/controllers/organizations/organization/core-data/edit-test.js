@@ -65,94 +65,65 @@ module(
      * contact points the route creates when the organisation has none.
      */
     this.coreDataModel = function () {
-      const [
-        organization,
-        ,
-        ,
-        ,
-        identifierKBO,
-        structuredIdentifierKBO,
-        identifierSharepoint,
-        structuredIdentifierSharepoint,
-      ] = this.store.push({
-        data: [
-          {
-            type: 'organization',
-            id: 'org-1',
-            attributes: { name: 'Gemeente Test', legalName: 'Gemeente Test' },
-            relationships: {
-              classification: {
-                data: {
-                  type: 'administrative-unit-classification-code',
-                  id: CLASSIFICATION.MUNICIPALITY.id,
+      const [organization, , , , identifierKBO, structuredIdentifierKBO] =
+        this.store.push({
+          data: [
+            {
+              type: 'organization',
+              id: 'org-1',
+              attributes: { name: 'Gemeente Test', legalName: 'Gemeente Test' },
+              relationships: {
+                classification: {
+                  data: {
+                    type: 'administrative-unit-classification-code',
+                    id: CLASSIFICATION.MUNICIPALITY.id,
+                  },
                 },
-              },
-              organizationStatus: {
-                data: { type: 'organization-status-code', id: 'status-1' },
-              },
-              legalForm: { data: { type: 'concept', id: 'legal-form-1' } },
-              identifiers: {
-                data: [
-                  { type: 'identifier', id: 'identifier-kbo' },
-                  { type: 'identifier', id: 'identifier-sharepoint' },
-                ],
-              },
-              primarySite: { data: null },
-              sites: { data: [] },
-              contentThemes: { data: [] },
-              additionalQualifications: { data: [] },
-            },
-          },
-          {
-            type: 'administrative-unit-classification-code',
-            id: CLASSIFICATION.MUNICIPALITY.id,
-            attributes: { label: 'Gemeente' },
-          },
-          {
-            type: 'organization-status-code',
-            id: 'status-1',
-            attributes: { label: 'Actief' },
-          },
-          {
-            type: 'concept',
-            id: 'legal-form-1',
-            attributes: { label: 'Gemeente' },
-          },
-          {
-            type: 'identifier',
-            id: 'identifier-kbo',
-            attributes: { idName: ID_NAME.KBO },
-            relationships: {
-              structuredIdentifier: {
-                data: { type: 'structured-identifier', id: 'structured-kbo' },
+                organizationStatus: {
+                  data: { type: 'organization-status-code', id: 'status-1' },
+                },
+                legalForm: { data: { type: 'concept', id: 'legal-form-1' } },
+                identifiers: {
+                  data: [{ type: 'identifier', id: 'identifier-kbo' }],
+                },
+                primarySite: { data: null },
+                sites: { data: [] },
+                contentThemes: { data: [] },
+                additionalQualifications: { data: [] },
               },
             },
-          },
-          {
-            type: 'structured-identifier',
-            id: 'structured-kbo',
-            attributes: { localId: '0123456789' },
-          },
-          {
-            type: 'identifier',
-            id: 'identifier-sharepoint',
-            attributes: { idName: ID_NAME.SHAREPOINT },
-            relationships: {
-              structuredIdentifier: {
-                data: {
-                  type: 'structured-identifier',
-                  id: 'structured-sharepoint',
+            {
+              type: 'administrative-unit-classification-code',
+              id: CLASSIFICATION.MUNICIPALITY.id,
+              attributes: { label: 'Gemeente' },
+            },
+            {
+              type: 'organization-status-code',
+              id: 'status-1',
+              attributes: { label: 'Actief' },
+            },
+            {
+              type: 'concept',
+              id: 'legal-form-1',
+              attributes: { label: 'Gemeente' },
+            },
+            {
+              type: 'identifier',
+              id: 'identifier-kbo',
+              attributes: { idName: ID_NAME.KBO },
+              relationships: {
+                structuredIdentifier: {
+                  data: { type: 'structured-identifier', id: 'structured-kbo' },
                 },
               },
             },
-          },
-          {
-            type: 'structured-identifier',
-            id: 'structured-sharepoint',
-            attributes: { localId: null },
-          },
-        ],
-      });
+            {
+              type: 'structured-identifier',
+              id: 'structured-kbo',
+              attributes: { localId: '0123456789' },
+            },
+          ],
+        });
 
       return {
         organization,
@@ -160,19 +131,15 @@ module(
         contact: createPrimaryContact(this.store),
         secondaryContact: createSecondaryContact(this.store),
         identifierKBO,
-        identifierSharepoint,
         structuredIdentifierKBO,
-        structuredIdentifierSharepoint,
         regions: [],
-        vendors: [],
       };
     };
 
     /**
      * The model of the route for a municipality with a primary site, its
      * address and primary contact point, but without a secondary contact
-     * point and without a SharePoint identifier: the route creates those as
-     * placeholders (and adds the identifier to `organization.identifiers`).
+     * point: the route creates it as a placeholder.
      */
     this.coreDataModelWithPlaceholders = async function () {
       const [organization, site, address, contact] = this.store.push({
@@ -243,9 +210,6 @@ module(
       const identifierKBO = identifiers.find(
         ({ idName }) => idName === ID_NAME.KBO,
       );
-      const identifierSharepoint = identifiers.find(
-        ({ idName }) => idName === ID_NAME.SHAREPOINT,
-      );
 
       return {
         organization,
@@ -254,23 +218,14 @@ module(
         contact,
         secondaryContact: createSecondaryContact(this.store),
         identifierKBO,
-        identifierSharepoint,
         structuredIdentifierKBO: await identifierKBO.structuredIdentifier,
-        structuredIdentifierSharepoint:
-          await identifierSharepoint.structuredIdentifier,
         regions: [],
-        vendors: [],
       };
     };
 
     test('it submits the identifiers and the organisation as one change request', async function (assert) {
-      const {
-        organization,
-        identifierKBO,
-        identifierSharepoint,
-        structuredIdentifierKBO,
-        structuredIdentifierSharepoint,
-      } = this.controller.model;
+      const { organization, identifierKBO, structuredIdentifierKBO } =
+        this.controller.model;
       organization.name = 'Stad Test';
       organization.legalName = 'Stad Test';
       organization.purpose = '';
@@ -287,13 +242,7 @@ module(
       assert.strictEqual(target, 'org-1');
       assert.deepEqual(
         records,
-        [
-          structuredIdentifierKBO,
-          identifierKBO,
-          structuredIdentifierSharepoint,
-          identifierSharepoint,
-          organization,
-        ],
+        [structuredIdentifierKBO, identifierKBO, organization],
         'the contact data of a municipality is not editable, so the address, contact points and site stay out',
       );
       assert.strictEqual(
@@ -367,9 +316,7 @@ module(
         contact,
         secondaryContact,
         identifierKBO,
-        identifierSharepoint,
         structuredIdentifierKBO,
-        structuredIdentifierSharepoint,
       } = this.controller.model;
       Object.assign(address, {
         street: 'Kerkstraat',
@@ -400,8 +347,6 @@ module(
           primarySite,
           structuredIdentifierKBO,
           identifierKBO,
-          structuredIdentifierSharepoint,
-          identifierSharepoint,
           organization,
         ],
         'dependencies come first: the address and the contact point, then the site, then the organisation; the secondary contact point the user left empty stays out',
@@ -463,8 +408,7 @@ module(
     });
 
     test('it sends the request of an organisation that lacks NIS and OVO identifiers without the placeholder identifiers the route adds', async function (assert) {
-      const { organization, identifierKBO, identifierSharepoint } =
-        this.controller.model;
+      const { organization, identifierKBO } = this.controller.model;
       // The route adds a new identifier for every missing name to
       // organization.identifiers; this organisation lacks NIS and OVO.
       this.owner.register(
@@ -476,7 +420,7 @@ module(
       );
       const identifiers = await organization.identifiers;
       identifiers.push(...route.createMissingIdentifiers(identifiers));
-      assert.strictEqual(identifiers.length, 4);
+      assert.strictEqual(identifiers.length, 3);
       organization.legalName = 'Stad Test';
 
       // The real submit, with the backend stubbed
@@ -517,10 +461,7 @@ module(
       assert.strictEqual(organizationOp.attributes['legal-name'], 'Stad Test');
       assert.deepEqual(
         organizationOp.relationships.identifiers.data,
-        [
-          { type: 'identifiers', id: identifierKBO.id },
-          { type: 'identifiers', id: identifierSharepoint.id },
-        ],
+        [{ type: 'identifiers', id: identifierKBO.id }],
         'only the persisted identifiers; the placeholders for NIS and OVO are left out',
       );
       assert.true(this.transitionTo.calledOnce, 'the page is left');
@@ -555,10 +496,8 @@ module(
     });
 
     test('it names the fields someone else changed and rebuilds the form when the service holds the request', async function (assert) {
-      const { organization, structuredIdentifierSharepoint } =
-        this.controller.model;
+      const { organization } = this.controller.model;
       organization.legalName = 'Stad Test';
-      structuredIdentifierSharepoint.localId = '42';
       this.submit.rejects(
         new ChangeRequestError('De wijziging werd niet doorgevoerd.', {
           status: 201,
@@ -571,17 +510,6 @@ module(
               base: 'Gemeente Test',
               current: 'Gemeente Test-Oost',
               proposed: 'Stad Test',
-              'competing-requests': [],
-            },
-            {
-              resource: {
-                type: 'structured-identifiers',
-                id: 'structured-sharepoint',
-              },
-              key: 'local-id',
-              base: null,
-              current: '41',
-              proposed: '42',
               'competing-requests': [],
             },
             {
@@ -624,7 +552,7 @@ module(
         this.controller.heldRequest,
         {
           id: REQUEST_ID,
-          fields: ['Juridische naam', 'SharePoint identificator', 'id-name'],
+          fields: ['Juridische naam', 'id-name'],
           reloadFailed: false,
           waiting: false,
         },
@@ -735,7 +663,7 @@ module(
       assert.strictEqual(this.controller.failedRequestId, null);
     });
 
-    test('it leaves the contact point and the SharePoint identifier the route created out of the request when the user left them empty', async function (assert) {
+    test('it leaves the contact point the route created out of the request when the user left it empty', async function (assert) {
       this.owner
         .lookup('service:features')
         .setup({ 'edit-contact-data': true });
@@ -746,7 +674,6 @@ module(
         identifierKBO,
         structuredIdentifierKBO,
         secondaryContact,
-        identifierSharepoint,
       } = this.controller.model;
       organization.legalName = 'Stad Twee';
       this.submit.resolves(
@@ -759,14 +686,13 @@ module(
       assert.deepEqual(
         this.submit.firstCall.args[2],
         [structuredIdentifierKBO, identifierKBO, organization],
-        'neither the placeholders nor the site, whose contact points nobody changed',
+        'neither the placeholder nor the site, whose contact points nobody changed',
       );
       assert.deepEqual(site.hasMany('contacts').ids(), ['contact-2']);
       assert.true(secondaryContact.isNew);
-      assert.true(identifierSharepoint.isNew);
     });
 
-    test('it submits and links the contact point and the SharePoint identifier the route created once the user filled them in', async function (assert) {
+    test('it submits the contact point the route created once the user filled it in', async function (assert) {
       this.owner
         .lookup('service:features')
         .setup({ 'edit-contact-data': true });
@@ -778,11 +704,8 @@ module(
         structuredIdentifierKBO,
         contact,
         secondaryContact,
-        identifierSharepoint,
-        structuredIdentifierSharepoint,
       } = this.controller.model;
       secondaryContact.telephone = '+3253779300';
-      structuredIdentifierSharepoint.localId = '42';
       this.submit.resolves(
         new Map([[structuredIdentifierKBO, structuredIdentifierKBO]]),
       );
@@ -795,8 +718,6 @@ module(
         site,
         structuredIdentifierKBO,
         identifierKBO,
-        structuredIdentifierSharepoint,
-        identifierSharepoint,
         organization,
       ]);
       assert.deepEqual(site.hasMany('contacts').value().slice(), [
