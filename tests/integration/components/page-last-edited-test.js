@@ -15,11 +15,49 @@ module('Integration | Component | page-last-edited', function (hooks) {
       },
     );
     this.owner.register(
-      'service:role',
+      'service:current-session',
       class extends Service {
-        activeRole = 'editeerder';
+        roles = ['editeerder'];
       },
     );
+  });
+
+  const reader = 'ABBLokaleVerkenner-lezer';
+  const editor = 'ABBLokaleVerkenner-editeerder';
+
+  for (const [description, roles] of [
+    ['reader first', [reader, editor]],
+    ['editor first', [editor, reader]],
+  ]) {
+    test(`history is visible with a Lokale Verkenner editor role (${description})`, async function (assert) {
+      this.owner.lookup('service:current-session').roles = roles;
+
+      await render(hbs`
+        <PageLastEdited
+          @page="core-data"
+          @organization="organization-1"
+          @date="2026-12-09T12:00:00Z"
+        />
+      `);
+
+      assert.dom('[data-test-page-last-edited]').includesText('09-12-2026');
+      assert.dom('[data-test-view-last-change]').exists();
+    });
+  }
+
+  test('history is hidden for a reader-only Lokale Verkenner session', async function (assert) {
+    this.owner.lookup('service:current-session').roles = [reader];
+
+    await render(hbs`
+      <PageLastEdited
+        @page="core-data"
+        @organization="organization-1"
+        @date="2026-12-09T12:00:00Z"
+      />
+    `);
+
+    assert.dom('[data-test-page-last-edited]').doesNotExist();
+    assert.dom('[data-test-view-last-change]').doesNotExist();
   });
 
   test('the history controls keep their space while requests load', async function (assert) {

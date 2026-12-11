@@ -46,17 +46,20 @@ const historyRole =
 
 export default class PageLastEditedComponent extends Component {
   @service session;
-  @service role;
+  @service currentSession;
   @service changeRequests;
 
   @tracked openedHistory = null;
 
   get canSeeHistory() {
     if (!this.session.isAuthenticated || !this.args.organization) return false;
-    const role = this.role.activeRole;
+    const roles = this.currentSession.roles ?? [];
     return (
-      historyRole.test(role ?? '') ||
-      (this.session.isMockLoginSession && role === 'Gebruiker')
+      roles.some(
+        (role) =>
+          role === 'ABBLokaleVerkenner-editeerder' || historyRole.test(role),
+      ) ||
+      (this.session.isMockLoginSession && roles.includes('Gebruiker'))
     );
   }
 
