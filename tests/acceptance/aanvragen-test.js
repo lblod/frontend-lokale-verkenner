@@ -495,7 +495,6 @@ module('Acceptance | aanvragen', function (hooks) {
       ['Alle aanvragen', 'Aanvraag Organisatie 1', 'Aanvraagformulier'],
       'the way back is the breadcrumb, as the design shows it',
     );
-    assert.ok(breadcrumb, 'a way back to the list');
     assert
       .dom('nav[aria-label="breadcrumbs"] a[href="/organisaties"]')
       .hasText('Organisaties');
