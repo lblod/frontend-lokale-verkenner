@@ -56,22 +56,6 @@
             <:card as |Card|>
               <Card.Columns>
                 <:left as |Item|>
-                  <Item @labelFor="organization-abb-name" @required={{true}}>
-                    <:label>Naam</:label>
-                    <:content as |hasError|>
-                      <TrimInput
-                        @width="block"
-                        @disabled={{true}}
-                        @value={{@model.organization.abbName}}
-                        @onUpdate={{fn (mut @model.organization.name)}}
-                        @error={{hasError}}
-                        id="organization-abb-name"
-                      />
-                    </:content>
-                    <:helpText>
-                      {{help-text "abbName"}}
-                    </:helpText>
-                  </Item>
                   <Item
                     @labelFor="organization-legal-name"
                     @required={{true}}
@@ -375,23 +359,6 @@
                       </:error>
                     </Item>
                   {{/if}}
-                  <Item
-                    @labelFor="sharepoint-identifier"
-                    @errorMessage={{@model.identifierSharepoint.error.structuredIdentifier.message}}
-                  >
-                    <:label>{{@model.identifierSharepoint.idName}}</:label>
-                    <:content as |hasError|>
-                      <TrimInput
-                        @width="block"
-                        @value={{@model.structuredIdentifierSharepoint.localId}}
-                        @onUpdate={{fn
-                          (mut @model.structuredIdentifierSharepoint.localId)
-                        }}
-                        @error={{hasError}}
-                        id="sharepoint-identifier"
-                      />
-                    </:content>
-                  </Item>
                   {{#if
                     (or
                       @model.organization.isMunicipality
@@ -413,12 +380,6 @@
                       </:content>
                     </Item>
                   {{/if}}
-                  <Item>
-                    <:label>Digitaal platform</:label>
-                    <:content>
-                      {{this.vendorsString}}
-                    </:content>
-                  </Item>
                 </:right>
               </Card.Columns>
             </:card>

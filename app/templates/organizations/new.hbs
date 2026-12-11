@@ -54,22 +54,6 @@
       <:card as |Card|>
         <Card.Columns>
           <:left as |Item|>
-            <Item @labelFor="organization-abb-name" @required={{true}}>
-              <:label>Naam</:label>
-              <:content as |hasError|>
-                <TrimInput
-                  @width="block"
-                  @disabled={{true}}
-                  @value={{this.currentOrganizationModel.abbName}}
-                  @onUpdate={{fn (mut this.currentOrganizationModel.name)}}
-                  @error={{hasError}}
-                  id="organization-abb-name"
-                />
-              </:content>
-              <:helpText>
-                {{help-text "abbName"}}
-              </:helpText>
-            </Item>
             <Item
               @labelFor="organization-legal-name"
               @required={{true}}
@@ -279,6 +263,7 @@
                   }}
                   @error={{hasError}}
                   @id="status-select"
+                  @excludeInFormation={{true}}
                 />
               </:content>
             </Item>
@@ -321,23 +306,6 @@
                 </:error>
               </Item>
             {{/if}}
-            <Item
-              @labelFor="sharepoint-identifier"
-              @errorMessage={{@model.identifierSharepoint.error.structuredIdentifier.message}}
-            >
-              <:label>{{@model.identifierSharepoint.idName}}</:label>
-              <:content as |hasError|>
-                <TrimInput
-                  @width="block"
-                  @value={{@model.structuredIdentifierSharepoint.localId}}
-                  @onUpdate={{fn
-                    (mut @model.structuredIdentifierSharepoint.localId)
-                  }}
-                  @error={{hasError}}
-                  id="sharepoint-identifier"
-                />
-              </:content>
-            </Item>
           </:right>
         </Card.Columns>
       </:card>
