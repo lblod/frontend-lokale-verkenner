@@ -14,7 +14,24 @@
   {{#if this.isOpen}}
     <div class="page-change-history__details" data-test-history-entry-details>
       {{#if @entry.operations.length}}
-        <ChangeRequests::Operations @operations={{@entry.operations}} />
+        {{#each this.records as |record|}}
+          <AuPanel class="au-u-padding" data-test-operation={{record.type}}>
+            <AuHeading @level="3" @skin="5" class="au-u-margin-bottom-small">
+              {{record.label}}
+            </AuHeading>
+            <dl class="au-c-dl">
+              {{#each record.fields as |field|}}
+                <dt>{{field.label}}</dt>
+                <dd>
+                  <ChangeRequests::FieldValue
+                    @field={{field}}
+                    @operations={{@entry.operations}}
+                  />
+                </dd>
+              {{/each}}
+            </dl>
+          </AuPanel>
+        {{/each}}
       {{else if (eq @entry.operations null)}}
         <p>De details van deze wijziging konden niet worden geladen.</p>
       {{else}}
