@@ -18,6 +18,7 @@
       </:subtitle>
       <:action>
         {{#unless @model.organization.isRepresentativeBody}}
+          <ReportWrongData />
           <SecuredArea>
             <:edit>
               <div class="au-u-text-right">
@@ -29,7 +30,6 @@
                 >
                   Bewerk
                 </AuLink>
-                <ReportWrongData />
               </div>
             </:edit>
           </SecuredArea>
