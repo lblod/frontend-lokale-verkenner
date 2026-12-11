@@ -17,6 +17,7 @@ const pages = {
     directAggregates: ['organization-core-data', 'new-organisation'],
     recordCheckAggregates: ['site', 'change-event', 'change-event-edit'],
     recordTypes: ['identifiers', 'structured-identifiers'],
+    organizationRelationships: ['primary-site'],
   },
   sites: {
     directAggregates: ['site'],
