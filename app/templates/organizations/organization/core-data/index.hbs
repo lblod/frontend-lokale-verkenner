@@ -1,12 +1,23 @@
 <div class="au-c-body-container au-c-body-container--scroll">
   <div class="au-o-box au-o-flow au-o-flow--large">
-    <PageHeader>
+    <PageHeader
+      @historyPage="core-data"
+      @historyOrganization={{@model.organization.id}}
+      @historyRecordIds={{array
+        @model.organization.id
+        @model.organization.primarySite.address.id
+        @model.primaryContact.id
+        @model.secondaryContact.id
+      }}
+      @historyDate={{unless this.showAbbData @model.kboOrganization.modified}}
+    >
       <:title>Kerngegevens</:title>
       <:subtitle>{{@model.organization.abbName}}
         ({{@model.organization.classification.label}})
       </:subtitle>
       <:action>
         {{#unless @model.organization.isRepresentativeBody}}
+          <ReportWrongData />
           <SecuredArea>
             <:edit>
               <div class="au-u-text-right">
@@ -18,7 +29,6 @@
                 >
                   Bewerk
                 </AuLink>
-                <ReportWrongData />
               </div>
             </:edit>
           </SecuredArea>

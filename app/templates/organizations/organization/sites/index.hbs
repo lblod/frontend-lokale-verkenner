@@ -1,4 +1,8 @@
-<PageHeader class="au-o-box">
+<PageHeader
+  class="au-o-box"
+  @historyPage="sites"
+  @historyOrganization={{@model.organization.id}}
+>
   <:title>Vestigingen</:title>
   <:subtitle>{{@model.organization.abbName}}
     ({{@model.organization.classification.label}})</:subtitle>

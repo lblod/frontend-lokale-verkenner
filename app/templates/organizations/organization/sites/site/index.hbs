@@ -1,6 +1,15 @@
 <div class="au-c-body-container au-c-body-container--scroll">
   <div class="au-o-box au-o-flow au-o-flow--large">
-    <PageHeader>
+    <PageHeader
+      @historyPage="site"
+      @historyOrganization={{@model.organization.id}}
+      @historyRecordIds={{array
+        @model.site.id
+        @model.site.address.id
+        @model.primaryContact.id
+        @model.secondaryContact.id
+      }}
+    >
       <:title>Vestiging: {{@model.site.address.fullAddress}}</:title>
       <:subtitle>{{@model.organization.abbName}}</:subtitle>
       <:action>

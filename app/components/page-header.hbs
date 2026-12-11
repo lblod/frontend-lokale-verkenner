@@ -1,10 +1,23 @@
 <header ...attributes>
-  {{#if (has-block "action")}}
+  {{#if (or (has-block "action") @historyPage)}}
     <AuToolbar>
       <AuHeading>
         {{yield to="title"}}
       </AuHeading>
-      {{yield to="action"}}
+      {{#if @historyPage}}
+        <div class="au-u-text-right">
+          <PageLastEdited
+            @page={{@historyPage}}
+            @organization={{@historyOrganization}}
+            @recordIds={{@historyRecordIds}}
+            @date={{@historyDate}}
+          >
+            {{yield to="action"}}
+          </PageLastEdited>
+        </div>
+      {{else}}
+        {{yield to="action"}}
+      {{/if}}
     </AuToolbar>
   {{else if (has-block "alert")}}
     <AuToolbar>
@@ -23,5 +36,4 @@
       {{yield to="subtitle"}}
     </AuHeading>
   {{/if}}
-
 </header>
