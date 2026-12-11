@@ -326,6 +326,9 @@ module('Acceptance | aanvragen', function (hooks) {
       (link) => link.textContent.trim() === 'Aanvragen',
     );
     assert.ok(breadcrumb, 'a way back to the list');
+    assert
+      .dom('nav[aria-label="breadcrumbs"] a[href="/organisaties"]')
+      .hasText('Organisaties');
 
     await click('[data-test-action="goedkeuring"]');
     assert.dom('[data-test-step-confirm]').exists('the modal is open');

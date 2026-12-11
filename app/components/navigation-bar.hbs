@@ -9,17 +9,6 @@
           </a>
         </li>
       {{/if}}
-      {{#if (eq this.router.currentRouteName "aanvragen.index")}}
-        <li class="au-c-list-horizontal__item">
-          <AuLink
-            @route="organizations"
-            @icon="arrow-left"
-            @iconAlignment="left"
-          >
-            Organisaties
-          </AuLink>
-        </li>
-      {{/if}}
       {{#each (breadcrumbs) as |breadcrumb|}}
         <li class="au-c-list-horizontal__item">
           {{#if (is-last breadcrumb (breadcrumbs))}}
