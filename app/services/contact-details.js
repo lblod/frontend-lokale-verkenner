@@ -1,10 +1,10 @@
 import Service, { service } from '@ember/service';
 import { findRecord } from '@warp-drive/legacy/compat/builders';
-import { isActivePosition } from 'frontend-organization-portal/utils/position';
+import { isActivePosition } from 'frontend-lokale-verkenner/utils/position';
 import {
   findPrimaryContact,
   findSecondaryContact,
-} from 'frontend-organization-portal/models/contact-point';
+} from 'frontend-lokale-verkenner/models/contact-point';
 
 export default class ContactDetailsService extends Service {
   @service store;

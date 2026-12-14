@@ -1,5 +1,5 @@
 import Controller from '@ember/controller';
-import { ID_NAME } from 'frontend-organization-portal/models/identifier';
+import { ID_NAME } from 'frontend-lokale-verkenner/models/identifier';
 
 export default class OrganizationsOrganizationCoreDataIndexController extends Controller {
   isKboIdentifier(identifier) {

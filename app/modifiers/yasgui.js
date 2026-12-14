@@ -1,5 +1,5 @@
 import { modifier } from 'ember-modifier';
-import config from 'frontend-organization-portal/config/environment';
+import config from 'frontend-lokale-verkenner/config/environment';
 import Yasgui from '@triply/yasgui';
 import '@triply/yasgui/build/yasgui.min.css';
 

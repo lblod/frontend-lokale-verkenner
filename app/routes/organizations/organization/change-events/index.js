@@ -4,7 +4,7 @@ import { findRecord, query } from '@warp-drive/legacy/compat/builders';
 import {
   KIND,
   STATUS,
-} from 'frontend-organization-portal/constants/change-requests';
+} from 'frontend-lokale-verkenner/constants/change-requests';
 
 /**
  * The statuses of a request that ABB still has to decide on.

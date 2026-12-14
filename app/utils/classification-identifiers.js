@@ -1,4 +1,4 @@
-import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
+import { CLASSIFICATION } from 'frontend-lokale-verkenner/models/administrative-unit-classification-code';
 
 /**
  * Retrieve a list of classification code that are valid for a user with the

@@ -1,12 +1,12 @@
 import { module, test } from 'qunit';
-import { setupTest } from 'frontend-organization-portal/tests/helpers';
-import { MEMBERSHIP_ROLES_MAPPING } from 'frontend-organization-portal/models/membership-role';
-import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
-import { REGERING_CLASSIFICATION_ID } from 'frontend-organization-portal/constants/classification';
+import { setupTest } from 'frontend-lokale-verkenner/tests/helpers';
+import { MEMBERSHIP_ROLES_MAPPING } from 'frontend-lokale-verkenner/models/membership-role';
+import { CLASSIFICATION } from 'frontend-lokale-verkenner/models/administrative-unit-classification-code';
+import { REGERING_CLASSIFICATION_ID } from 'frontend-lokale-verkenner/constants/classification';
 import {
   FEDERALE_REGERING_ID,
   VLAAMSE_REGERING_ID,
-} from 'frontend-organization-portal/constants/special-organizations';
+} from 'frontend-lokale-verkenner/constants/special-organizations';
 
 module('Unit | Model | membership', function (hooks) {
   setupTest(hooks);

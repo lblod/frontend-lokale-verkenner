@@ -6,7 +6,7 @@ import { findRecord } from '@warp-drive/legacy/compat/builders';
 import {
   isOrganizationType,
   resourceLabel,
-} from 'frontend-organization-portal/constants/change-requests';
+} from 'frontend-lokale-verkenner/constants/change-requests';
 
 /**
  * A record a change request points at, by name: a `{ type, id }` identifier

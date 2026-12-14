@@ -1,7 +1,7 @@
 import Route from '@ember/routing/route';
 import { service } from '@ember/service';
 import { findRecord } from '@warp-drive/legacy/compat/builders';
-import { ChangeRequestError } from 'frontend-organization-portal/services/change-requests';
+import { ChangeRequestError } from 'frontend-lokale-verkenner/services/change-requests';
 
 /**
  * One change request: the document of the service with its steps, conflicts

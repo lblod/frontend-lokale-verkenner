@@ -2,7 +2,7 @@ import Component from '@glimmer/component';
 import { service } from '@ember/service';
 import { task } from 'ember-concurrency';
 import { findAll } from '@warp-drive/legacy/compat/builders';
-import { ORGANIZATION_STATUS } from 'frontend-organization-portal/models/organization-status-code';
+import { ORGANIZATION_STATUS } from 'frontend-lokale-verkenner/models/organization-status-code';
 
 export default class OrganizationStatusSelectComponent extends Component {
   @service store;

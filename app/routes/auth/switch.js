@@ -1,6 +1,6 @@
 import Route from '@ember/routing/route';
 import { service } from '@ember/service';
-import ENV from 'frontend-organization-portal/config/environment';
+import ENV from 'frontend-lokale-verkenner/config/environment';
 
 export default class AuthSwitchRoute extends Route {
   @service router;

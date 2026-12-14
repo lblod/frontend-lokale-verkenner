@@ -1,9 +1,9 @@
 import { module, test } from 'qunit';
 import sinon from 'sinon';
-import { setupRenderingTest } from 'frontend-organization-portal/tests/helpers';
+import { setupRenderingTest } from 'frontend-lokale-verkenner/tests/helpers';
 import { click, fillIn, render } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
-import { ChangeRequestError } from 'frontend-organization-portal/services/change-requests';
+import { ChangeRequestError } from 'frontend-lokale-verkenner/services/change-requests';
 
 const TEMPLATE = hbs`
   <AuModalContainer />

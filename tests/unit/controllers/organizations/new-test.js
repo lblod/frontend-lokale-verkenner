@@ -1,20 +1,20 @@
 import { module, test } from 'qunit';
 import sinon from 'sinon';
-import { setupTest } from 'frontend-organization-portal/tests/helpers';
-import NewController from 'frontend-organization-portal/controllers/organizations/new';
+import { setupTest } from 'frontend-lokale-verkenner/tests/helpers';
+import NewController from 'frontend-lokale-verkenner/controllers/organizations/new';
 import {
   ChangeRequestError,
   kboConflictMessage,
-} from 'frontend-organization-portal/services/change-requests';
+} from 'frontend-lokale-verkenner/services/change-requests';
 import {
   createPrimaryContact,
   createSecondaryContact,
-} from 'frontend-organization-portal/models/contact-point';
-import { ID_NAME } from 'frontend-organization-portal/models/identifier';
-import { ORGANIZATION_STATUS } from 'frontend-organization-portal/models/organization-status-code';
-import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
-import { CHANGE_EVENT_TYPE } from 'frontend-organization-portal/models/change-event-type';
-import { DECISION_LINK_REASON } from 'frontend-organization-portal/constants/decision-link-reasons';
+} from 'frontend-lokale-verkenner/models/contact-point';
+import { ID_NAME } from 'frontend-lokale-verkenner/models/identifier';
+import { ORGANIZATION_STATUS } from 'frontend-lokale-verkenner/models/organization-status-code';
+import { CLASSIFICATION } from 'frontend-lokale-verkenner/models/administrative-unit-classification-code';
+import { CHANGE_EVENT_TYPE } from 'frontend-lokale-verkenner/models/change-event-type';
+import { DECISION_LINK_REASON } from 'frontend-lokale-verkenner/constants/decision-link-reasons';
 
 const AGB_URI = `http://data.vlaanderen.be/id/concept/BestuurseenheidClassificatieCode/${CLASSIFICATION.AGB.id}`;
 const REQUEST_ID = '25e29be4-7c4e-4044-9357-2196fa23a17e';
@@ -749,7 +749,7 @@ module('Unit | Controller | organizations/new', function (hooks) {
   test('the create form starts the organisation as "Actief"', async function (assert) {
     this.owner.register(
       'route:organizations/new',
-      (await import('frontend-organization-portal/routes/organizations/new'))
+      (await import('frontend-lokale-verkenner/routes/organizations/new'))
         .default,
     );
     const route = this.owner.lookup('route:organizations/new');

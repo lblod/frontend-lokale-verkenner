@@ -3,11 +3,11 @@ import { service } from '@ember/service';
 import { action } from '@ember/object';
 import { tracked } from '@glimmer/tracking';
 import { dropTask } from 'ember-concurrency';
-import { ChangeRequestError } from 'frontend-organization-portal/services/change-requests';
+import { ChangeRequestError } from 'frontend-lokale-verkenner/services/change-requests';
 import {
   STEP,
   fieldLabel,
-} from 'frontend-organization-portal/constants/change-requests';
+} from 'frontend-lokale-verkenner/constants/change-requests';
 
 /** What each step asks of the user, in the design's words. */
 const STEPS = {

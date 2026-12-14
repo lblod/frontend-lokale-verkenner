@@ -8,12 +8,12 @@ import {
   CHANGE_EVENT_TYPE,
   MultipleOrganizationTypeIdList,
   isNameChangeType,
-} from 'frontend-organization-portal/models/change-event-type';
-import { ORGANIZATION_STATUS } from 'frontend-organization-portal/models/organization-status-code';
-import isAdditionalQualificationChangeEvent from 'frontend-organization-portal/helpers/is-additional-qualification-change-event';
-import { ChangeRequestError } from 'frontend-organization-portal/services/change-requests';
-import isMostRecentChangeEvent from 'frontend-organization-portal/utils/is-most-recent-change-event';
-import { isLoaded } from 'frontend-organization-portal/utils/records';
+} from 'frontend-lokale-verkenner/models/change-event-type';
+import { ORGANIZATION_STATUS } from 'frontend-lokale-verkenner/models/organization-status-code';
+import isAdditionalQualificationChangeEvent from 'frontend-lokale-verkenner/helpers/is-additional-qualification-change-event';
+import { ChangeRequestError } from 'frontend-lokale-verkenner/services/change-requests';
+import isMostRecentChangeEvent from 'frontend-lokale-verkenner/utils/is-most-recent-change-event';
+import { isLoaded } from 'frontend-lokale-verkenner/utils/records';
 
 /**
  * The status an organisation has after a change event of the type, as OP's

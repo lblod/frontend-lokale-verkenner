@@ -2,7 +2,7 @@ import Route from '@ember/routing/route';
 import { service } from '@ember/service';
 import { keepLatestTask } from 'ember-concurrency';
 import { query } from '@warp-drive/legacy/compat/builders';
-import { LISTED_KINDS } from 'frontend-organization-portal/constants/change-requests';
+import { LISTED_KINDS } from 'frontend-lokale-verkenner/constants/change-requests';
 
 /**
  * The list of change requests ("Alle aanvragen"): the page the service

@@ -2,7 +2,7 @@
 
 module.exports = function (environment) {
   const ENV = {
-    modulePrefix: 'frontend-organization-portal',
+    modulePrefix: 'frontend-lokale-verkenner',
     environment,
     rootURL: '/',
     locationType: 'history',

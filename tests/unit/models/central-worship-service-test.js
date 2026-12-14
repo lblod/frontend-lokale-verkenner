@@ -1,7 +1,7 @@
 import { module, test } from 'qunit';
-import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
+import { CLASSIFICATION } from 'frontend-lokale-verkenner/models/administrative-unit-classification-code';
 
-import { setupTest } from 'frontend-organization-portal/tests/helpers';
+import { setupTest } from 'frontend-lokale-verkenner/tests/helpers';
 
 module('Unit | Model | central worship service', function (hooks) {
   setupTest(hooks);

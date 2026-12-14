@@ -2,7 +2,7 @@ import Component from '@glimmer/component';
 import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { dropTask } from 'ember-concurrency';
-import { ChangeRequestError } from 'frontend-organization-portal/services/change-requests';
+import { ChangeRequestError } from 'frontend-lokale-verkenner/services/change-requests';
 
 /**
  * The notice of a save the change-request service did not apply

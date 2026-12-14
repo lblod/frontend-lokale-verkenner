@@ -1,8 +1,8 @@
 import { module, test } from 'qunit';
 import sinon from 'sinon';
-import { setupTest } from 'frontend-organization-portal/tests/helpers';
-import NewRoute from 'frontend-organization-portal/routes/organizations/organization/change-events/new';
-import { DECISION_LINK_REASON } from 'frontend-organization-portal/constants/decision-link-reasons';
+import { setupTest } from 'frontend-lokale-verkenner/tests/helpers';
+import NewRoute from 'frontend-lokale-verkenner/routes/organizations/organization/change-events/new';
+import { DECISION_LINK_REASON } from 'frontend-lokale-verkenner/constants/decision-link-reasons';
 
 module(
   'Unit | Route | organizations/organization/change-events/new',

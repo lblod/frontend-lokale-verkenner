@@ -4,12 +4,12 @@ import { query } from '@warp-drive/legacy/compat/builders';
 import {
   MEMBERSHIP_ROLES,
   MEMBERSHIP_ROLES_MAPPING,
-} from 'frontend-organization-portal/models/membership-role';
+} from 'frontend-lokale-verkenner/models/membership-role';
 import {
   allowedRoleLabelsForClassification,
   allowedRolesForClassification,
   sortRoleLabels,
-} from 'frontend-organization-portal/utils/membership-rules';
+} from 'frontend-lokale-verkenner/utils/membership-rules';
 
 export default class OrganizationsOrganizationRelatedOrganizationsRoute extends Route {
   @service store;

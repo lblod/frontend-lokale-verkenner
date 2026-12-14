@@ -1,8 +1,8 @@
 /* eslint-disable warp-drive/no-legacy-request-patterns -- TODO: remove this once we have an alternative for peekRecord */
 import { module, test } from 'qunit';
-import { setupTest } from 'frontend-organization-portal/tests/helpers';
+import { setupTest } from 'frontend-lokale-verkenner/tests/helpers';
 import Model, { hasMany } from '@warp-drive/legacy/model';
-import hasManyValue from 'frontend-organization-portal/helpers/has-many-value';
+import hasManyValue from 'frontend-lokale-verkenner/helpers/has-many-value';
 
 module('Unit | Helper | hasManyValue', function (hooks) {
   setupTest(hooks);

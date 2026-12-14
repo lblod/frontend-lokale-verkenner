@@ -1,1 +1,1 @@
-export { getRelationStatus as default } from 'frontend-organization-portal/utils/relation-status';
+export { getRelationStatus as default } from 'frontend-lokale-verkenner/utils/relation-status';

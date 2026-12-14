@@ -1,8 +1,8 @@
 import Route from '@ember/routing/route';
 import { service } from '@ember/service';
 import { query } from '@warp-drive/legacy/compat/builders';
-import { CHANGE_EVENT_TYPE } from 'frontend-organization-portal/models/change-event-type';
-import { DECISION_LINK_REASON_SCHEME_ID } from 'frontend-organization-portal/constants/decision-link-reasons';
+import { CHANGE_EVENT_TYPE } from 'frontend-lokale-verkenner/models/change-event-type';
+import { DECISION_LINK_REASON_SCHEME_ID } from 'frontend-lokale-verkenner/constants/decision-link-reasons';
 
 export default class OrganizationsOrganizationChangeEventsDetailsEditRoute extends Route {
   @service router;

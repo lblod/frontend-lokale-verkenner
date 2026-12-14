@@ -9,8 +9,8 @@ import {
   LISTED_KINDS,
   STATUS,
   STATUS_LABELS,
-} from 'frontend-organization-portal/constants/change-requests';
-import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
+} from 'frontend-lokale-verkenner/constants/change-requests';
+import { CLASSIFICATION } from 'frontend-lokale-verkenner/models/administrative-unit-classification-code';
 
 /**
  * The classification of Agentschap Binnenlands Bestuur, which requests

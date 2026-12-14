@@ -1,5 +1,5 @@
 import { module, test } from 'qunit';
-import { stepLabel } from 'frontend-organization-portal/constants/change-requests';
+import { stepLabel } from 'frontend-lokale-verkenner/constants/change-requests';
 
 module('Unit | Helper | change-request-step-label', function () {
   test('a step that applies the request says when the apply failed', function (assert) {

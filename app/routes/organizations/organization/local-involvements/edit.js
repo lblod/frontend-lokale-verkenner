@@ -2,8 +2,8 @@ import Route from '@ember/routing/route';
 import { service } from '@ember/service';
 import { findRecord } from '@warp-drive/legacy/compat/builders';
 import { query } from '@warp-drive/legacy/compat/builders';
-import { INVOLVEMENT_TYPE } from 'frontend-organization-portal/models/involvement-type';
-import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
+import { INVOLVEMENT_TYPE } from 'frontend-lokale-verkenner/models/involvement-type';
+import { CLASSIFICATION } from 'frontend-lokale-verkenner/models/administrative-unit-classification-code';
 
 export default class OrganizationsOrganizationLocalInvolvementsEditRoute extends Route {
   @service store;

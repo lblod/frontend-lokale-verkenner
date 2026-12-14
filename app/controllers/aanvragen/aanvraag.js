@@ -8,7 +8,7 @@ import {
   PENDING_STATUSES,
   STATUS,
   STEP,
-} from 'frontend-organization-portal/constants/change-requests';
+} from 'frontend-lokale-verkenner/constants/change-requests';
 
 /**
  * One change request: what the session may do with it and the modal that

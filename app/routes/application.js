@@ -5,7 +5,7 @@ import {
   NotFoundError,
   UnauthorizedError,
 } from '@warp-drive/legacy/adapter/error';
-import { showErrorPage } from 'frontend-organization-portal/utils/error';
+import { showErrorPage } from 'frontend-lokale-verkenner/utils/error';
 
 export default class ApplicationRoute extends Route {
   @service currentSession;

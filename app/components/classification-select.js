@@ -2,10 +2,10 @@ import Component from '@glimmer/component';
 import { service } from '@ember/service';
 import { task } from 'ember-concurrency';
 import { trackedTask } from 'reactiveweb/ember-concurrency';
-import { CENTRAL_WORSHIP_SERVICE_BLACKLIST } from 'frontend-organization-portal/models/recognized-worship-type';
-import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
+import { CENTRAL_WORSHIP_SERVICE_BLACKLIST } from 'frontend-lokale-verkenner/models/recognized-worship-type';
+import { CLASSIFICATION } from 'frontend-lokale-verkenner/models/administrative-unit-classification-code';
 import { query as queryBuilder } from '@warp-drive/legacy/compat/builders';
-import { getClassificationIdsForRole } from 'frontend-organization-portal/utils/classification-identifiers';
+import { getClassificationIdsForRole } from 'frontend-lokale-verkenner/utils/classification-identifiers';
 
 export default class ClassificationSelectComponent extends Component {
   @service store;

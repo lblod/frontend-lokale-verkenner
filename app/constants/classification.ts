@@ -1,5 +1,5 @@
 //TODO: Move CLASSIFICATION to constants
-import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
+import { CLASSIFICATION } from 'frontend-lokale-verkenner/models/administrative-unit-classification-code';
 
 export const MunicipalityCodeList = [CLASSIFICATION.MUNICIPALITY.id];
 

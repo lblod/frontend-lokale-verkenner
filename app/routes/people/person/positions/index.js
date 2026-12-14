@@ -1,7 +1,7 @@
 import Route from '@ember/routing/route';
 import { service } from '@ember/service';
 import { findRecord } from '@warp-drive/legacy/compat/builders';
-import { isActivePosition } from 'frontend-organization-portal/utils/position';
+import { isActivePosition } from 'frontend-lokale-verkenner/utils/position';
 
 export default class PeoplePersonPositionsIndexRoute extends Route {
   @service store;

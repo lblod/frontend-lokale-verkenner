@@ -5,18 +5,18 @@ import { action } from '@ember/object';
 import { tracked } from '@glimmer/tracking';
 import { recordIdentifierFor } from '@warp-drive/core';
 import { query as queryBuilder } from '@warp-drive/legacy/compat/builders';
-import { ChangeRequestError } from 'frontend-organization-portal/services/change-requests';
+import { ChangeRequestError } from 'frontend-lokale-verkenner/services/change-requests';
 import {
   MEMBERSHIP_LABELS,
   PERIOD_LABELS,
   heldRequestNotice,
   reportHeldRequest,
-} from 'frontend-organization-portal/utils/change-request-conflicts';
+} from 'frontend-lokale-verkenner/utils/change-request-conflicts';
 import {
   removingMembershipBreaksMinimum,
   shouldSwapAssignments,
-} from 'frontend-organization-portal/utils/membership-rules';
-import { isEmptyPeriod } from 'frontend-organization-portal/utils/period-of-time';
+} from 'frontend-lokale-verkenner/utils/membership-rules';
+import { isEmptyPeriod } from 'frontend-lokale-verkenner/utils/period-of-time';
 
 export default class OrganizationsOrganizationRelatedOrganizationsEditController extends Controller {
   @service router;
