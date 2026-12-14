@@ -1,11 +1,11 @@
 import { module, test } from 'qunit';
 import sinon from 'sinon';
-import { setupTest } from 'frontend-organization-portal/tests/helpers';
-import NewController from 'frontend-organization-portal/controllers/organizations/organization/change-events/new';
-import { ChangeRequestError } from 'frontend-organization-portal/services/change-requests';
-import { CHANGE_EVENT_TYPE } from 'frontend-organization-portal/models/change-event-type';
-import { ORGANIZATION_STATUS } from 'frontend-organization-portal/models/organization-status-code';
-import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
+import { setupTest } from 'frontend-lokale-verkenner/tests/helpers';
+import NewController from 'frontend-lokale-verkenner/controllers/organizations/organization/change-events/new';
+import { ChangeRequestError } from 'frontend-lokale-verkenner/services/change-requests';
+import { CHANGE_EVENT_TYPE } from 'frontend-lokale-verkenner/models/change-event-type';
+import { ORGANIZATION_STATUS } from 'frontend-lokale-verkenner/models/organization-status-code';
+import { CLASSIFICATION } from 'frontend-lokale-verkenner/models/administrative-unit-classification-code';
 
 const REQUEST_ID = '25e29be4-7c4e-4044-9357-2196fa23a17e';
 

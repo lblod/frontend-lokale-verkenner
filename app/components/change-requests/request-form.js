@@ -1,10 +1,10 @@
 import Component from '@glimmer/component';
-import DateFormat from 'frontend-organization-portal/helpers/date-format';
+import DateFormat from 'frontend-lokale-verkenner/helpers/date-format';
 import {
   fieldLabel,
   fieldRank,
   isOrganizationType,
-} from 'frontend-organization-portal/constants/change-requests';
+} from 'frontend-lokale-verkenner/constants/change-requests';
 
 /**
  * The form of a change request as the design shows it: "Organisatie" with

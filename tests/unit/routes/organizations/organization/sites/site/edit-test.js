@@ -1,7 +1,7 @@
 import { module, test } from 'qunit';
 import sinon from 'sinon';
-import { setupTest } from 'frontend-organization-portal/tests/helpers';
-import EditRoute from 'frontend-organization-portal/routes/organizations/organization/sites/site/edit';
+import { setupTest } from 'frontend-lokale-verkenner/tests/helpers';
+import EditRoute from 'frontend-lokale-verkenner/routes/organizations/organization/sites/site/edit';
 
 module(
   'Unit | Route | organizations/organization/sites/site/edit',

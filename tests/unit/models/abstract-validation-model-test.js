@@ -2,13 +2,13 @@ import { module, test } from 'qunit';
 import { setupTest } from 'ember-qunit';
 import { attr, hasMany, belongsTo } from '@warp-drive/legacy/model';
 import Joi from 'joi';
-import AbstractValidationModel from 'frontend-organization-portal/models/abstract-validation-model';
+import AbstractValidationModel from 'frontend-lokale-verkenner/models/abstract-validation-model';
 import {
   validateBelongsToOptional,
   validateBelongsToRequired,
   validateHasManyOptional,
   validateHasManyRequired,
-} from 'frontend-organization-portal/validators/schema';
+} from 'frontend-lokale-verkenner/validators/schema';
 
 module('Unit | Model | abstract validation model', function (hooks) {
   setupTest(hooks);

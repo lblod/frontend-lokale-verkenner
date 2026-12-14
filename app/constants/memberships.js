@@ -1,4 +1,4 @@
-import { MEMBERSHIP_ROLES_MAPPING } from 'frontend-organization-portal/models/membership-role';
+import { MEMBERSHIP_ROLES_MAPPING } from 'frontend-lokale-verkenner/models/membership-role';
 import {
   AgbCodeList,
   AndereCodeList,
@@ -30,12 +30,12 @@ import {
   WorshipServiceCodeList,
   ZiekenhuisverenigingCodeList,
   ZorgraadCodeList,
-} from 'frontend-organization-portal/constants/classification';
-import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
+} from 'frontend-lokale-verkenner/constants/classification';
+import { CLASSIFICATION } from 'frontend-lokale-verkenner/models/administrative-unit-classification-code';
 
 // This file contains only data. The functions that read these tables to
 // validate memberships or list the allowed roles and classification codes
-// live in `frontend-organization-portal/utils/membership-rules`.
+// live in `frontend-lokale-verkenner/utils/membership-rules`.
 
 // Specifies which organization classifications are allowed as participants in
 // other organization classifications. For each classification code in an

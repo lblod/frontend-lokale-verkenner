@@ -1,5 +1,5 @@
 import { module, test } from 'qunit';
-import { historyEntries } from 'frontend-organization-portal/utils/change-request-steps';
+import { historyEntries } from 'frontend-lokale-verkenner/utils/change-request-steps';
 
 module('Unit | Utility | change-request-steps', function () {
   test('it gives each step its text, the hidden note and a short version for the cell', function (assert) {

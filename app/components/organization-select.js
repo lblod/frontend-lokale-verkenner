@@ -4,7 +4,7 @@ import { action } from '@ember/object';
 import { timeout, task } from 'ember-concurrency';
 import { tracked } from '@glimmer/tracking';
 import { query as queryBuilder } from '@warp-drive/legacy/compat/builders';
-import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
+import { CLASSIFICATION } from 'frontend-lokale-verkenner/models/administrative-unit-classification-code';
 import { ORGANIZATION_STATUS } from '../models/organization-status-code';
 
 export default class OrganizationSelectComponent extends Component {

@@ -8,8 +8,8 @@ import {
   waitUntil,
 } from '@ember/test-helpers';
 import { authenticateSession } from 'ember-simple-auth/test-support';
-import { setupApplicationTest } from 'frontend-organization-portal/tests/helpers';
-import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
+import { setupApplicationTest } from 'frontend-lokale-verkenner/tests/helpers';
+import { CLASSIFICATION } from 'frontend-lokale-verkenner/models/administrative-unit-classification-code';
 
 const CLASSIFICATION_URI =
   'http://data.vlaanderen.be/id/concept/BestuurseenheidClassificatieCode/';

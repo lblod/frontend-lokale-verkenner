@@ -1,4 +1,4 @@
-import ENV from 'frontend-organization-portal/config/environment';
+import ENV from 'frontend-lokale-verkenner/config/environment';
 export function initialize(/* application */) {
   if (
     ENV.APP.analytics.appDomain !== '{{ANALYTICS_APP_DOMAIN}}' &&

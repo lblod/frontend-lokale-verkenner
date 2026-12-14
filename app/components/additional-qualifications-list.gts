@@ -2,7 +2,7 @@ import AuIcon from '@appuniversum/ember-appuniversum/components/au-icon';
 import AuList from '@appuniversum/ember-appuniversum/components/au-list';
 import AuTooltip from '@appuniversum/ember-appuniversum/components/au-tooltip';
 import type { TOC } from '@ember/component/template-only';
-import type AdditionalQualificationCode from 'frontend-organization-portal/models/additional-qualification-code';
+import type AdditionalQualificationCode from 'frontend-lokale-verkenner/models/additional-qualification-code';
 
 interface Signature {
   Args: {

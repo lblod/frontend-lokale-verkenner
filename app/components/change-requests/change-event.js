@@ -1,10 +1,10 @@
 import Component from '@glimmer/component';
-import { isOrganizationType } from 'frontend-organization-portal/constants/change-requests';
-import DateFormat from 'frontend-organization-portal/helpers/date-format';
+import { isOrganizationType } from 'frontend-lokale-verkenner/constants/change-requests';
+import DateFormat from 'frontend-lokale-verkenner/helpers/date-format';
 import {
   MergerTypeIdList,
   MultipleOrganizationTypeIdList,
-} from 'frontend-organization-portal/models/change-event-type';
+} from 'frontend-lokale-verkenner/models/change-event-type';
 
 /**
  * The veranderingsgebeurtenis of a change request, as the organisation's

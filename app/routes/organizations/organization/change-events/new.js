@@ -1,7 +1,7 @@
 import Route from '@ember/routing/route';
 import { service } from '@ember/service';
 import { query } from '@warp-drive/legacy/compat/builders';
-import { DECISION_LINK_REASON_SCHEME_ID } from 'frontend-organization-portal/constants/decision-link-reasons';
+import { DECISION_LINK_REASON_SCHEME_ID } from 'frontend-lokale-verkenner/constants/decision-link-reasons';
 
 /**
  * The form that requests a veranderingsgebeurtenis about the organisation

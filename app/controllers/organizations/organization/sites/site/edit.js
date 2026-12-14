@@ -3,13 +3,13 @@ import { service } from '@ember/service';
 import { action } from '@ember/object';
 import { tracked } from '@glimmer/tracking';
 import { dropTask } from 'ember-concurrency';
-import { combineFullAddress } from 'frontend-organization-portal/models/address';
-import { setEmptyStringsToNull } from 'frontend-organization-portal/utils/empty-string-to-null';
+import { combineFullAddress } from 'frontend-lokale-verkenner/models/address';
+import { setEmptyStringsToNull } from 'frontend-lokale-verkenner/utils/empty-string-to-null';
 import {
   hasUserInput,
   isLoaded,
-} from 'frontend-organization-portal/utils/records';
-import { ChangeRequestError } from 'frontend-organization-portal/services/change-requests';
+} from 'frontend-lokale-verkenner/utils/records';
+import { ChangeRequestError } from 'frontend-lokale-verkenner/services/change-requests';
 import {
   ADDRESS_LABELS,
   ORGANIZATION_SITE_LABELS,
@@ -18,7 +18,7 @@ import {
   SITE_LABELS,
   heldRequestNotice,
   reportHeldRequest,
-} from 'frontend-organization-portal/utils/change-request-conflicts';
+} from 'frontend-lokale-verkenner/utils/change-request-conflicts';
 
 export default class OrganizationsOrganizationSitesSiteEditController extends Controller {
   @service router;

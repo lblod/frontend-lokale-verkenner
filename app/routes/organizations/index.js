@@ -4,7 +4,7 @@ import { keepLatestTask } from 'ember-concurrency';
 import {
   selectByRole as getClassificationIds,
   getClassificationIdsForRole,
-} from 'frontend-organization-portal/utils/classification-identifiers';
+} from 'frontend-lokale-verkenner/utils/classification-identifiers';
 
 export default class OrganizationsIndexRoute extends Route {
   @service muSearch;

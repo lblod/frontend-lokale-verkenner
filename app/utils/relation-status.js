@@ -1,4 +1,4 @@
-import { ORGANIZATION_STATUS } from 'frontend-organization-portal/models/organization-status-code';
+import { ORGANIZATION_STATUS } from 'frontend-lokale-verkenner/models/organization-status-code';
 
 // The statuses of a relation reuse the organization status ids so the
 // OrganizationStatus component can display them

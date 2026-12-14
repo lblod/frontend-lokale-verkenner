@@ -1,6 +1,6 @@
 import { module, test } from 'qunit';
-import { setupTest } from 'frontend-organization-portal/tests/helpers';
-import DateRequestFormat from 'frontend-organization-portal/helpers/date-request-format';
+import { setupTest } from 'frontend-lokale-verkenner/tests/helpers';
+import DateRequestFormat from 'frontend-lokale-verkenner/helpers/date-request-format';
 
 module('Unit | Helper | date-request-format', function (hooks) {
   setupTest(hooks);

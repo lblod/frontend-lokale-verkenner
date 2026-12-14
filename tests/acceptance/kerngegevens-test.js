@@ -10,9 +10,9 @@ import {
   waitUntil,
 } from '@ember/test-helpers';
 import { authenticateSession } from 'ember-simple-auth/test-support';
-import { setupApplicationTest } from 'frontend-organization-portal/tests/helpers';
-import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
-import { ID_NAME } from 'frontend-organization-portal/models/identifier';
+import { setupApplicationTest } from 'frontend-lokale-verkenner/tests/helpers';
+import { CLASSIFICATION } from 'frontend-lokale-verkenner/models/administrative-unit-classification-code';
+import { ID_NAME } from 'frontend-lokale-verkenner/models/identifier';
 
 /**
  * The uuid of a change request the service kept.

@@ -1,6 +1,6 @@
 import '@warp-drive/ember/install';
-import Application from 'frontend-organization-portal/app';
-import config from 'frontend-organization-portal/config/environment';
+import Application from 'frontend-lokale-verkenner/app';
+import config from 'frontend-lokale-verkenner/config/environment';
 import * as QUnit from 'qunit';
 import { setApplication } from '@ember/test-helpers';
 import { setup } from 'qunit-dom';

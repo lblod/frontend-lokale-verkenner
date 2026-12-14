@@ -1,7 +1,7 @@
 import { module, test } from 'qunit';
-import { setupTest } from 'frontend-organization-portal/tests/helpers';
-import { ABB_CLASSIFICATION_ID } from 'frontend-organization-portal/controllers/aanvragen/index';
-import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
+import { setupTest } from 'frontend-lokale-verkenner/tests/helpers';
+import { ABB_CLASSIFICATION_ID } from 'frontend-lokale-verkenner/controllers/aanvragen/index';
+import { CLASSIFICATION } from 'frontend-lokale-verkenner/models/administrative-unit-classification-code';
 
 module('Unit | Controller | aanvragen/index', function (hooks) {
   setupTest(hooks);

@@ -1,5 +1,5 @@
 import { helper } from '@ember/component/helper';
-import config from 'frontend-organization-portal/config/environment';
+import config from 'frontend-lokale-verkenner/config/environment';
 
 /**
  * The address of Loket voor Lokale Besturen, where the user came from, or

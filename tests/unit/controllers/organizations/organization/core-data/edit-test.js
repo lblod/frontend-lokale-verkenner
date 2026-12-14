@@ -1,17 +1,17 @@
 import { module, test } from 'qunit';
 import sinon from 'sinon';
 import { pluralize } from '@warp-drive/utilities/string';
-import { setupTest } from 'frontend-organization-portal/tests/helpers';
-import EditController from 'frontend-organization-portal/controllers/organizations/organization/core-data/edit';
-import EditRoute from 'frontend-organization-portal/routes/organizations/organization/core-data/edit';
-import { ChangeRequestError } from 'frontend-organization-portal/services/change-requests';
-import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
-import { ID_NAME } from 'frontend-organization-portal/models/identifier';
-import { createAddress } from 'frontend-organization-portal/models/address';
+import { setupTest } from 'frontend-lokale-verkenner/tests/helpers';
+import EditController from 'frontend-lokale-verkenner/controllers/organizations/organization/core-data/edit';
+import EditRoute from 'frontend-lokale-verkenner/routes/organizations/organization/core-data/edit';
+import { ChangeRequestError } from 'frontend-lokale-verkenner/services/change-requests';
+import { CLASSIFICATION } from 'frontend-lokale-verkenner/models/administrative-unit-classification-code';
+import { ID_NAME } from 'frontend-lokale-verkenner/models/identifier';
+import { createAddress } from 'frontend-lokale-verkenner/models/address';
 import {
   createPrimaryContact,
   createSecondaryContact,
-} from 'frontend-organization-portal/models/contact-point';
+} from 'frontend-lokale-verkenner/models/contact-point';
 
 /**
  * The uuid of a change request the service kept.

@@ -1,10 +1,10 @@
 import Route from '@ember/routing/route';
 import { service } from '@ember/service';
-import { CHANGE_EVENT_TYPE } from 'frontend-organization-portal/models/change-event-type';
+import { CHANGE_EVENT_TYPE } from 'frontend-lokale-verkenner/models/change-event-type';
 import {
   findPrimaryContact,
   findSecondaryContact,
-} from 'frontend-organization-portal/models/contact-point';
+} from 'frontend-lokale-verkenner/models/contact-point';
 
 export default class OrganizationsOrganizationCoreDataIndexRoute extends Route {
   @service scopeOfOperation;

@@ -2,16 +2,16 @@ import { module, test } from 'qunit';
 import sinon from 'sinon';
 import { pluralize } from '@warp-drive/utilities/string';
 import { findRecord } from '@warp-drive/legacy/compat/builders';
-import { setupTest } from 'frontend-organization-portal/tests/helpers';
-import { ChangeRequestError } from 'frontend-organization-portal/services/change-requests';
-import { setEmptyStringsToNull } from 'frontend-organization-portal/utils/empty-string-to-null';
-import CoreDataEditRoute from 'frontend-organization-portal/routes/organizations/organization/core-data/edit';
-import { ID_NAME } from 'frontend-organization-portal/models/identifier';
-import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
+import { setupTest } from 'frontend-lokale-verkenner/tests/helpers';
+import { ChangeRequestError } from 'frontend-lokale-verkenner/services/change-requests';
+import { setEmptyStringsToNull } from 'frontend-lokale-verkenner/utils/empty-string-to-null';
+import CoreDataEditRoute from 'frontend-lokale-verkenner/routes/organizations/organization/core-data/edit';
+import { ID_NAME } from 'frontend-lokale-verkenner/models/identifier';
+import { CLASSIFICATION } from 'frontend-lokale-verkenner/models/administrative-unit-classification-code';
 import {
   createPrimaryContact,
   createSecondaryContact,
-} from 'frontend-organization-portal/models/contact-point';
+} from 'frontend-lokale-verkenner/models/contact-point';
 
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;

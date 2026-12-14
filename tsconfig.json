@@ -6,8 +6,8 @@
     // work with TypeScript.
     "baseUrl": ".",
     "paths": {
-      "frontend-organization-portal/tests/*": ["tests/*"],
-      "frontend-organization-portal/*": ["app/*"],
+      "frontend-lokale-verkenner/tests/*": ["tests/*"],
+      "frontend-lokale-verkenner/*": ["app/*"],
       "*": ["types/*"]
     },
     "types": ["ember-source/types"]

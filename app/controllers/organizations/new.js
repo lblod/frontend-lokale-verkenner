@@ -4,15 +4,15 @@ import { dropTask } from 'ember-concurrency';
 import { tracked } from '@glimmer/tracking';
 import { action } from '@ember/object';
 import { findAll } from '@warp-drive/legacy/compat/builders';
-import { combineFullAddress } from 'frontend-organization-portal/models/address';
-import { setEmptyStringsToNull } from 'frontend-organization-portal/utils/empty-string-to-null';
-import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
-import isContactEditableOrganization from 'frontend-organization-portal/utils/editable-contact-data';
+import { combineFullAddress } from 'frontend-lokale-verkenner/models/address';
+import { setEmptyStringsToNull } from 'frontend-lokale-verkenner/utils/empty-string-to-null';
+import { CLASSIFICATION } from 'frontend-lokale-verkenner/models/administrative-unit-classification-code';
+import isContactEditableOrganization from 'frontend-lokale-verkenner/utils/editable-contact-data';
 import {
   ChangeRequestError,
   kboConflictMessage,
-} from 'frontend-organization-portal/services/change-requests';
-import { isLoaded } from 'frontend-organization-portal/utils/records';
+} from 'frontend-lokale-verkenner/services/change-requests';
+import { isLoaded } from 'frontend-lokale-verkenner/utils/records';
 import requiresKbo from '../../helpers/requires-kbo';
 
 /**

@@ -1,7 +1,7 @@
 import { module, test } from 'qunit';
 import sinon from 'sinon';
-import { setupTest } from 'frontend-organization-portal/tests/helpers';
-import { ChangeRequestError } from 'frontend-organization-portal/services/change-requests';
+import { setupTest } from 'frontend-lokale-verkenner/tests/helpers';
+import { ChangeRequestError } from 'frontend-lokale-verkenner/services/change-requests';
 
 const REQUESTER = 'org-1';
 const OTHER = 'org-2';

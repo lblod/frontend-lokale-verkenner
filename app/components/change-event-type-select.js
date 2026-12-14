@@ -18,10 +18,10 @@ import {
   CHANGE_EVENTS_INTERLOKALE_VERENIGING_ANDERE,
   CHANGE_EVENTS_REGIONAL_COOPERATION,
   WORSHIP_ONLY_CHANGE_EVENT_TYPES,
-} from 'frontend-organization-portal/models/change-event-type';
-import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
-import { WorshipCodeList } from 'frontend-organization-portal/constants/classification';
-import requiresAdditionalQualifications from 'frontend-organization-portal/helpers/requires-additional-qualifications';
+} from 'frontend-lokale-verkenner/models/change-event-type';
+import { CLASSIFICATION } from 'frontend-lokale-verkenner/models/administrative-unit-classification-code';
+import { WorshipCodeList } from 'frontend-lokale-verkenner/constants/classification';
+import requiresAdditionalQualifications from 'frontend-lokale-verkenner/helpers/requires-additional-qualifications';
 import { findAll } from '@warp-drive/legacy/compat/builders';
 
 export default class ChangeEventTypeSelectComponent extends Component {

@@ -6,12 +6,12 @@ import {
   allowedRecognitionMemberships,
   allowedRepresentationMemberships,
   membershipFieldsByClassification,
-} from 'frontend-organization-portal/constants/memberships';
+} from 'frontend-lokale-verkenner/constants/memberships';
 import {
   MEMBERSHIP_ROLES,
   MEMBERSHIP_ROLES_MAPPING,
-} from 'frontend-organization-portal/models/membership-role';
-import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
+} from 'frontend-lokale-verkenner/models/membership-role';
+import { CLASSIFICATION } from 'frontend-lokale-verkenner/models/administrative-unit-classification-code';
 import { assert } from '@ember/debug';
 
 /**

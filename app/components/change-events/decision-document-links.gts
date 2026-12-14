@@ -9,9 +9,9 @@ import { on } from '@ember/modifier';
 import Component from '@glimmer/component';
 import type Owner from '@ember/owner';
 import { tracked } from '@glimmer/tracking';
-import TrimInput from 'frontend-organization-portal/components/trim-input';
-import { DECISION_LINK_REASON } from 'frontend-organization-portal/constants/decision-link-reasons';
-import type Concept from 'frontend-organization-portal/models/concept';
+import TrimInput from 'frontend-lokale-verkenner/components/trim-input';
+import { DECISION_LINK_REASON } from 'frontend-lokale-verkenner/constants/decision-link-reasons';
+import type Concept from 'frontend-lokale-verkenner/models/concept';
 
 type Choice = 'links' | 'text' | 'none';
 

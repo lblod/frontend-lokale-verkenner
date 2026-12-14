@@ -3,8 +3,8 @@ import sinon from 'sinon';
 import { currentURL, visit } from '@ember/test-helpers';
 import config from 'frontend-organization-portal/config/environment';
 import { authenticateSession } from 'ember-simple-auth/test-support';
-import { setupApplicationTest } from 'frontend-organization-portal/tests/helpers';
-import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
+import { setupApplicationTest } from 'frontend-lokale-verkenner/tests/helpers';
+import { CLASSIFICATION } from 'frontend-lokale-verkenner/models/administrative-unit-classification-code';
 
 /**
  * A gemeente, the kind of organisation whose page shows both links today.

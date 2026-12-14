@@ -9,10 +9,10 @@ import {
   visit,
 } from '@ember/test-helpers';
 import { authenticateSession } from 'ember-simple-auth/test-support';
-import { setupApplicationTest } from 'frontend-organization-portal/tests/helpers';
-import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
-import { ABB_CLASSIFICATION_ID } from 'frontend-organization-portal/controllers/aanvragen/index';
-import { MergerTypeIdList } from 'frontend-organization-portal/models/change-event-type';
+import { setupApplicationTest } from 'frontend-lokale-verkenner/tests/helpers';
+import { CLASSIFICATION } from 'frontend-lokale-verkenner/models/administrative-unit-classification-code';
+import { ABB_CLASSIFICATION_ID } from 'frontend-lokale-verkenner/controllers/aanvragen/index';
+import { MergerTypeIdList } from 'frontend-lokale-verkenner/models/change-event-type';
 
 /**
  * The organisations the pages name: ABB (the session's), a gemeente that

@@ -4,8 +4,8 @@ import { query as queryBuilder } from '@warp-drive/legacy/compat/builders';
 import {
   BOARD_MEMBER_ROLES,
   MANDATARIES_ROLES,
-} from 'frontend-organization-portal/models/board-position-code';
-import { hasUnifiedMandatories } from 'frontend-organization-portal/models/governing-body-classification-code';
+} from 'frontend-lokale-verkenner/models/board-position-code';
+import { hasUnifiedMandatories } from 'frontend-lokale-verkenner/models/governing-body-classification-code';
 
 export default class OrganizationsOrganizationGoverningBodiesGoverningBodyIndexRoute extends Route {
   @service store;

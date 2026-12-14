@@ -1,4 +1,4 @@
-import { isLoaded } from 'frontend-organization-portal/utils/records';
+import { isLoaded } from 'frontend-lokale-verkenner/utils/records';
 
 /*
  * The labels the edit pages give their fields, per key of the change-request

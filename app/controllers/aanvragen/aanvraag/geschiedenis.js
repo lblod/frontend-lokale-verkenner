@@ -1,5 +1,5 @@
 import Controller from '@ember/controller';
-import { historyEntries } from 'frontend-organization-portal/utils/change-request-steps';
+import { historyEntries } from 'frontend-lokale-verkenner/utils/change-request-steps';
 
 /**
  * Every step of the request, newest first.

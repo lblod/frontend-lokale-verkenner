@@ -1,9 +1,9 @@
 import { module, test } from 'qunit';
-import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
-import { ORGANIZATION_STATUS } from 'frontend-organization-portal/models/organization-status-code';
-import { RECOGNIZED_WORSHIP_TYPE } from 'frontend-organization-portal/models/recognized-worship-type';
+import { CLASSIFICATION } from 'frontend-lokale-verkenner/models/administrative-unit-classification-code';
+import { ORGANIZATION_STATUS } from 'frontend-lokale-verkenner/models/organization-status-code';
+import { RECOGNIZED_WORSHIP_TYPE } from 'frontend-lokale-verkenner/models/recognized-worship-type';
 
-import { setupTest } from 'frontend-organization-portal/tests/helpers';
+import { setupTest } from 'frontend-lokale-verkenner/tests/helpers';
 
 module('Unit | Model | worship service', function (hooks) {
   setupTest(hooks);

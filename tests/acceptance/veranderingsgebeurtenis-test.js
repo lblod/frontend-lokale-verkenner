@@ -2,10 +2,10 @@ import { module, test } from 'qunit';
 import sinon from 'sinon';
 import { click, currentURL, fillIn, visit } from '@ember/test-helpers';
 import { authenticateSession } from 'ember-simple-auth/test-support';
-import { setupApplicationTest } from 'frontend-organization-portal/tests/helpers';
-import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
-import { CHANGE_EVENT_TYPE } from 'frontend-organization-portal/models/change-event-type';
-import { DECISION_LINK_REASON } from 'frontend-organization-portal/constants/decision-link-reasons';
+import { setupApplicationTest } from 'frontend-lokale-verkenner/tests/helpers';
+import { CLASSIFICATION } from 'frontend-lokale-verkenner/models/administrative-unit-classification-code';
+import { CHANGE_EVENT_TYPE } from 'frontend-lokale-verkenner/models/change-event-type';
+import { DECISION_LINK_REASON } from 'frontend-lokale-verkenner/constants/decision-link-reasons';
 
 function jsonResponse(status, body) {
   return new Response(JSON.stringify(body), {

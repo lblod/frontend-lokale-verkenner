@@ -2,9 +2,9 @@ import { module, test } from 'qunit';
 import sinon from 'sinon';
 import { click, visit, waitFor } from '@ember/test-helpers';
 import { authenticateSession } from 'ember-simple-auth/test-support';
-import { setupApplicationTest } from 'frontend-organization-portal/tests/helpers';
-import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
-import { ABB_CLASSIFICATION_ID } from 'frontend-organization-portal/controllers/aanvragen/index';
+import { setupApplicationTest } from 'frontend-lokale-verkenner/tests/helpers';
+import { CLASSIFICATION } from 'frontend-lokale-verkenner/models/administrative-unit-classification-code';
+import { ABB_CLASSIFICATION_ID } from 'frontend-lokale-verkenner/controllers/aanvragen/index';
 
 /**
  * A naamswijziging of Aalst that waits for ABB.

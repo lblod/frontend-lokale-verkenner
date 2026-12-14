@@ -1,5 +1,5 @@
 import { module, test } from 'qunit';
-import { sanitizeRichText } from 'frontend-organization-portal/utils/rich-text';
+import { sanitizeRichText } from 'frontend-lokale-verkenner/utils/rich-text';
 
 module('Unit | Utility | rich-text', function () {
   test('it keeps what the editor writes', function (assert) {

@@ -5,9 +5,9 @@ import {
   createSecondaryContact,
   findPrimaryContact,
   findSecondaryContact,
-} from 'frontend-organization-portal/models/contact-point';
-import { createAddress } from 'frontend-organization-portal/models/address';
-import { ID_NAME } from 'frontend-organization-portal/models/identifier';
+} from 'frontend-lokale-verkenner/models/contact-point';
+import { createAddress } from 'frontend-lokale-verkenner/models/address';
+import { ID_NAME } from 'frontend-lokale-verkenner/models/identifier';
 import { A } from '@ember/array';
 import { action } from '@ember/object';
 

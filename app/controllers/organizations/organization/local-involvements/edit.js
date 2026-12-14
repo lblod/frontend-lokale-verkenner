@@ -4,7 +4,7 @@ import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { saveRecord } from '@warp-drive/legacy/compat/builders';
 import { dropTask } from 'ember-concurrency';
-import { INVOLVEMENT_TYPE } from 'frontend-organization-portal/models/involvement-type';
+import { INVOLVEMENT_TYPE } from 'frontend-lokale-verkenner/models/involvement-type';
 
 export default class OrganizationsOrganizationLocalInvolvementsEditController extends Controller {
   @service router;

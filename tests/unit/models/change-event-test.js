@@ -1,6 +1,6 @@
 import { module, test } from 'qunit';
 import { setupTest } from 'ember-qunit';
-import { CHANGE_EVENT_TYPE } from 'frontend-organization-portal/models/change-event-type';
+import { CHANGE_EVENT_TYPE } from 'frontend-lokale-verkenner/models/change-event-type';
 
 module('Unit | Model | change event', function (hooks) {
   setupTest(hooks);

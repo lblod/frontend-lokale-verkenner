@@ -4,11 +4,11 @@ import { findRecord, query } from '@warp-drive/legacy/compat/builders';
 import {
   createPrimaryContact,
   createSecondaryContact,
-} from 'frontend-organization-portal/models/contact-point';
-import { ID_NAME } from 'frontend-organization-portal/models/identifier';
-import { ORGANIZATION_STATUS } from 'frontend-organization-portal/models/organization-status-code';
-import { CHANGE_EVENT_TYPE } from 'frontend-organization-portal/models/change-event-type';
-import { DECISION_LINK_REASON_SCHEME_ID } from 'frontend-organization-portal/constants/decision-link-reasons';
+} from 'frontend-lokale-verkenner/models/contact-point';
+import { ID_NAME } from 'frontend-lokale-verkenner/models/identifier';
+import { ORGANIZATION_STATUS } from 'frontend-lokale-verkenner/models/organization-status-code';
+import { CHANGE_EVENT_TYPE } from 'frontend-lokale-verkenner/models/change-event-type';
+import { DECISION_LINK_REASON_SCHEME_ID } from 'frontend-lokale-verkenner/constants/decision-link-reasons';
 
 /**
  * The form that requests a new organisation. It opens for who may request

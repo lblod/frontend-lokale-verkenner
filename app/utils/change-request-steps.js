@@ -1,4 +1,4 @@
-import { CONVERSATION_STEPS } from 'frontend-organization-portal/constants/change-requests';
+import { CONVERSATION_STEPS } from 'frontend-lokale-verkenner/constants/change-requests';
 
 /** How much of a step's text the history cell shows before the tooltip. */
 const SHORT_DETAILS_LENGTH = 60;

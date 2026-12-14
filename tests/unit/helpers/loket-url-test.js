@@ -1,7 +1,7 @@
 import { module, test } from 'qunit';
-import { setupTest } from 'frontend-organization-portal/tests/helpers';
-import config from 'frontend-organization-portal/config/environment';
-import { loketUrl } from 'frontend-organization-portal/helpers/loket-url';
+import { setupTest } from 'frontend-lokale-verkenner/tests/helpers';
+import config from 'frontend-lokale-verkenner/config/environment';
+import { loketUrl } from 'frontend-lokale-verkenner/helpers/loket-url';
 
 module('Unit | Helper | loket-url', function (hooks) {
   setupTest(hooks);
