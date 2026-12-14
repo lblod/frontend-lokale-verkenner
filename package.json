@@ -1,11 +1,11 @@
 {
-  "name": "frontend-organization-portal",
-  "version": "0.0.2",
+  "name": "frontend-lokale-verkenner",
+  "version": "0.0.3",
   "private": true,
-  "description": "Frontend for Contact Hub",
+  "description": "Frontend for Lokale Verkenner",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/lblod/frontend-organization-portal.git"
+    "url": "git+https://github.com/lblod/frontend-lokale-verkenner.git"
   },
   "license": "MIT",
   "author": "redpencil.io",
