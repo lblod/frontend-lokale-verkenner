@@ -9,11 +9,6 @@
           </a>
         </li>
       {{/if}}
-      <li class="au-c-list-horizontal__item">
-        <AuLink @route="index" @icon="arrow-left" @iconAlignment="left">
-          Overzicht
-        </AuLink>
-      </li>
       {{#each (breadcrumbs) as |breadcrumb|}}
         <li class="au-c-list-horizontal__item">
           {{#if (is-last breadcrumb (breadcrumbs))}}
@@ -23,6 +18,11 @@
               @route={{breadcrumb.data.route}}
               @model={{breadcrumb.data.model}}
               @models={{breadcrumb.data.models}}
+              @icon={{if
+                (eq breadcrumb.data.route "organizations")
+                "arrow-left"
+              }}
+              @iconAlignment="left"
             >
               {{breadcrumb.title}}
             </AuLink>
