@@ -2,11 +2,11 @@ import { service } from '@ember/service';
 import Component from '@glimmer/component';
 import { restartableTask } from 'ember-concurrency';
 import { trackedTask } from 'reactiveweb/ember-concurrency';
-import { appliedAt } from 'frontend-organization-portal/utils/get-last-edited';
+import { appliedAt } from 'frontend-lokale-verkenner/utils/get-last-edited';
 import {
   findPageChanges,
   pageOperations,
-} from 'frontend-organization-portal/utils/page-change-requests';
+} from 'frontend-lokale-verkenner/utils/page-change-requests';
 
 const HISTORY_LIMIT = 5;
 

@@ -4,11 +4,11 @@ import { service } from '@ember/service';
 import { tracked } from '@glimmer/tracking';
 import { restartableTask } from 'ember-concurrency';
 import { trackedTask } from 'reactiveweb/ember-concurrency';
-import { getLastEdited } from 'frontend-organization-portal/utils/get-last-edited';
+import { getLastEdited } from 'frontend-lokale-verkenner/utils/get-last-edited';
 import {
   findPageChanges,
   listPageChangeCandidates,
-} from 'frontend-organization-portal/utils/page-change-requests';
+} from 'frontend-lokale-verkenner/utils/page-change-requests';
 
 const siteChanges = ['site', 'organization-core-data', 'new-organisation'];
 const eventChanges = ['change-event', 'change-event-edit', 'new-organisation'];
