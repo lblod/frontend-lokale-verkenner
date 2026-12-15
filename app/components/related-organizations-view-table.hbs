@@ -1,5 +1,5 @@
 <AuDataTable
-  @content={{@model.relatedOrganizations}}
+  @content={{@rows}}
   @sort={{@sort}}
   @page={{@page}}
   @size={{@size}}
@@ -7,27 +7,6 @@
   @noDataMessage={{or @noDataMessage "Geen organisatie"}}
   as |t|
 >
-  <t.menu as |menu|>
-    <menu.general>
-      {{! TODO: place next to each other }}
-      <div class="au-o-box">
-        <AuToggleSwitch
-          @checked={{@organizationStatus}}
-          @onChange={{fn @onOrganizationStatusChange (not @organizationStatus)}}
-        >
-          Verberg niet actieve organisaties
-        </AuToggleSwitch>
-
-        <MembershipRoleSelect
-          @options={{@model.selectableRoleLabels}}
-          @selected={{@selectedRole}}
-          @onChange={{fn (mut @selectedRole)}}
-          @allowClear={{true}}
-        />
-      </div>
-    </menu.general>
-  </t.menu>
-
   <t.content as |c|>
     <c.header>
       <AuDataTableThSortable
@@ -45,8 +24,6 @@
         @label="Organisatie"
         @currentSorting={{@sort}}
       />
-      {{! TODO: Use same grey as other non-sorted columns}}
-      <th>Status organisatie</th>
       <AuDataTableThSortable
         @field="start-date"
         @label="Startdatum relatie"
@@ -82,12 +59,18 @@
             {{organization.organizationName}}
           </AuLink>
         {{/if}}
-      </td>
-      <td>
-        <OrganizationStatus
-          @id={{organization.organizationStatus.id}}
-          @label={{organization.organizationStatus.label}}
-        />
+        <AuTooltip as |tooltip|>
+          <span class="au-u-margin-left-tiny" {{tooltip.target}}>
+            <OrganizationStatus
+              @id={{organization.organizationStatus.id}}
+              @label={{organization.organizationStatus.label}}
+            />
+          </span>
+          <tooltip.Content>
+            De organisatie is
+            {{organization.organizationStatus.label}}
+          </tooltip.Content>
+        </AuTooltip>
       </td>
       <td>
         {{if organization.startDate (date-format organization.startDate)}}
