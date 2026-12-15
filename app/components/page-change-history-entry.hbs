@@ -1,0 +1,42 @@
+<details
+  class="page-change-history__entry"
+  data-test-page-history-entry={{@entry.id}}
+  {{on "toggle" this.updateOpenState}}
+>
+  <summary class="page-change-history__summary">
+    <AuIcon @icon="chevron-right" class="page-change-history__chevron" />
+    <strong>{{this.title}}</strong>
+    <time
+      class="page-change-history__date au-u-muted au-u-word-nowrap"
+      datetime={{@entry.date}}
+    >{{date-time-format @entry.date}}</time>
+  </summary>
+  {{#if this.isOpen}}
+    <div class="page-change-history__details" data-test-history-entry-details>
+      {{#if @entry.operations.length}}
+        {{#each this.records as |record|}}
+          <AuPanel class="au-u-padding" data-test-operation={{record.type}}>
+            <AuHeading @level="3" @skin="5" class="au-u-margin-bottom-small">
+              {{record.label}}
+            </AuHeading>
+            <dl class="au-c-dl">
+              {{#each record.fields as |field|}}
+                <dt>{{field.label}}</dt>
+                <dd>
+                  <ChangeRequests::FieldValue
+                    @field={{field}}
+                    @operations={{@entry.operations}}
+                  />
+                </dd>
+              {{/each}}
+            </dl>
+          </AuPanel>
+        {{/each}}
+      {{else if (eq @entry.operations null)}}
+        <p>De details van deze wijziging konden niet worden geladen.</p>
+      {{else}}
+        <p>Er zijn geen gewijzigde velden voor deze pagina beschikbaar.</p>
+      {{/if}}
+    </div>
+  {{/if}}
+</details>
