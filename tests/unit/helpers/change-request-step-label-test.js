@@ -29,7 +29,7 @@ module('Unit | Helper | change-request-step-label', function () {
     );
     assert.strictEqual(
       stepLabel('informatieantwoord', 'ingediend'),
-      'Aanvrager zend aanvullende informatie in',
+      'Aanvrager zendt aanvullende informatie in',
     );
     assert.strictEqual(
       stepLabel('betwisting', 'ingediend'),
