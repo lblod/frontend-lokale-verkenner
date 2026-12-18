@@ -211,8 +211,8 @@ export default class ChangeRequestsService extends Service {
 
   /**
    * The permissions per organisation uuid, as `loadPermissions` fetched them:
-   * `{ canEdit, rules }`. Replaced, never mutated, so that `canEdit`
-   * recomputes.
+   * `{ canEdit, canDeleteRelationships, rules }`. Replaced when permissions
+   * change so the organisation's actions update.
    */
   @tracked permissionsByTarget = new Map();
 
@@ -248,6 +248,11 @@ export default class ChangeRequestsService extends Service {
     return this.canEditOrganization(this.currentTargetId);
   }
 
+  get canDeleteRelationships() {
+    const permissions = this.permissionsByTarget.get(this.currentTargetId);
+    return permissions?.canDeleteRelationships === true;
+  }
+
   /**
    * Whether the session may edit an organisation, from the answer
    * `loadPermissions` fetched for it. False for an organisation whose
@@ -271,11 +276,15 @@ export default class ChangeRequestsService extends Service {
    * something else than the service answers) the organisation is read-only.
    *
    * @param {string} targetId - uuid of the organisation
-   * @returns {Promise<{ canEdit: boolean, rules: string[] }>} `rules` names
+   * @returns {Promise<{ canEdit: boolean, canDeleteRelationships: boolean, rules: string[] }>} `rules` names
    *     the policy rules that granted the permission
    */
   async permissions(targetId) {
-    const readOnly = { canEdit: false, rules: [] };
+    const readOnly = {
+      canEdit: false,
+      canDeleteRelationships: false,
+      rules: [],
+    };
     const query = new URLSearchParams({ target: targetId });
 
     let body;
@@ -302,6 +311,7 @@ export default class ChangeRequestsService extends Service {
 
     return {
       canEdit: body?.['can-edit'] === true,
+      canDeleteRelationships: body?.['can-delete-relationships'] === true,
       rules: Array.isArray(body?.rules) ? body.rules : [],
     };
   }
@@ -314,7 +324,7 @@ export default class ChangeRequestsService extends Service {
    * replace this one.
    *
    * @param {string} targetId - uuid of the organisation
-   * @returns {Promise<{ canEdit: boolean, rules: string[] }>}
+   * @returns {Promise<{ canEdit: boolean, canDeleteRelationships: boolean, rules: string[] }>}
    */
   async loadPermissions(targetId) {
     const request = this.permissions(targetId);
