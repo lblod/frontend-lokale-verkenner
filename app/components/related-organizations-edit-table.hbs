@@ -29,9 +29,7 @@
       <th>Startdatum relatie</th>
       <th>Einddatum relatie</th>
       <th>Status relatie</th>
-      {{#if @canDeleteRelationships}}
-        <th></th>
-      {{/if}}
+      <th></th>
     </c.header>
 
     <c.body as |membership|>
@@ -144,8 +142,8 @@
             />
           {{/let}}
         </td>
-        {{#if @canDeleteRelationships}}
-          <td>
+        <td>
+          {{#if (or membership.isNew @canDeleteRelationships)}}
             <AuButton
               @alert={{true}}
               @disabled={{or
@@ -160,8 +158,8 @@
             >
               Verwijder
             </AuButton>
-          </td>
-        {{/if}}
+          {{/if}}
+        </td>
       {{/unless}}
     </c.body>
   </t.content>
