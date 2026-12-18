@@ -85,7 +85,7 @@ export const STEP = {
 export const STEP_LABELS = {
   [STEP.SUBMISSION]: 'Aanvraag ingediend',
   [STEP.INFORMATION_REQUEST]: 'ABB vraagt aanvullende informatie op',
-  [STEP.INFORMATION_ANSWER]: 'Aanvrager zend aanvullende informatie in',
+  [STEP.INFORMATION_ANSWER]: 'Aanvrager zendt aanvullende informatie in',
   [STEP.APPROVAL]: 'Aanvraag is goedgekeurd en wordt verwerkt',
   [STEP.HANDLING]:
     'Aanvraag is afgehandeld, gegevens zijn aangepast in het register',
