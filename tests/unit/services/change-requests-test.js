@@ -1622,6 +1622,7 @@ module('Unit | Service | change-requests', function (hooks) {
       );
       assert.deepEqual(permissions, {
         canEdit: true,
+        canDeleteRelationships: false,
         rules: ['own-organisation'],
       });
     });
@@ -1632,7 +1633,11 @@ module('Unit | Service | change-requests', function (hooks) {
 
       const permissions = await this.service.permissions('org-1');
 
-      assert.deepEqual(permissions, { canEdit: false, rules: [] });
+      assert.deepEqual(permissions, {
+        canEdit: false,
+        canDeleteRelationships: false,
+        rules: [],
+      });
     });
 
     test('it treats an organisation as read-only when the service cannot be reached', async function (assert) {
@@ -1641,7 +1646,11 @@ module('Unit | Service | change-requests', function (hooks) {
 
       const permissions = await this.service.permissions('org-1');
 
-      assert.deepEqual(permissions, { canEdit: false, rules: [] });
+      assert.deepEqual(permissions, {
+        canEdit: false,
+        canDeleteRelationships: false,
+        rules: [],
+      });
     });
 
     test('it treats an organisation as read-only when something else than the service answers', async function (assert) {
@@ -1655,14 +1664,25 @@ module('Unit | Service | change-requests', function (hooks) {
 
       const permissions = await this.service.permissions('org-1');
 
-      assert.deepEqual(permissions, { canEdit: false, rules: [] });
+      assert.deepEqual(permissions, {
+        canEdit: false,
+        canDeleteRelationships: false,
+        rules: [],
+      });
     });
 
     test('loadPermissions keeps the answer per organisation and canEdit follows the organisation on screen', async function (assert) {
-      this.fetch.resolves(jsonResponse(200, { 'can-edit': true, rules: [] }));
+      this.fetch.resolves(
+        jsonResponse(200, {
+          'can-edit': true,
+          'can-delete-relationships': true,
+          rules: [],
+        }),
+      );
       const currentSession = this.owner.lookup('service:current-session');
 
       assert.false(this.service.canEdit);
+      assert.false(this.service.canDeleteRelationships);
       assert.false(this.service.canEditOrganization('org-1'));
 
       await this.service.loadPermissions('org-1');
@@ -1676,6 +1696,7 @@ module('Unit | Service | change-requests', function (hooks) {
       this.service.enterOrganization('org-1');
 
       assert.true(this.service.canEdit);
+      assert.true(this.service.canDeleteRelationships);
       assert.true(
         currentSession.canEdit,
         'the session service reads the same answer',
@@ -1684,6 +1705,7 @@ module('Unit | Service | change-requests', function (hooks) {
       this.service.leaveOrganization();
 
       assert.false(this.service.canEdit);
+      assert.false(this.service.canDeleteRelationships);
       assert.false(currentSession.canEdit);
       assert.true(
         this.service.canEditOrganization('org-1'),
