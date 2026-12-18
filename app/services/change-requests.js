@@ -3,8 +3,8 @@ import { getOwner } from '@ember/owner';
 import { tracked } from '@glimmer/tracking';
 import { recordIdentifierFor } from '@warp-drive/core';
 import { findRecord } from '@warp-drive/legacy/compat/builders';
-import { isLoaded } from 'frontend-organization-portal/utils/records';
-import uuid from 'frontend-organization-portal/utils/uuid';
+import { isLoaded } from 'frontend-lokale-verkenner/utils/records';
+import uuid from 'frontend-lokale-verkenner/utils/uuid';
 
 const ENDPOINT = '/change-requests';
 const JSON_API_CONTENT_TYPE = 'application/vnd.api+json';

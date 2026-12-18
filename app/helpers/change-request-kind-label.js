@@ -1,5 +1,5 @@
 import { helper } from '@ember/component/helper';
-import { KIND_LABELS } from 'frontend-organization-portal/constants/change-requests';
+import { KIND_LABELS } from 'frontend-lokale-verkenner/constants/change-requests';
 
 /**
  * The label of a kind of change request (`edit`, `creation`, `change-event`).

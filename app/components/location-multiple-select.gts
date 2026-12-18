@@ -11,8 +11,8 @@ import { query as queryBuilder } from '@warp-drive/legacy/compat/builders';
 import PowerSelect, {
   type Select,
 } from 'ember-power-select/components/power-select';
-import type Location from 'frontend-organization-portal/models/location';
-import type Store from 'frontend-organization-portal/services/store';
+import type Location from 'frontend-lokale-verkenner/models/location';
+import type Store from 'frontend-lokale-verkenner/services/store';
 
 interface LocationGroup {
   groupName: string;

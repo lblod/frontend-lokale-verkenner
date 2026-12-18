@@ -2,9 +2,9 @@ import Route from '@ember/routing/route';
 import { service } from '@ember/service';
 import { query } from '@warp-drive/legacy/compat/builders';
 import { ORGANIZATION_STATUS } from '../../../../models/organization-status-code';
-import { getRelationStatus } from 'frontend-organization-portal/utils/relation-status';
-import { sortRelatedOrganizations } from 'frontend-organization-portal/utils/sort-related-organizations';
-import { SPECIAL_RELATED_ORGANIZATION_IDS } from 'frontend-organization-portal/constants/special-organizations';
+import { getRelationStatus } from 'frontend-lokale-verkenner/utils/relation-status';
+import { sortRelatedOrganizations } from 'frontend-lokale-verkenner/utils/sort-related-organizations';
+import { SPECIAL_RELATED_ORGANIZATION_IDS } from 'frontend-lokale-verkenner/constants/special-organizations';
 
 export default class OrganizationsOrganizationRelatedOrganizationsIndexRoute extends Route {
   @service store;

@@ -1,8 +1,8 @@
 import { setupTest } from 'ember-qunit';
 import { module, test } from 'qunit';
-import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
-import { getOrganizationTypes } from 'frontend-organization-portal/utils/organization-type';
-import { ORGANIZATION_TYPES } from 'frontend-organization-portal/constants/organization-types';
+import { CLASSIFICATION } from 'frontend-lokale-verkenner/models/administrative-unit-classification-code';
+import { getOrganizationTypes } from 'frontend-lokale-verkenner/utils/organization-type';
+import { ORGANIZATION_TYPES } from 'frontend-lokale-verkenner/constants/organization-types';
 
 module('Unit | Utility | organization-type', function (hooks) {
   setupTest(hooks);

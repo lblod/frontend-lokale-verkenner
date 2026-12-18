@@ -1,9 +1,9 @@
 import { module, test } from 'qunit';
 import sinon from 'sinon';
-import { setupRenderingTest } from 'frontend-organization-portal/tests/helpers';
+import { setupRenderingTest } from 'frontend-lokale-verkenner/tests/helpers';
 import { click, render, settled } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
-import { ChangeRequestError } from 'frontend-organization-portal/services/change-requests';
+import { ChangeRequestError } from 'frontend-lokale-verkenner/services/change-requests';
 
 const REQUEST_ID = '47b4a8ba-1229-409e-a326-ac4250defec4';
 

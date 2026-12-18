@@ -1,7 +1,7 @@
 import { module, test } from 'qunit';
-import { setupTest } from 'frontend-organization-portal/tests/helpers';
-import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
-import { MEMBERSHIP_ROLES_MAPPING } from 'frontend-organization-portal/models/membership-role';
+import { setupTest } from 'frontend-lokale-verkenner/tests/helpers';
+import { CLASSIFICATION } from 'frontend-lokale-verkenner/models/administrative-unit-classification-code';
+import { MEMBERSHIP_ROLES_MAPPING } from 'frontend-lokale-verkenner/models/membership-role';
 import {
   allowedClassificationsForMembershipField,
   allowedRoleLabelsForClassification,
@@ -9,8 +9,8 @@ import {
   hasRequiredMembershipFields,
   removingMembershipBreaksMinimum,
   sortRoleLabels,
-} from 'frontend-organization-portal/utils/membership-rules';
-import { membershipFieldsByClassification } from 'frontend-organization-portal/constants/memberships';
+} from 'frontend-lokale-verkenner/utils/membership-rules';
+import { membershipFieldsByClassification } from 'frontend-lokale-verkenner/constants/memberships';
 import {
   AutonomeVerzorgingsinstellingCodeList,
   DienstverlenendeVerenigingCodeList,
@@ -18,7 +18,7 @@ import {
   OCMWCodeList,
   WelzijnsverenigingCodeList,
   ZiekenhuisverenigingCodeList,
-} from 'frontend-organization-portal/constants/classification';
+} from 'frontend-lokale-verkenner/constants/classification';
 
 module('Unit | Utils | membership rules', function (hooks) {
   setupTest(hooks);

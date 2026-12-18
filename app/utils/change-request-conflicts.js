@@ -1,4 +1,4 @@
-import { isLoaded } from 'frontend-organization-portal/utils/records';
+import { isLoaded } from 'frontend-lokale-verkenner/utils/records';
 
 /*
  * The labels the edit pages give their fields, per key of the change-request
@@ -81,6 +81,54 @@ export const ORGANIZATION_CORE_DATA_LABELS = {
 export const PRIMARY_SITE_LABELS = {
   address: 'Primaire contactgegevens',
   contacts: 'Primaire contactgegevens',
+};
+
+/**
+ * The memberships on the related-organizations page.
+ */
+export const MEMBERSHIP_LABELS = {
+  member: 'Gerelateerde organisatie',
+  organization: 'Gerelateerde organisatie',
+  role: 'Relatie',
+  during: 'Periode',
+};
+
+/**
+ * The periods on the related-organizations page.
+ */
+export const PERIOD_LABELS = {
+  'start-date': 'Startdatum relatie',
+  'end-date': 'Einddatum relatie',
+};
+
+/**
+ * The change event on its details edit page.
+ */
+export const CHANGE_EVENT_LABELS = {
+  description: 'Beschrijving',
+  decision: 'Besluit',
+};
+
+/**
+ * The result of the change event on its details edit page.
+ */
+export const CHANGE_EVENT_RESULT_LABELS = {
+  'resulting-name': 'Nieuwe naam',
+};
+
+/**
+ * The decision of the change event on its details edit page.
+ */
+export const DECISION_LABELS = {
+  'publication-date': 'Datum besluit',
+  'document-links': 'Links naar besluiten',
+};
+
+/**
+ * The decision activity of the change event on its details edit page.
+ */
+export const DECISION_ACTIVITY_LABELS = {
+  'end-date': 'Datum ministerieel besluit',
 };
 
 /**

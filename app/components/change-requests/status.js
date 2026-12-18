@@ -2,7 +2,7 @@ import Component from '@glimmer/component';
 import {
   STATUS_LABELS,
   STATUS_SKINS,
-} from 'frontend-organization-portal/constants/change-requests';
+} from 'frontend-lokale-verkenner/constants/change-requests';
 
 /**
  * The status of a change request as a pill.

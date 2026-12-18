@@ -1,4 +1,4 @@
-import { CHANGE_EVENT_TYPE } from 'frontend-organization-portal/models/change-event-type';
+import { CHANGE_EVENT_TYPE } from 'frontend-lokale-verkenner/models/change-event-type';
 
 export default function isAdditionalQualificationChangeEvent(changeEvent) {
   return (

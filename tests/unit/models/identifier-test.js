@@ -35,7 +35,7 @@ module('Unit | Model | identifier', function (hooks) {
       assert.propContains(model.error, {
         idName: {
           message:
-            '"idName" must be one of [KBO nummer, SharePoint identificator, Rijksregisternummer, NIS code, OVO-nummer]',
+            '"idName" must be one of [KBO nummer, Rijksregisternummer, NIS code, OVO-nummer]',
         },
         structuredIdentifier: { message: '"structuredIdentifier" is required' },
       });
@@ -165,100 +165,6 @@ module('Unit | Model | identifier', function (hooks) {
         );
 
         requestStub.restore();
-      });
-    });
-
-    module('SharePoint identificator', function () {
-      test('it returns no error when localId is empty', async function (assert) {
-        const structuredIdentifier = this.store().createRecord(
-          'structured-identifier',
-        );
-        const model = this.store().createRecord('identifier', {
-          idName: 'SharePoint identificator',
-          structuredIdentifier,
-        });
-
-        const isValid = await model.validate();
-
-        assert.true(isValid);
-      });
-
-      test('it does not validate when localId was not changed', async function (assert) {
-        const structuredIdentifier = this.store().createRecord(
-          'structured-identifier',
-          {
-            localId: '123abc',
-          },
-        );
-        const model = this.store().createRecord('identifier', {
-          idName: 'SharePoint identificator',
-          structuredIdentifier,
-        });
-        const stub = sinon.stub(structuredIdentifier, 'changedAttributes');
-        stub.returns({});
-
-        const isValid = await model.validate();
-
-        stub.restore();
-
-        assert.true(isValid);
-        assert.strictEqual(model.error, undefined);
-      });
-
-      test('it returns error when localId is not a number', async function (assert) {
-        const structuredIdentifier = this.store().createRecord(
-          'structured-identifier',
-          {
-            localId: 'abc',
-          },
-        );
-        const model = this.store().createRecord('identifier', {
-          idName: 'SharePoint identificator',
-          structuredIdentifier,
-        });
-
-        const isValid = await model.validate();
-
-        assert.false(isValid);
-        assert.strictEqual(Object.keys(model.error).length, 1);
-        assert.strictEqual(
-          model.error.structuredIdentifier.message,
-          'De SharePoint identificator mag enkel cijfers bevatten',
-        );
-      });
-
-      test('it does not return an error when localId is an empty string', async function (assert) {
-        const structuredIdentifier = this.store().createRecord(
-          'structured-identifier',
-          {
-            localId: '',
-          },
-        );
-        const model = this.store().createRecord('identifier', {
-          idName: 'SharePoint identificator',
-          structuredIdentifier,
-        });
-
-        const isValid = await model.validate();
-
-        assert.true(isValid);
-      });
-
-      test('it does not return an error when localId is undefined', async function (assert) {
-        const structuredIdentifier = this.store().createRecord(
-          'structured-identifier',
-          {
-            localId: undefined,
-          },
-        );
-        const model = this.store().createRecord('identifier', {
-          idName: 'SharePoint identificator',
-          structuredIdentifier,
-        });
-
-        const isValid = await model.validate();
-
-        assert.true(isValid);
       });
     });
   });

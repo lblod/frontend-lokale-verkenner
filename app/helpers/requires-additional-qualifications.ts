@@ -1,4 +1,4 @@
-import { CLASSIFICATION_CODES_WITHOUT_ADDITIONAL_QUALIFICATIONS } from 'frontend-organization-portal/constants/classification';
+import { CLASSIFICATION_CODES_WITHOUT_ADDITIONAL_QUALIFICATIONS } from 'frontend-lokale-verkenner/constants/classification';
 
 export default function requiresAdditionalQualifications(classification?: {
   id: string;

@@ -1,6 +1,6 @@
 import { module, test } from 'qunit';
-import { setupTest } from 'frontend-organization-portal/tests/helpers';
-import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
+import { setupTest } from 'frontend-lokale-verkenner/tests/helpers';
+import { CLASSIFICATION } from 'frontend-lokale-verkenner/models/administrative-unit-classification-code';
 
 module('Unit | Model | representative body', function (hooks) {
   setupTest(hooks);

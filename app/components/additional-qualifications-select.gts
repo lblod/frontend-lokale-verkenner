@@ -11,9 +11,9 @@ import { tracked } from '@glimmer/tracking';
 import { Await } from '@warp-drive/ember';
 import { query } from '@warp-drive/legacy/compat/builders';
 import PowerSelect from 'ember-power-select/components/power-select';
-import type AdditionalQualificationCode from 'frontend-organization-portal/models/additional-qualification-code';
-import { ADDITIONAL_QUALIFICATIONS } from 'frontend-organization-portal/models/additional-qualification-code';
-import type Store from 'frontend-organization-portal/services/store';
+import type AdditionalQualificationCode from 'frontend-lokale-verkenner/models/additional-qualification-code';
+import { ADDITIONAL_QUALIFICATIONS } from 'frontend-lokale-verkenner/models/additional-qualification-code';
+import type Store from 'frontend-lokale-verkenner/services/store';
 
 interface Signature {
   Args: {

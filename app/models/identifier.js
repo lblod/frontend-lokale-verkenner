@@ -5,7 +5,6 @@ import AbstractValidationModel from './abstract-validation-model';
 
 export const ID_NAME = {
   KBO: 'KBO nummer',
-  SHAREPOINT: 'SharePoint identificator',
   SSN: 'Rijksregisternummer',
   NIS: 'NIS code',
   OVO: 'OVO-nummer',
@@ -66,18 +65,6 @@ export default class IdentifierModel extends AbstractValidationModel {
                   organization: conflicts.at(0),
                 });
               }
-            }
-          }
-
-          if (this.idName === ID_NAME.SHAREPOINT) {
-            // SharePoint must be empty or digits
-            const changedAttributes = (
-              await this.structuredIdentifier
-            ).changedAttributes();
-            if (changedAttributes?.localId && !localId.match(/^\d*$/)) {
-              return helpers.message(
-                'De SharePoint identificator mag enkel cijfers bevatten',
-              );
             }
           }
 

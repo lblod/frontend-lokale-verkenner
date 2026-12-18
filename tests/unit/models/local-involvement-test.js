@@ -1,7 +1,7 @@
 import { module, test } from 'qunit';
 import { setupTest } from 'ember-qunit';
-import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
-import { INVOLVEMENT_TYPE } from 'frontend-organization-portal/models/involvement-type';
+import { CLASSIFICATION } from 'frontend-lokale-verkenner/models/administrative-unit-classification-code';
+import { INVOLVEMENT_TYPE } from 'frontend-lokale-verkenner/models/involvement-type';
 import sinon from 'sinon';
 
 module('Unit | Model | local involvement', function (hooks) {

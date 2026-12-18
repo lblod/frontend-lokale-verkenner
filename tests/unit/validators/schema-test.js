@@ -4,7 +4,7 @@ import {
   validatePhone,
   validateEmail,
   validateUrl,
-} from 'frontend-organization-portal/validators/schema';
+} from 'frontend-lokale-verkenner/validators/schema';
 
 module('Unit | Validator | schema', function (hooks) {
   setupTest(hooks);

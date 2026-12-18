@@ -1,6 +1,6 @@
 import { module, test } from 'qunit';
-import { setupTest } from 'frontend-organization-portal/tests/helpers';
-import { isEmptyPeriod } from 'frontend-organization-portal/utils/period-of-time';
+import { setupTest } from 'frontend-lokale-verkenner/tests/helpers';
+import { isEmptyPeriod } from 'frontend-lokale-verkenner/utils/period-of-time';
 
 module('Unit | Utility | period-of-time', function (hooks) {
   setupTest(hooks);

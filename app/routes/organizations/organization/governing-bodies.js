@@ -1,7 +1,7 @@
 import Route from '@ember/routing/route';
 import { service } from '@ember/service';
 import { findRecord } from '@warp-drive/legacy/compat/builders';
-import { EXECUTIVE_ORGANEN } from 'frontend-organization-portal/models/governing-body-classification-code';
+import { EXECUTIVE_ORGANEN } from 'frontend-lokale-verkenner/models/governing-body-classification-code';
 
 export default class OrganizationsOrganizationGoverningBodiesRoute extends Route {
   @service store;

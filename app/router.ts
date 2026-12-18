@@ -1,5 +1,5 @@
 import EmberRouter from '@embroider/router';
-import config from 'frontend-organization-portal/config/environment';
+import config from 'frontend-lokale-verkenner/config/environment';
 
 export default class Router extends EmberRouter {
   location = config.locationType;
@@ -112,7 +112,6 @@ Router.map(function () {
 
   this.route('aanvragen', function () {
     this.route('aanvraag', { path: '/:id' }, function () {
-      this.route('extra-informatie');
       this.route('geschiedenis');
     });
   });

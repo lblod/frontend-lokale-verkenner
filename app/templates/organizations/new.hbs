@@ -48,27 +48,11 @@
     aria-label="organization-creation-form"
     {{on "submit" (perform this.submitRequestTask)}}
   >
-    <EditCard @containsRequiredFields={{true}}>
+    <EditCard>
       <:title>Organisatie</:title>
       <:card as |Card|>
         <Card.Columns>
           <:left as |Item|>
-            <Item @labelFor="organization-abb-name" @required={{true}}>
-              <:label>Naam</:label>
-              <:content as |hasError|>
-                <TrimInput
-                  @width="block"
-                  @disabled={{true}}
-                  @value={{this.currentOrganizationModel.abbName}}
-                  @onUpdate={{fn (mut this.currentOrganizationModel.name)}}
-                  @error={{hasError}}
-                  id="organization-abb-name"
-                />
-              </:content>
-              <:helpText>
-                {{help-text "abbName"}}
-              </:helpText>
-            </Item>
             <Item
               @labelFor="organization-legal-name"
               @required={{true}}
@@ -278,6 +262,7 @@
                   }}
                   @error={{hasError}}
                   @id="status-select"
+                  @excludeInFormation={{true}}
                 />
               </:content>
             </Item>
@@ -320,29 +305,12 @@
                 </:error>
               </Item>
             {{/if}}
-            <Item
-              @labelFor="sharepoint-identifier"
-              @errorMessage={{@model.identifierSharepoint.error.structuredIdentifier.message}}
-            >
-              <:label>{{@model.identifierSharepoint.idName}}</:label>
-              <:content as |hasError|>
-                <TrimInput
-                  @width="block"
-                  @value={{@model.structuredIdentifierSharepoint.localId}}
-                  @onUpdate={{fn
-                    (mut @model.structuredIdentifierSharepoint.localId)
-                  }}
-                  @error={{hasError}}
-                  id="sharepoint-identifier"
-                />
-              </:content>
-            </Item>
           </:right>
         </Card.Columns>
       </:card>
     </EditCard>
 
-    <EditCard @containsRequiredFields={{true}}>
+    <EditCard>
       <:title>Oprichting</:title>
       <:card as |Card|>
         <Card.Columns>
@@ -399,7 +367,7 @@
             </Item>
           </:left>
           <:right as |Item|>
-            <Item @labelFor="request-reason" @alignTop={{true}}>
+            <Item @labelFor="request-reason">
               <:label>Toelichting bij de aanvraag</:label>
               <:content>
                 <AuTextarea

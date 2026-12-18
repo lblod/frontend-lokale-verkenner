@@ -4,7 +4,7 @@ import { findRecord } from '@warp-drive/legacy/compat/builders';
 import {
   findPrimaryContact,
   findSecondaryContact,
-} from 'frontend-organization-portal/models/contact-point';
+} from 'frontend-lokale-verkenner/models/contact-point';
 
 export default class OrganizationsOrganizationSitesSiteRoute extends Route {
   @service store;

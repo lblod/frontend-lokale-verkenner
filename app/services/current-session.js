@@ -38,13 +38,14 @@ export default class CurrentSessionService extends Service {
       );
       this.account = account;
       this.user = this.account.user;
-      let accountRoles = this.account.roles;
-      if (!Array.isArray(accountRoles)) {
-        accountRoles = [];
+      let sessionRoles =
+        this.session.data.authenticated.data?.attributes?.roles;
+      if (!Array.isArray(sessionRoles)) {
+        sessionRoles = [];
       }
-      let uniqueRoles = new Set(accountRoles);
+      let uniqueRoles = new Set(sessionRoles);
       this.roles = [...uniqueRoles];
-      // The active role is the account's first one. Set here, it holds for
+      // The active role is the session's first one. Set here, it holds for
       // the boot of the app and for a login in a running app alike; the
       // routes send a session without one back to index.
       this.role.setActiveRole(this.roles[0] ?? null);

@@ -2,12 +2,11 @@ import Component from '@glimmer/component';
 import { service } from '@ember/service';
 import { task } from 'ember-concurrency';
 import { trackedTask } from 'reactiveweb/ember-concurrency';
-import { CENTRAL_WORSHIP_SERVICE_BLACKLIST } from 'frontend-organization-portal/models/recognized-worship-type';
-import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
+import { CENTRAL_WORSHIP_SERVICE_BLACKLIST } from 'frontend-lokale-verkenner/models/recognized-worship-type';
+import { CLASSIFICATION } from 'frontend-lokale-verkenner/models/administrative-unit-classification-code';
 import { tracked } from '@glimmer/tracking';
 import { query as queryBuilder } from '@warp-drive/legacy/compat/builders';
-import { getClassificationIdsForRole } from 'frontend-organization-portal/utils/classification-identifiers';
-import { convertClassificationToGroups } from '../utils/group-classifications';
+import { getClassificationIdsForRole } from 'frontend-lokale-verkenner/utils/classification-identifiers';
 
 export default class ClassificationMultipleSelectComponent extends Component {
   @service store;
@@ -15,14 +14,6 @@ export default class ClassificationMultipleSelectComponent extends Component {
 
   @tracked oldId;
   @tracked newId;
-
-  get groupedClassifications() {
-    if (this.classifications.isRunning) {
-      return [];
-    }
-
-    return convertClassificationToGroups(this.classifications.value);
-  }
 
   get selectedClassifications() {
     let selectionArray = [];

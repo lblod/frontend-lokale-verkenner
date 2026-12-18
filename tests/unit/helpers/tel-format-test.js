@@ -1,4 +1,4 @@
-import telFormat from 'frontend-organization-portal/helpers/tel-format';
+import telFormat from 'frontend-lokale-verkenner/helpers/tel-format';
 import { module, test } from 'qunit';
 
 module('Unit | Helper | tel-format', function () {

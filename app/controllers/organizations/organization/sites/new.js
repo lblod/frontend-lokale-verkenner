@@ -1,17 +1,17 @@
 import Controller from '@ember/controller';
 import { service } from '@ember/service';
 import { dropTask } from 'ember-concurrency';
-import { combineFullAddress } from 'frontend-organization-portal/models/address';
+import { combineFullAddress } from 'frontend-lokale-verkenner/models/address';
 import { tracked } from '@glimmer/tracking';
-import { setEmptyStringsToNull } from 'frontend-organization-portal/utils/empty-string-to-null';
-import { isLoaded } from 'frontend-organization-portal/utils/records';
+import { setEmptyStringsToNull } from 'frontend-lokale-verkenner/utils/empty-string-to-null';
+import { isLoaded } from 'frontend-lokale-verkenner/utils/records';
 import { action } from '@ember/object';
-import { ChangeRequestError } from 'frontend-organization-portal/services/change-requests';
+import { ChangeRequestError } from 'frontend-lokale-verkenner/services/change-requests';
 import {
   ORGANIZATION_SITE_LABELS,
   heldRequestNotice,
   reportHeldRequest,
-} from 'frontend-organization-portal/utils/change-request-conflicts';
+} from 'frontend-lokale-verkenner/utils/change-request-conflicts';
 
 export default class OrganizationsOrganizationSitesNewController extends Controller {
   @service router;

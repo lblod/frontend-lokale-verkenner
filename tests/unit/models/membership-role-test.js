@@ -1,9 +1,9 @@
 import { module, test } from 'qunit';
-import { setupTest } from 'frontend-organization-portal/tests/helpers';
+import { setupTest } from 'frontend-lokale-verkenner/tests/helpers';
 import {
   MEMBERSHIP_ROLES,
   MEMBERSHIP_ROLES_MAPPING,
-} from 'frontend-organization-portal/models/membership-role';
+} from 'frontend-lokale-verkenner/models/membership-role';
 
 module('Unit | Model | membership role', function (hooks) {
   setupTest(hooks);

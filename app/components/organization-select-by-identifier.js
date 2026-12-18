@@ -4,8 +4,8 @@ import { restartableTask } from 'ember-concurrency';
 import {
   getClassificationIdsForRole,
   selectByRole as getClassificationIds,
-} from 'frontend-organization-portal/utils/classification-identifiers';
-import { formatIdentifier } from 'frontend-organization-portal/helpers/format-identifier';
+} from 'frontend-lokale-verkenner/utils/classification-identifiers';
+import { formatIdentifier } from 'frontend-lokale-verkenner/helpers/format-identifier';
 
 export default class OrganizationSelectByIdentifierComponent extends Component {
   @service muSearch;

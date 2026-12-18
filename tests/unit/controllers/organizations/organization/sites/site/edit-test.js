@@ -1,9 +1,9 @@
 import { module, test } from 'qunit';
 import sinon from 'sinon';
-import { setupTest } from 'frontend-organization-portal/tests/helpers';
-import EditController from 'frontend-organization-portal/controllers/organizations/organization/sites/site/edit';
-import { ChangeRequestError } from 'frontend-organization-portal/services/change-requests';
-import { createSecondaryContact } from 'frontend-organization-portal/models/contact-point';
+import { setupTest } from 'frontend-lokale-verkenner/tests/helpers';
+import EditController from 'frontend-lokale-verkenner/controllers/organizations/organization/sites/site/edit';
+import { ChangeRequestError } from 'frontend-lokale-verkenner/services/change-requests';
+import { createSecondaryContact } from 'frontend-lokale-verkenner/models/contact-point';
 
 /**
  * The uuid of a change request the service kept.
