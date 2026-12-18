@@ -49,6 +49,10 @@ export default class OrganizationsOrganizationRelatedOrganizationsEditController
   // Changes after a held save so the table rebuilds from the reloaded rows.
   @tracked formRevision = 0;
 
+  get canDeleteRelationships() {
+    return this.changeRequests.rights?.canDecide === true;
+  }
+
   get hasValidationErrors() {
     // Removed rows are hidden, so their errors can never be shown; they are
     // deleted regardless of their fields and must not block the save.
