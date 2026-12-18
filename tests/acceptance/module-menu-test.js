@@ -1,7 +1,7 @@
 import { module, test } from 'qunit';
 import sinon from 'sinon';
 import { currentURL, visit } from '@ember/test-helpers';
-import config from 'frontend-organization-portal/config/environment';
+import config from 'frontend-lokale-verkenner/config/environment';
 import { authenticateSession } from 'ember-simple-auth/test-support';
 import { setupApplicationTest } from 'frontend-lokale-verkenner/tests/helpers';
 import { CLASSIFICATION } from 'frontend-lokale-verkenner/models/administrative-unit-classification-code';

@@ -1,13 +1,13 @@
 import { action } from '@ember/object';
 import Component from '@glimmer/component';
 import { tracked } from '@glimmer/tracking';
-import DateFormat from 'frontend-organization-portal/helpers/date-format';
+import DateFormat from 'frontend-lokale-verkenner/helpers/date-format';
 import {
   fieldLabel,
   fieldRank,
   isOrganizationType,
   resourceLabel,
-} from 'frontend-organization-portal/constants/change-requests';
+} from 'frontend-lokale-verkenner/constants/change-requests';
 
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}(T.*)?$/;
 

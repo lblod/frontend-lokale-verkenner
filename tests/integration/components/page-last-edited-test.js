@@ -2,7 +2,7 @@ import { click, render, waitFor } from '@ember/test-helpers';
 import Service from '@ember/service';
 import { hbs } from 'ember-cli-htmlbars';
 import { module, test } from 'qunit';
-import { setupRenderingTest } from 'frontend-organization-portal/tests/helpers';
+import { setupRenderingTest } from 'frontend-lokale-verkenner/tests/helpers';
 
 module('Integration | Component | page-last-edited', function (hooks) {
   setupRenderingTest(hooks);

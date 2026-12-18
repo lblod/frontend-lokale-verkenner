@@ -2,7 +2,7 @@ import {
   KIND,
   STATUS,
   isOrganizationType,
-} from 'frontend-organization-portal/constants/change-requests';
+} from 'frontend-lokale-verkenner/constants/change-requests';
 import { appliedAt } from './get-last-edited';
 
 export function pageOperations(

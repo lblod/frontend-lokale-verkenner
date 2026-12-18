@@ -1,4 +1,4 @@
-import { STATUS } from 'frontend-organization-portal/constants/change-requests';
+import { STATUS } from 'frontend-lokale-verkenner/constants/change-requests';
 
 export function appliedAt({ attributes }) {
   const date = attributes['applied-at'];
