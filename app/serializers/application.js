@@ -1,6 +1,6 @@
 import { JSONAPISerializer } from '@warp-drive/legacy/serializer/json-api';
 // eslint-disable-next-line ember/no-mixins
-import DataTableSerializerMixin from 'frontend-organization-portal/mixins/ember-data-table/serializer';
+import DataTableSerializerMixin from 'frontend-lokale-verkenner/mixins/ember-data-table/serializer';
 
 /**
  * The transforms whose `serialize` does not always write a value in the form

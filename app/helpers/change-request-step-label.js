@@ -1,5 +1,5 @@
 import { helper } from '@ember/component/helper';
-import { stepLabel } from 'frontend-organization-portal/constants/change-requests';
+import { stepLabel } from 'frontend-lokale-verkenner/constants/change-requests';
 
 /**
  * What the history of a change request shows for a step type, with the

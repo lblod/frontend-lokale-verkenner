@@ -1,6 +1,6 @@
 /**
  * Type declarations for
- *    import config from 'frontend-organization-portal/config/environment'
+ *    import config from 'frontend-lokale-verkenner/config/environment'
  */
 declare const config: {
   environment: string;

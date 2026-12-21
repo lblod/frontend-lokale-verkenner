@@ -6,8 +6,8 @@ import {
   createSecondaryContact,
   findPrimaryContact,
   findSecondaryContact,
-} from 'frontend-organization-portal/models/contact-point';
-import isContactEditableOrganization from 'frontend-organization-portal/utils/editable-contact-data';
+} from 'frontend-lokale-verkenner/models/contact-point';
+import isContactEditableOrganization from 'frontend-lokale-verkenner/utils/editable-contact-data';
 
 export default class OrganizationsOrganizationSitesSiteEditRoute extends Route {
   @service store;

@@ -1,8 +1,8 @@
 import { module, test } from 'qunit';
 import { setupTest } from 'ember-qunit';
-import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
-import { MEMBERSHIP_ROLES_MAPPING } from 'frontend-organization-portal/models/membership-role';
-import { REGERING_CLASSIFICATION_ID } from 'frontend-organization-portal/constants/classification';
+import { CLASSIFICATION } from 'frontend-lokale-verkenner/models/administrative-unit-classification-code';
+import { MEMBERSHIP_ROLES_MAPPING } from 'frontend-lokale-verkenner/models/membership-role';
+import { REGERING_CLASSIFICATION_ID } from 'frontend-lokale-verkenner/constants/classification';
 import {
   AgbCodeList,
   AndereCodeList,
@@ -33,7 +33,7 @@ import {
   WorshipServiceCodeList,
   ZiekenhuisverenigingCodeList,
   ZorgraadCodeList,
-} from 'frontend-organization-portal/constants/classification';
+} from 'frontend-lokale-verkenner/constants/classification';
 
 module('Unit | Model | organization', function (hooks) {
   setupTest(hooks);

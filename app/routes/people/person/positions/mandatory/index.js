@@ -2,7 +2,7 @@ import Route from '@ember/routing/route';
 import {
   findPrimaryContact,
   findSecondaryContact,
-} from 'frontend-organization-portal/models/contact-point';
+} from 'frontend-lokale-verkenner/models/contact-point';
 
 export default class PeoplePersonPositionsMandatoryIndexRoute extends Route {
   async model() {

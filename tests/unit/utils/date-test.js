@@ -1,4 +1,4 @@
-import { inPeriod } from 'frontend-organization-portal/utils/date';
+import { inPeriod } from 'frontend-lokale-verkenner/utils/date';
 import { module, test } from 'qunit';
 
 module('Unit | Utility | date', function () {

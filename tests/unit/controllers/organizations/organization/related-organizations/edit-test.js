@@ -3,13 +3,13 @@ import { module, test } from 'qunit';
 import { settled } from '@ember/test-helpers';
 import { saveRecord } from '@warp-drive/legacy/compat/builders';
 import sinon from 'sinon';
-import { setupTest } from 'frontend-organization-portal/tests/helpers';
-import EditController from 'frontend-organization-portal/controllers/organizations/organization/related-organizations/edit';
-import { ChangeRequestError } from 'frontend-organization-portal/services/change-requests';
-import { isEmptyPeriod } from 'frontend-organization-portal/utils/period-of-time';
-import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
-import { MEMBERSHIP_ROLES_MAPPING } from 'frontend-organization-portal/models/membership-role';
-import OrganizationModel from 'frontend-organization-portal/models/organization';
+import { setupTest } from 'frontend-lokale-verkenner/tests/helpers';
+import EditController from 'frontend-lokale-verkenner/controllers/organizations/organization/related-organizations/edit';
+import { ChangeRequestError } from 'frontend-lokale-verkenner/services/change-requests';
+import { isEmptyPeriod } from 'frontend-lokale-verkenner/utils/period-of-time';
+import { CLASSIFICATION } from 'frontend-lokale-verkenner/models/administrative-unit-classification-code';
+import { MEMBERSHIP_ROLES_MAPPING } from 'frontend-lokale-verkenner/models/membership-role';
+import OrganizationModel from 'frontend-lokale-verkenner/models/organization';
 
 // A change request the service kept.
 const REQUEST_ID = 'e78ecf96-3a00-406f-a356-30cf560d7dba';

@@ -1,6 +1,6 @@
 import Controller from '@ember/controller';
 import { tracked } from '@glimmer/tracking';
-import { hasUnifiedMandatories } from 'frontend-organization-portal/models/governing-body-classification-code';
+import { hasUnifiedMandatories } from 'frontend-lokale-verkenner/models/governing-body-classification-code';
 
 export default class OrganizationsOrganizationGoverningBodiesGoverningBodyIndexController extends Controller {
   queryParams = ['page', 'sort', 'size', 'mandatoriesPage'];

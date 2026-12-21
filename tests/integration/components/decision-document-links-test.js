@@ -1,8 +1,8 @@
 import { module, test } from 'qunit';
-import { setupRenderingTest } from 'frontend-organization-portal/tests/helpers';
+import { setupRenderingTest } from 'frontend-lokale-verkenner/tests/helpers';
 import { click, fillIn, render } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
-import { DECISION_LINK_REASON } from 'frontend-organization-portal/constants/decision-link-reasons';
+import { DECISION_LINK_REASON } from 'frontend-lokale-verkenner/constants/decision-link-reasons';
 
 module('Integration | Component | decision-document-links', function (hooks) {
   setupRenderingTest(hooks);

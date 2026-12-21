@@ -4,8 +4,8 @@ import Component from '@glimmer/component';
 import { setComponentTemplate } from '@ember/component';
 import { click, render, settled, waitFor } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
-import { setupRenderingTest } from 'frontend-organization-portal/tests/helpers';
-import { ADDITIONAL_QUALIFICATIONS } from 'frontend-organization-portal/models/additional-qualification-code';
+import { setupRenderingTest } from 'frontend-lokale-verkenner/tests/helpers';
+import { ADDITIONAL_QUALIFICATIONS } from 'frontend-lokale-verkenner/models/additional-qualification-code';
 
 /**
  * A component that copies its argument when it is created, as the address

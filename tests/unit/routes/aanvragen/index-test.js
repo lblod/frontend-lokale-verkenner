@@ -1,10 +1,10 @@
 import { module, test } from 'qunit';
-import { setupTest } from 'frontend-organization-portal/tests/helpers';
+import { setupTest } from 'frontend-lokale-verkenner/tests/helpers';
 import {
   startOfDay,
   endOfDay,
-} from 'frontend-organization-portal/routes/aanvragen/index';
-import { toDay } from 'frontend-organization-portal/controllers/aanvragen/index';
+} from 'frontend-lokale-verkenner/routes/aanvragen/index';
+import { toDay } from 'frontend-lokale-verkenner/controllers/aanvragen/index';
 
 module('Unit | Route | aanvragen/index', function (hooks) {
   setupTest(hooks);

@@ -3,8 +3,6 @@ import { Type } from '@warp-drive/core/types/symbols';
 //@ts-expect-error: Not converted to TS yet
 import type Organization from './organization';
 
-export const NO_PROVENANCE_VENDOR_ID = 'none';
-
 export default class Vendor extends Model {
   declare [Type]: 'vendor';
 

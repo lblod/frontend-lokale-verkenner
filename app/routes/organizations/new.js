@@ -4,10 +4,11 @@ import { findRecord, query } from '@warp-drive/legacy/compat/builders';
 import {
   createPrimaryContact,
   createSecondaryContact,
-} from 'frontend-organization-portal/models/contact-point';
-import { ID_NAME } from 'frontend-organization-portal/models/identifier';
-import { CHANGE_EVENT_TYPE } from 'frontend-organization-portal/models/change-event-type';
-import { DECISION_LINK_REASON_SCHEME_ID } from 'frontend-organization-portal/constants/decision-link-reasons';
+} from 'frontend-lokale-verkenner/models/contact-point';
+import { ID_NAME } from 'frontend-lokale-verkenner/models/identifier';
+import { ORGANIZATION_STATUS } from 'frontend-lokale-verkenner/models/organization-status-code';
+import { CHANGE_EVENT_TYPE } from 'frontend-lokale-verkenner/models/change-event-type';
+import { DECISION_LINK_REASON_SCHEME_ID } from 'frontend-lokale-verkenner/constants/decision-link-reasons';
 
 /**
  * The form that requests a new organisation. It opens for who may request
@@ -37,13 +38,6 @@ export default class OrganizationsNewRoute extends Route {
       idName: ID_NAME.KBO,
       structuredIdentifier: structuredIdentifierKBO,
     });
-    const structuredIdentifierSharepoint = this.store.createRecord(
-      'structured-identifier',
-    );
-    const identifierSharepoint = this.store.createRecord('identifier', {
-      idName: ID_NAME.SHAREPOINT,
-      structuredIdentifier: structuredIdentifierSharepoint,
-    });
 
     // The oprichting of the organisation, as every organisation has one
     let oprichting;
@@ -71,6 +65,11 @@ export default class OrganizationsNewRoute extends Route {
       }),
     );
 
+    // A new organisation starts as active: the form prefills this status
+    const { content: activeStatus } = await this.store.request(
+      findRecord('organization-status-code', ORGANIZATION_STATUS.ACTIVE),
+    );
+
     return {
       primarySite: this.store.createRecord('site'),
       address: this.store.createRecord('address', {
@@ -80,8 +79,7 @@ export default class OrganizationsNewRoute extends Route {
       secondaryContact: createSecondaryContact(this.store),
       identifierKBO,
       structuredIdentifierKBO,
-      identifierSharepoint,
-      structuredIdentifierSharepoint,
+      activeStatus,
       changeEvent,
       decision,
       decisionLinkReasons,
@@ -93,12 +91,14 @@ export default class OrganizationsNewRoute extends Route {
     controller.reset();
   }
 
-  setupController(controller) {
+  setupController(controller, model) {
     super.setupController(...arguments);
 
     controller.set(
       'currentOrganizationModel',
-      this.store.createRecord('organization'),
+      this.store.createRecord('organization', {
+        organizationStatus: model.activeStatus,
+      }),
     );
   }
 }

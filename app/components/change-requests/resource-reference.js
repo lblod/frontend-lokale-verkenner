@@ -6,7 +6,7 @@ import { findRecord } from '@warp-drive/legacy/compat/builders';
 import {
   isOrganizationType,
   resourceLabel,
-} from 'frontend-organization-portal/constants/change-requests';
+} from 'frontend-lokale-verkenner/constants/change-requests';
 
 /**
  * A record a change request points at, by name: a `{ type, id }` identifier
@@ -36,8 +36,9 @@ export default class ChangeRequestsResourceReferenceComponent extends Component 
    */
   get ownOperation() {
     const { reference, operations } = this.args;
+    const key = reference?.id ?? reference?.lid;
     return (operations ?? []).find(
-      (operation) => operation?.data?.id === reference?.id,
+      (operation) => (operation?.data?.id ?? operation?.data?.lid) === key,
     );
   }
 

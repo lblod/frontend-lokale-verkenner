@@ -1,7 +1,7 @@
 import Route from '@ember/routing/route';
 import { service } from '@ember/service';
 import { query as queryBuilder } from '@warp-drive/legacy/compat/builders';
-import getFiltersForRoleLabel from 'frontend-organization-portal/utils/get-filters-for-role-label';
+import getFiltersForRoleLabel from 'frontend-lokale-verkenner/utils/get-filters-for-role-label';
 
 export default class OrganizationsOrganizationRelatedOrganizationsEditRoute extends Route {
   @service router;

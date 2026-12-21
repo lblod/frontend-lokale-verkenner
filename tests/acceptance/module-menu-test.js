@@ -1,9 +1,10 @@
 import { module, test } from 'qunit';
 import sinon from 'sinon';
-import { visit } from '@ember/test-helpers';
+import { currentURL, visit } from '@ember/test-helpers';
+import config from 'frontend-lokale-verkenner/config/environment';
 import { authenticateSession } from 'ember-simple-auth/test-support';
-import { setupApplicationTest } from 'frontend-organization-portal/tests/helpers';
-import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
+import { setupApplicationTest } from 'frontend-lokale-verkenner/tests/helpers';
+import { CLASSIFICATION } from 'frontend-lokale-verkenner/models/administrative-unit-classification-code';
 
 /**
  * A gemeente, the kind of organisation whose page shows both links today.
@@ -57,7 +58,6 @@ module('Acceptance | module menu', function (hooks) {
           data: {
             type: 'accounts',
             id,
-            attributes: { roles: ['ABBOrganisatiePortaalGebruiker-beheerder'] },
             relationships: { user: { data: { type: 'users', id: 'user-1' } } },
           },
           included: [
@@ -72,9 +72,13 @@ module('Acceptance | module menu', function (hooks) {
       // A copy: the serializer normalises a document in place
       return structuredClone({ data: GEMEENTE, included: INCLUDED });
     });
+    sinon.stub(adapter, 'findAll').resolves({ data: [] });
     sinon.stub(adapter, 'query').resolves({ data: [] });
     this.fetch = sinon.stub(window, 'fetch').callsFake(async (url) => {
       const { pathname } = new URL(url, window.location.origin);
+      if (pathname === '/search/organizations/search') {
+        return jsonResponse(200, { count: 0, data: [] });
+      }
       if (pathname === '/change-requests/permissions') {
         return jsonResponse(200, {
           'can-edit': false,
@@ -87,6 +91,11 @@ module('Acceptance | module menu', function (hooks) {
     });
 
     await authenticateSession({
+      data: {
+        attributes: {
+          roles: ['ABBOrganisatiePortaalGebruiker-beheerder'],
+        },
+      },
       relationships: {
         account: { data: { type: 'accounts', id: 'account-1' } },
         group: { data: { type: 'groups', id: 'org-aalst' } },
@@ -98,21 +107,14 @@ module('Acceptance | module menu', function (hooks) {
     sinon.restore();
   });
 
-  test('the index offers no Personen module', async function (assert) {
+  test('the index redirects to the organisations list with a link back to Loket when configured', async function (assert) {
+    const loketUrl = 'https://loket.lokaalbestuur.vlaanderen.be';
+    sinon.stub(config, 'loketUrl').value(loketUrl);
+
     await visit('/');
 
-    assert.dom('a[href="/personen"]').doesNotExist();
-    assert.dom('a[href="/organisaties"]').exists();
-    assert.dom('a[href="/aanvragen"]').exists();
-    // The whole page: with a selector, only the first matching card is read
-    assert.dom().doesNotIncludeText('Personen');
-  });
-
-  test('the index announces no Bestuursorganen', async function (assert) {
-    await visit('/');
-
-    assert.dom('.au-c-card').includesText('Gerelateerde organisaties');
-    assert.dom().doesNotIncludeText('Bestuursorganen');
+    assert.strictEqual(currentURL(), '/organisaties');
+    assert.dom('[data-test-loket-link]').hasAttribute('href', loketUrl);
   });
 
   test("a gemeente's organization page offers no Bestuursorganen or Leidinggevenden link", async function (assert) {

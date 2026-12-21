@@ -1,7 +1,7 @@
 import Component from '@glimmer/component';
 import { service } from '@ember/service';
-import { ORGANIZATION_TYPES } from 'frontend-organization-portal/constants/organization-types';
-import { getOrganizationTypes } from 'frontend-organization-portal/utils/organization-type';
+import { ORGANIZATION_TYPES } from 'frontend-lokale-verkenner/constants/organization-types';
+import { getOrganizationTypes } from 'frontend-lokale-verkenner/utils/organization-type';
 
 export default class OrganizationTypeMultipleSelectComponent extends Component {
   @service currentSession;

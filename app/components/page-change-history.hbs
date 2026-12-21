@@ -1,0 +1,30 @@
+<AuModal
+  @modalOpen={{true}}
+  @closeModal={{@onClose}}
+  @size="large"
+  data-test-last-change-modal
+>
+  <:title>Laatste 5 wijzigingen</:title>
+  <:body>
+    {{#if this.changes.isRunning}}
+      <AuLoader>Wijzigingen laden</AuLoader>
+    {{else if this.loadFailed}}
+      <p>De wijzigingen konden niet worden geladen.</p>
+    {{else if this.changes.value.length}}
+      {{#each this.changes.value key="id" as |entry|}}
+        <PageChangeHistoryEntry @entry={{entry}} />
+      {{/each}}
+    {{else}}
+      <p>Er zijn geen wijzigingen voor deze pagina beschikbaar.</p>
+    {{/if}}
+  </:body>
+  <:footer>
+    <AuToolbar @reverse={{true}} as |Group|>
+      <Group>
+        <AuButton @skin="secondary" {{on "click" @onClose}}>
+          Sluiten
+        </AuButton>
+      </Group>
+    </AuToolbar>
+  </:footer>
+</AuModal>

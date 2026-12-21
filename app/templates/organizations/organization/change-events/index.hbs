@@ -1,4 +1,8 @@
-<PageHeader class="au-o-box">
+<PageHeader
+  class="au-o-box"
+  @historyPage="change-events"
+  @historyOrganization={{@model.organization.id}}
+>
   <:title>Veranderingsgebeurtenissen</:title>
   <:subtitle>{{@model.organization.abbName}}
     ({{@model.organization.classification.label}})</:subtitle>

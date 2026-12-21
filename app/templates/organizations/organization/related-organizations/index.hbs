@@ -1,17 +1,23 @@
 <div class="au-c-body-container au-c-body-container--scroll">
-  <PageHeader class="au-o-box">
-    <:title>Gerelateerde organisaties</:title>
-    <:subtitle>{{@model.organization.abbName}}
-      ({{@model.organization.classification.label}})
-    </:subtitle>
-    <:action>
-      {{#if
-        (not
-          (or
-            @model.organization.isDistrict
-            @model.organization.isProvince
-            @model.organization.isRepresentativeBody
-            @model.organization.isAndere
+  <div class="au-o-box au-o-flow au-o-flow--large">
+    <PageHeader
+      class="au-o-box"
+      @historyPage="related-organizations"
+      @historyOrganization={{@model.organization.id}}
+    >
+      <:title>Gerelateerde organisaties</:title>
+      <:subtitle>{{@model.organization.abbName}}
+        ({{@model.organization.classification.label}})
+      </:subtitle>
+      <:action>
+        {{#if
+          (not
+            (or
+              @model.organization.isDistrict
+              @model.organization.isProvince
+              @model.organization.isRepresentativeBody
+              @model.organization.isAndere
+            )
           )
         )
       }}

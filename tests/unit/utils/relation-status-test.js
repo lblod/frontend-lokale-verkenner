@@ -1,10 +1,10 @@
 import { module, test } from 'qunit';
-import { ORGANIZATION_STATUS } from 'frontend-organization-portal/models/organization-status-code';
+import { ORGANIZATION_STATUS } from 'frontend-lokale-verkenner/models/organization-status-code';
 import {
   getRelationStatus,
   isRelationEnded,
   RELATION_STATUS,
-} from 'frontend-organization-portal/utils/relation-status';
+} from 'frontend-lokale-verkenner/utils/relation-status';
 
 function daysFromToday(days) {
   const date = new Date();

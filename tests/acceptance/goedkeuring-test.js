@@ -2,9 +2,9 @@ import { module, test } from 'qunit';
 import sinon from 'sinon';
 import { click, visit, waitFor } from '@ember/test-helpers';
 import { authenticateSession } from 'ember-simple-auth/test-support';
-import { setupApplicationTest } from 'frontend-organization-portal/tests/helpers';
-import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
-import { ABB_CLASSIFICATION_ID } from 'frontend-organization-portal/controllers/aanvragen/index';
+import { setupApplicationTest } from 'frontend-lokale-verkenner/tests/helpers';
+import { CLASSIFICATION } from 'frontend-lokale-verkenner/models/administrative-unit-classification-code';
+import { ABB_CLASSIFICATION_ID } from 'frontend-lokale-verkenner/controllers/aanvragen/index';
 
 /**
  * A naamswijziging of Aalst that waits for ABB.
@@ -198,9 +198,6 @@ module('Acceptance | goedkeuring over gewijzigde gegevens', function (hooks) {
             data: {
               type: 'accounts',
               id,
-              attributes: {
-                roles: ['ABBOrganisatiePortaalGebruiker-beheerder'],
-              },
               relationships: {
                 user: { data: { type: 'users', id: 'user-1' } },
               },
@@ -252,6 +249,11 @@ module('Acceptance | goedkeuring over gewijzigde gegevens', function (hooks) {
     });
 
     await authenticateSession({
+      data: {
+        attributes: {
+          roles: ['ABBOrganisatiePortaalGebruiker-beheerder'],
+        },
+      },
       relationships: {
         account: { data: { type: 'accounts', id: 'account-1' } },
         group: { data: { type: 'groups', id: 'org-abb' } },
@@ -286,7 +288,7 @@ module('Acceptance | goedkeuring over gewijzigde gegevens', function (hooks) {
 
     await visit(`/aanvragen/${REQUEST_ID}`);
 
-    assert.dom('[data-test-request-status]').hasText('Ingediend');
+    assert.dom('[data-test-request-status]').hasText('In behandeling');
     assert
       .dom('[data-test-banner="conflicts"]')
       .exists('the page warns that the data changed');
@@ -361,7 +363,7 @@ module('Acceptance | goedkeuring over gewijzigde gegevens', function (hooks) {
       );
     assert
       .dom('[data-test-request-status]')
-      .hasText('Ingediend', 'nothing is applied');
+      .hasText('In behandeling', 'nothing is applied');
 
     await click('[data-test-step-confirm]');
 
@@ -416,7 +418,7 @@ module('Acceptance | goedkeuring over gewijzigde gegevens', function (hooks) {
     assert
       .dom('[data-test-step-override]')
       .isNotChecked('the confirmation is asked anew');
-    assert.dom('[data-test-request-status]').hasText('Ingediend');
+    assert.dom('[data-test-request-status]').hasText('In behandeling');
 
     await click('[data-test-step-override]');
     await click('[data-test-step-confirm]');

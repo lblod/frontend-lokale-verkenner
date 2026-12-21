@@ -2,8 +2,8 @@ import Controller from '@ember/controller';
 import { service } from '@ember/service';
 import { dropTask } from 'ember-concurrency';
 import { tracked } from '@glimmer/tracking';
-import { isNameChangeType } from 'frontend-organization-portal/models/change-event-type';
-import { ChangeRequestError } from 'frontend-organization-portal/services/change-requests';
+import { isNameChangeType } from 'frontend-lokale-verkenner/models/change-event-type';
+import { ChangeRequestError } from 'frontend-lokale-verkenner/services/change-requests';
 import {
   CHANGE_EVENT_LABELS,
   CHANGE_EVENT_RESULT_LABELS,
@@ -12,9 +12,9 @@ import {
   ORGANIZATION_CORE_DATA_LABELS,
   heldRequestNotice,
   reportHeldRequest,
-} from 'frontend-organization-portal/utils/change-request-conflicts';
-import isMostRecentChangeEvent from 'frontend-organization-portal/utils/is-most-recent-change-event';
-import { isLoaded } from 'frontend-organization-portal/utils/records';
+} from 'frontend-lokale-verkenner/utils/change-request-conflicts';
+import isMostRecentChangeEvent from 'frontend-lokale-verkenner/utils/is-most-recent-change-event';
+import { isLoaded } from 'frontend-lokale-verkenner/utils/records';
 
 export default class OrganizationsOrganizationChangeEventsDetailsEditController extends Controller {
   @service router;

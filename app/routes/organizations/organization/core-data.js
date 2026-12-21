@@ -19,7 +19,6 @@ export default class OrganizationsOrganizationCoreDataRoute extends Route {
           'primary-site.contacts',
           'resulted-from.type',
           'changed-by.type',
-          'kbo-organization',
           'memberships-of-organizations',
           'memberships',
           'content-themes',

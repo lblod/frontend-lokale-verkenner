@@ -6,7 +6,7 @@ import {
   validateBelongsToRequired,
 } from '../validators/schema';
 import { MEMBERSHIP_ROLES_MAPPING } from './membership-role';
-import { SPECIAL_RELATED_ORGANIZATION_IDS } from 'frontend-organization-portal/constants/special-organizations';
+import { SPECIAL_RELATED_ORGANIZATION_IDS } from 'frontend-lokale-verkenner/constants/special-organizations';
 import {
   getUnsatisfiedRequiredField,
   minimumRequiredFieldMessage,

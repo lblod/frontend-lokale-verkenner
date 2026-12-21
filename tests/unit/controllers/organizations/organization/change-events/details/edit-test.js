@@ -1,10 +1,10 @@
 /* eslint-disable warp-drive/no-legacy-request-patterns -- TODO: remove this once we have an alternative for peekRecord */
 import { module, test } from 'qunit';
 import sinon from 'sinon';
-import { setupTest } from 'frontend-organization-portal/tests/helpers';
-import EditController from 'frontend-organization-portal/controllers/organizations/organization/change-events/details/edit';
-import { CHANGE_EVENT_TYPE } from 'frontend-organization-portal/models/change-event-type';
-import { ChangeRequestError } from 'frontend-organization-portal/services/change-requests';
+import { setupTest } from 'frontend-lokale-verkenner/tests/helpers';
+import EditController from 'frontend-lokale-verkenner/controllers/organizations/organization/change-events/details/edit';
+import { CHANGE_EVENT_TYPE } from 'frontend-lokale-verkenner/models/change-event-type';
+import { ChangeRequestError } from 'frontend-lokale-verkenner/services/change-requests';
 
 const REQUEST_ID = 'b3f1f4e2-5f4e-4c39-9a5e-6f7b0d2a1c48';
 

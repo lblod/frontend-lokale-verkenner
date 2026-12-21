@@ -1,5 +1,5 @@
 import { helper } from '@ember/component/helper';
-import { STATUS_LABELS } from 'frontend-organization-portal/constants/change-requests';
+import { STATUS_LABELS } from 'frontend-lokale-verkenner/constants/change-requests';
 
 /**
  * The label of a change-request status key (`ingediend`, ...).

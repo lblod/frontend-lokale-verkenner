@@ -2,16 +2,16 @@ import { module, test } from 'qunit';
 import sinon from 'sinon';
 import { pluralize } from '@warp-drive/utilities/string';
 import { findRecord } from '@warp-drive/legacy/compat/builders';
-import { setupTest } from 'frontend-organization-portal/tests/helpers';
-import { ChangeRequestError } from 'frontend-organization-portal/services/change-requests';
-import { setEmptyStringsToNull } from 'frontend-organization-portal/utils/empty-string-to-null';
-import CoreDataEditRoute from 'frontend-organization-portal/routes/organizations/organization/core-data/edit';
-import { ID_NAME } from 'frontend-organization-portal/models/identifier';
-import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
+import { setupTest } from 'frontend-lokale-verkenner/tests/helpers';
+import { ChangeRequestError } from 'frontend-lokale-verkenner/services/change-requests';
+import { setEmptyStringsToNull } from 'frontend-lokale-verkenner/utils/empty-string-to-null';
+import CoreDataEditRoute from 'frontend-lokale-verkenner/routes/organizations/organization/core-data/edit';
+import { ID_NAME } from 'frontend-lokale-verkenner/models/identifier';
+import { CLASSIFICATION } from 'frontend-lokale-verkenner/models/administrative-unit-classification-code';
 import {
   createPrimaryContact,
   createSecondaryContact,
-} from 'frontend-organization-portal/models/contact-point';
+} from 'frontend-lokale-verkenner/models/contact-point';
 
 const UUID_PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
@@ -458,9 +458,10 @@ module('Unit | Service | change-requests', function (hooks) {
         ],
       });
 
-      // The route adds a new identifier for every missing name (SharePoint,
-      // NIS, OVO) to organization.identifiers; the page submits only the KBO
-      // and SharePoint ones.
+      // The route adds a new identifier for every missing name (NIS, OVO) to
+      // organization.identifiers. The service submits the KBO one and, when
+      // the request carries it, the new NIS identifier by lid; the other
+      // placeholders stay out.
       this.owner.register(
         'route:organizations/organization/core-data/edit',
         CoreDataEditRoute,
@@ -470,12 +471,11 @@ module('Unit | Service | change-requests', function (hooks) {
       );
       const identifiers = await organization.identifiers;
       identifiers.push(...route.createMissingIdentifiers(identifiers));
-      const identifierSharepoint = identifiers.find(
-        ({ idName }) => idName === ID_NAME.SHAREPOINT,
+      const identifierNis = identifiers.find(
+        ({ idName }) => idName === ID_NAME.NIS,
       );
-      const structuredIdentifierSharepoint =
-        await identifierSharepoint.structuredIdentifier;
-      structuredIdentifierSharepoint.localId = '42';
+      const structuredIdentifierNis = await identifierNis.structuredIdentifier;
+      structuredIdentifierNis.localId = '42';
       organization.name = 'Projectvereniging Test 2';
 
       const mintedIds = {};
@@ -483,8 +483,8 @@ module('Unit | Service | change-requests', function (hooks) {
       acceptReloads(this.adapter);
 
       await this.service.submit('organization-core-data', organization.id, [
-        structuredIdentifierSharepoint,
-        identifierSharepoint,
+        structuredIdentifierNis,
+        identifierNis,
         organization,
       ]);
 
@@ -1804,239 +1804,6 @@ module('Unit | Service | change-requests', function (hooks) {
         }),
       );
     }
-
-    test('organization-core-data: the kerngegevens of a gemeente with a new SharePoint number', async function (assert) {
-      const [organization, , , kboIdentifier, kboStructured] = this.store.push({
-        data: [
-          {
-            type: 'administrative-unit',
-            id: 'org-1',
-            attributes: { name: 'Aalst', legalName: 'Aalst' },
-            relationships: {
-              classification: {
-                data: {
-                  type: 'administrative-unit-classification-code',
-                  id: CLASSIFICATION.MUNICIPALITY.id,
-                },
-              },
-              organizationStatus: {
-                data: { type: 'organization-status-code', id: 'status-1' },
-              },
-              identifiers: { data: [{ type: 'identifier', id: 'id-kbo' }] },
-            },
-          },
-          {
-            type: 'administrative-unit-classification-code',
-            id: CLASSIFICATION.MUNICIPALITY.id,
-          },
-          { type: 'organization-status-code', id: 'status-1' },
-          {
-            type: 'identifier',
-            id: 'id-kbo',
-            attributes: { idName: ID_NAME.KBO },
-            relationships: {
-              structuredIdentifier: {
-                data: { type: 'structured-identifier', id: 'si-kbo' },
-              },
-            },
-          },
-          {
-            type: 'structured-identifier',
-            id: 'si-kbo',
-            attributes: { localId: '0207437468' },
-          },
-        ],
-      });
-      organization.setAbbName('Stad Aalst');
-      const sharepointStructured = this.store.createRecord(
-        'structured-identifier',
-        { localId: '42' },
-      );
-      const sharepointIdentifier = this.store.createRecord('identifier', {
-        idName: ID_NAME.SHAREPOINT,
-        structuredIdentifier: sharepointStructured,
-      });
-      (await organization.identifiers).push(sharepointIdentifier);
-      waitForAbb(this.fetch, this.adapter);
-
-      await rejection(
-        this.service.submit('organization-core-data', 'org-1', [
-          kboStructured,
-          kboIdentifier,
-          sharepointStructured,
-          sharepointIdentifier,
-          organization,
-        ]),
-      );
-
-      assert.deepEqual(postedDocument(this.fetch), {
-        data: {
-          type: 'change-requests',
-          attributes: {
-            aggregate: 'organization-core-data',
-            operations: [
-              {
-                op: 'update',
-                data: {
-                  id: 'si-kbo',
-                  attributes: {
-                    'local-id': '0207437468',
-                  },
-                  type: 'structured-identifiers',
-                  meta: {
-                    base: {
-                      attributes: {
-                        'local-id': '0207437468',
-                      },
-                    },
-                  },
-                },
-              },
-              {
-                op: 'update',
-                data: {
-                  id: 'id-kbo',
-                  attributes: {
-                    'id-name': 'KBO nummer',
-                  },
-                  relationships: {
-                    'structured-identifier': {
-                      data: {
-                        type: 'structured-identifiers',
-                        id: 'si-kbo',
-                      },
-                    },
-                  },
-                  type: 'identifiers',
-                  meta: {
-                    base: {
-                      attributes: {
-                        'id-name': 'KBO nummer',
-                      },
-                      relationships: {
-                        'structured-identifier': {
-                          data: {
-                            type: 'structured-identifiers',
-                            id: 'si-kbo',
-                          },
-                        },
-                      },
-                    },
-                  },
-                },
-              },
-              {
-                op: 'create',
-                data: {
-                  attributes: {
-                    'local-id': '42',
-                  },
-                  type: 'structured-identifiers',
-                  lid: 'lid-1',
-                },
-              },
-              {
-                op: 'create',
-                data: {
-                  attributes: {
-                    'id-name': 'SharePoint identificator',
-                  },
-                  type: 'identifiers',
-                  lid: 'lid-2',
-                  relationships: {
-                    'structured-identifier': {
-                      data: {
-                        type: 'structured-identifiers',
-                        lid: 'lid-1',
-                      },
-                    },
-                  },
-                },
-              },
-              {
-                op: 'update',
-                data: {
-                  id: 'org-1',
-                  attributes: {
-                    name: 'Stad Aalst',
-                    'legal-name': 'Stad Aalst',
-                    'alternative-name': [],
-                    'expected-end-date': null,
-                  },
-                  relationships: {
-                    classification: {
-                      data: {
-                        type: 'administrative-unit-classification-codes',
-                        id: '5ab0e9b8a3b2ca7c5e000001',
-                      },
-                    },
-                    'organization-status': {
-                      data: {
-                        type: 'organization-status-codes',
-                        id: 'status-1',
-                      },
-                    },
-                    identifiers: {
-                      data: [
-                        {
-                          type: 'identifiers',
-                          id: 'id-kbo',
-                        },
-                        {
-                          type: 'identifiers',
-                          lid: 'lid-2',
-                        },
-                      ],
-                    },
-                  },
-                  type: 'administrative-units',
-                  meta: {
-                    base: {
-                      attributes: {
-                        name: 'Aalst',
-                        'legal-name': 'Aalst',
-                        'alternative-name': [],
-                        'expected-end-date': null,
-                      },
-                      relationships: {
-                        classification: {
-                          data: {
-                            type: 'administrative-unit-classification-codes',
-                            id: '5ab0e9b8a3b2ca7c5e000001',
-                          },
-                        },
-                        'organization-status': {
-                          data: {
-                            type: 'organization-status-codes',
-                            id: 'status-1',
-                          },
-                        },
-                        identifiers: {
-                          data: [
-                            {
-                              type: 'identifiers',
-                              id: 'id-kbo',
-                            },
-                          ],
-                        },
-                      },
-                    },
-                  },
-                },
-              },
-            ],
-          },
-          relationships: {
-            target: {
-              data: {
-                type: 'organizations',
-                id: 'org-1',
-              },
-            },
-          },
-        },
-      });
-    });
 
     test('site: a new primary site with its address and contact points', async function (assert) {
       const { organization, site, address, contact, secondaryContact } =

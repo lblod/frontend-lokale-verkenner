@@ -5,9 +5,9 @@ import {
   createSecondaryContact,
   findPrimaryContact,
   findSecondaryContact,
-} from 'frontend-organization-portal/models/contact-point';
-import { createAddress } from 'frontend-organization-portal/models/address';
-import { ID_NAME } from 'frontend-organization-portal/models/identifier';
+} from 'frontend-lokale-verkenner/models/contact-point';
+import { createAddress } from 'frontend-lokale-verkenner/models/address';
+import { ID_NAME } from 'frontend-lokale-verkenner/models/identifier';
 import { A } from '@ember/array';
 import { action } from '@ember/object';
 
@@ -71,12 +71,6 @@ export default class OrganizationsOrganizationCoreDataEditRoute extends Route {
     // Not all organization types have a KBO so identifierKBO can be undefined.
     let structuredIdentifierKBO = await identifierKBO?.structuredIdentifier;
 
-    let identifierSharepoint = identifiers.find(
-      ({ idName }) => idName === ID_NAME.SHAREPOINT,
-    );
-    let structuredIdentifierSharepoint =
-      await identifierSharepoint.structuredIdentifier;
-
     let identifierNIS = identifiers.find(
       ({ idName }) => idName === ID_NAME.NIS,
     );
@@ -100,34 +94,24 @@ export default class OrganizationsOrganizationCoreDataEditRoute extends Route {
     // veranderingsgebeurtenis
     const scopeLabel = await this.scopeOfOperation.getScopeLabel(organization);
 
-    const vendors = await organization.vendors;
-
     return {
       organization,
       address,
       contact: primaryContact,
       secondaryContact,
       identifierKBO,
-      identifierSharepoint,
       identifierNIS,
       identifierOVO,
       structuredIdentifierKBO,
-      structuredIdentifierSharepoint,
       structuredIdentifierNIS,
       structuredIdentifierOVO,
       regions,
       scopeLabel,
-      vendors,
     };
   }
 
   createMissingIdentifiers(currentIdentifiers) {
-    const requiredIdNames = [
-      ID_NAME.KBO,
-      ID_NAME.SHAREPOINT,
-      ID_NAME.NIS,
-      ID_NAME.OVO,
-    ];
+    const requiredIdNames = [ID_NAME.KBO, ID_NAME.NIS, ID_NAME.OVO];
 
     return requiredIdNames.reduce((missingIdentifiers, requiredIdName) => {
       let identifier = currentIdentifiers.find(

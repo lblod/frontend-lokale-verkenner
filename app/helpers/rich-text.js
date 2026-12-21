@@ -1,6 +1,6 @@
 import { helper } from '@ember/component/helper';
 import { htmlSafe } from '@ember/template';
-import { sanitizeRichText } from 'frontend-organization-portal/utils/rich-text';
+import { sanitizeRichText } from 'frontend-lokale-verkenner/utils/rich-text';
 
 /**
  * Rich text as HTML, cleaned (`sanitizeRichText`): how the pages show what

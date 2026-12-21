@@ -1,5 +1,5 @@
 import Service from '@ember/service';
-import config from 'frontend-organization-portal/config/environment';
+import config from 'frontend-lokale-verkenner/config/environment';
 import { assert } from '@ember/debug';
 
 /**

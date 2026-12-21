@@ -1,10 +1,10 @@
 import {
   selectByRole,
   getClassificationIdsForRole,
-} from 'frontend-organization-portal/utils/classification-identifiers';
+} from 'frontend-lokale-verkenner/utils/classification-identifiers';
 import { module, test } from 'qunit';
-import { CLASSIFICATION } from 'frontend-organization-portal/models/administrative-unit-classification-code';
-import { ORGANIZATION_TYPES } from 'frontend-organization-portal/constants/organization-types';
+import { CLASSIFICATION } from 'frontend-lokale-verkenner/models/administrative-unit-classification-code';
+import { ORGANIZATION_TYPES } from 'frontend-lokale-verkenner/constants/organization-types';
 import { setupTest } from 'ember-qunit';
 
 module('Unit | Utility | classification-identifiers', function (hooks) {

@@ -1,7 +1,7 @@
 import { module, test } from 'qunit';
 import sinon from 'sinon';
-import { setupTest } from 'frontend-organization-portal/tests/helpers';
-import MockLoginRoute from 'frontend-organization-portal/routes/mock-login';
+import { setupTest } from 'frontend-lokale-verkenner/tests/helpers';
+import MockLoginRoute from 'frontend-lokale-verkenner/routes/mock-login';
 
 module('Unit | Route | mock-login', function (hooks) {
   setupTest(hooks);
