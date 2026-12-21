@@ -74,6 +74,7 @@
       @onReset={{this.resetFilters}}
     />
 
+    {{! This wrapper stops the table from stretching to the page height. }}
     <div>
       <RelatedOrganizationsViewTable
         @rows={{this.filteredRelatedOrganizations}}
