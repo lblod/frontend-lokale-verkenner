@@ -1,5 +1,6 @@
 import Route from '@ember/routing/route';
 import { service } from '@ember/service';
+import { keepLatestTask } from 'ember-concurrency';
 import { query } from '@warp-drive/legacy/compat/builders';
 import { ORGANIZATION_STATUS } from '../../../../models/organization-status-code';
 import { getRelationStatus } from 'frontend-lokale-verkenner/utils/relation-status';
@@ -14,6 +15,9 @@ export default class OrganizationsOrganizationRelatedOrganizationsIndexRoute ext
     page: { refreshModel: true },
     organizationStatus: { refreshModel: true, replace: true },
     selectedRoleLabel: { refreshModel: true, replace: true },
+    startDate: { replace: true },
+    endDate: { replace: true },
+    activeRelationsOnly: { replace: true },
   };
 
   /**
@@ -66,12 +70,30 @@ export default class OrganizationsOrganizationRelatedOrganizationsIndexRoute ext
   }
 
   async model(params) {
+    const { organization, roles, selectableRoles, selectableRoleLabels } =
+      this.modelFor('organizations.organization.related-organizations');
+
+    return {
+      organization,
+      roles,
+      selectableRoles,
+      selectableRoleLabels,
+      loadMembershipsTaskInstance: this.loadMembershipsTask.perform(params),
+    };
+  }
+
+  /**
+   * Load the memberships without suspending the route, so a filter or sort
+   * change only reloads the table instead of the whole page.
+   */
+  loadMembershipsTask = keepLatestTask(async (params) => {
     // Note: We use queries instead of following the membership relations in
     // `organization`. This allows us to offload the role and inactive filtering
     // to the backend instead of doing these in the frontend.
 
-    const { organization, roles, selectableRoles, selectableRoleLabels } =
-      this.modelFor('organizations.organization.related-organizations');
+    const { organization, roles } = this.modelFor(
+      'organizations.organization.related-organizations',
+    );
 
     const selectedRoleModel = this.getRoleModel(
       params.selectedRoleLabel,
@@ -197,14 +219,8 @@ export default class OrganizationsOrganizationRelatedOrganizationsIndexRoute ext
       );
     }
 
-    return {
-      organization,
-      relatedOrganizations,
-      roles,
-      selectableRoles,
-      selectableRoleLabels,
-    };
-  }
+    return relatedOrganizations;
+  });
 
   resetController(controller) {
     super.resetController(...arguments);
