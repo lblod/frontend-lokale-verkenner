@@ -120,6 +120,16 @@ module(
       assert.false(ctrl.hasActiveFilter);
     });
 
+    test('it loads every membership at once', function (assert) {
+      const ctrl = controller.call(this, []);
+
+      assert.strictEqual(
+        ctrl.size,
+        500,
+        'the table filters and sorts all rows itself, so it needs all of them',
+      );
+    });
+
     test('it shows the table loader while the memberships load', function (assert) {
       const ctrl = controller.call(this, []);
       const taskInstance = { isRunning: true };

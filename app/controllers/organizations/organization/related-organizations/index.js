@@ -17,7 +17,9 @@ export default class OrganizationsOrganizationRelatedOrganizationsIndexControlle
 
   @tracked sort = 'name';
   @tracked page = 0;
-  @tracked size = 20;
+  // The table sorts and filters these rows itself and cannot paginate a plain
+  // array, so it needs them all.
+  @tracked size = 500;
   @tracked organizationStatus = true;
   @tracked selectedRoleLabel;
   @tracked startDate;
