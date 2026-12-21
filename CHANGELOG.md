@@ -1,3 +1,17 @@
+## v0.0.5 (2026-12-21)
+
+#### :rocket: Enhancement
+* [#16](https://github.com/lblod/frontend-lokale-verkenner/pull/16) [LV-78] Improve filters on related organizations ([@claire-lovisa](https://github.com/claire-lovisa))
+
+#### :bug: Bug Fix
+* [#22](https://github.com/lblod/frontend-lokale-verkenner/pull/22) Fix a typo in the request history ([@bdevloed](https://github.com/bdevloed))
+* [#21](https://github.com/lblod/frontend-lokale-verkenner/pull/21) Fix the imports that still use the old app name ([@bdevloed](https://github.com/bdevloed))
+
+#### Committers: 3
+- Achraf Atauil ([@aatauil](https://github.com/aatauil))
+- Boris De Vloed ([@bdevloed](https://github.com/bdevloed))
+- Claire Lovisa ([@claire-lovisa](https://github.com/claire-lovisa))
+
 ## v0.0.3 (2026-12-14)
 
 #### :rocket: Enhancement
