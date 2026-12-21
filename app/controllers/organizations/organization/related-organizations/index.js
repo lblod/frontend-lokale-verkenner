@@ -36,28 +36,36 @@ export default class OrganizationsOrganizationRelatedOrganizationsIndexControlle
     );
   }
 
+  get filteredRelatedOrganizations() {
+    const rows = this.relatedOrganizations;
+
+    return (
+      rows &&
+      filterRelatedOrganizations(rows, {
+        activeRelationsOnly: this.activeRelationsOnly,
+        startDate: toDate(this.startDate),
+        endDate: toDate(this.endDate),
+      })
+    );
+  }
+
   /**
-   * The loaded memberships: the fresh result once the load finished, or the
-   * previously loaded rows while a new load is running, so the table keeps
-   * showing data instead of reloading the page.
+   * The rows of the current load only, so a sort or filter never shows rows of
+   * the previous one. `undefined` until a load succeeds: the table then shows
+   * no rows and no pagination.
    */
   get relatedOrganizations() {
     const load = this.model.loadMembershipsTaskInstance;
-    return load?.isFinished
-      ? (load.value ?? [])
-      : (this.model.loadedRelatedOrganizations ?? []);
+    return load?.isSuccessful ? load.value : undefined;
   }
 
-  get filteredRelatedOrganizations() {
-    return filterRelatedOrganizations(this.relatedOrganizations, {
-      activeRelationsOnly: this.activeRelationsOnly,
-      startDate: toDate(this.startDate),
-      endDate: toDate(this.endDate),
-    });
-  }
-
+  /**
+   * `isRunning` misses a queued or cancelled load, so key on the outcome: only
+   * a load that produced rows or an error is settled.
+   */
   get showTableLoader() {
-    return this.model.loadMembershipsTaskInstance.isRunning;
+    const load = this.model.loadMembershipsTaskInstance;
+    return Boolean(load) && !load.isSuccessful && !load.isError;
   }
 
   get hasErrored() {

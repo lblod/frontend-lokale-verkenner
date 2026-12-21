@@ -148,7 +148,7 @@ module(
       await setupRouteWithResponse.call(this);
       const route = this.route();
 
-      const model = await route.model({ size: 20, page: 0 });
+      const model = await route.model({ size: 500, page: 0 });
 
       assert.deepEqual(
         route.parentModelCalls,
@@ -159,7 +159,6 @@ module(
         'the model and the task both use the parent model',
       );
       assert.true(model.loadMembershipsTaskInstance.isRunning, 'load running');
-      assert.strictEqual(model.loadedRelatedOrganizations, undefined);
       assert.false(model.loadMembershipsTaskInstance.isError);
     });
 
@@ -167,7 +166,7 @@ module(
       await setupRouteWithResponse.call(this);
       const route = this.route();
 
-      const model = await route.model({ size: 20, page: 0 });
+      const model = await route.model({ size: 500, page: 0 });
       const rows = await model.loadMembershipsTaskInstance;
 
       assert.strictEqual(
@@ -178,26 +177,28 @@ module(
       assert.strictEqual(model.loadMembershipsTaskInstance.value, rows);
     });
 
-    test('it keeps the previous rows visible while a new load is running', async function (assert) {
+    test('it gives each load its own instance and rows', async function (assert) {
       await setupRouteWithResponse.call(this);
       const route = this.route();
 
-      const first = await route.model({ size: 20, page: 0 });
-      const previousRows = await first.loadMembershipsTaskInstance;
+      const first = await route.model({ size: 500, page: 0 });
+      const firstRows = await first.loadMembershipsTaskInstance;
 
       // Simulate a filter change: the model hook runs again with new params.
-      const second = await route.model({ size: 20, page: 0 });
-      assert.strictEqual(
-        second.loadedRelatedOrganizations,
-        previousRows,
-        'the previous rows are kept on the model while the new load runs',
+      const second = await route.model({ size: 500, page: 0 });
+
+      assert.notStrictEqual(
+        second.loadMembershipsTaskInstance,
+        first.loadMembershipsTaskInstance,
+        'the new model carries the new load, not the previous one',
       );
 
-      const freshRows = await second.loadMembershipsTaskInstance;
+      const secondRows = await second.loadMembershipsTaskInstance;
+      assert.true(secondRows.length > 0, 'the new load delivers its rows');
       assert.notStrictEqual(
-        freshRows,
-        previousRows,
-        'the load delivers fresh rows',
+        secondRows,
+        firstRows,
+        'the rows of the previous load are replaced, not reused',
       );
     });
   },

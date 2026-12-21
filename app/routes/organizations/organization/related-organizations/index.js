@@ -79,15 +79,12 @@ export default class OrganizationsOrganizationRelatedOrganizationsIndexRoute ext
       selectableRoles,
       selectableRoleLabels,
       loadMembershipsTaskInstance: this.loadMembershipsTask.perform(params),
-      loadedRelatedOrganizations:
-        this.loadMembershipsTask.lastSuccessful?.value,
     };
   }
 
   /**
-   * Load the memberships keeping the previously loaded data available while a
-   * new query is running, so the table can show its previous content with a
-   * loading state instead of the whole page reloading.
+   * Load the memberships without suspending the route, so a filter or sort
+   * change only reloads the table instead of the whole page.
    */
   loadMembershipsTask = keepLatestTask(async (params) => {
     // Note: We use queries instead of following the membership relations in

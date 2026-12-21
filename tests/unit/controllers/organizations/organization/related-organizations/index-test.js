@@ -28,7 +28,11 @@ module(
         'controller:organizations/organization/related-organizations/index',
       );
       instance.model = {
-        loadMembershipsTaskInstance: { isFinished: true, value: rows },
+        loadMembershipsTaskInstance: {
+          isFinished: true,
+          isSuccessful: true,
+          value: rows,
+        },
       };
       return instance;
     }
@@ -132,41 +136,70 @@ module(
 
     test('it shows the table loader while the memberships load', function (assert) {
       const ctrl = controller.call(this, []);
-      const taskInstance = { isRunning: true };
+      const taskInstance = {
+        isRunning: true,
+        isFinished: false,
+        isSuccessful: false,
+        isError: false,
+      };
       ctrl.model = { loadMembershipsTaskInstance: taskInstance };
 
       assert.true(ctrl.showTableLoader);
 
       taskInstance.isRunning = false;
+      taskInstance.isFinished = true;
+      taskInstance.isSuccessful = true;
 
       assert.false(ctrl.showTableLoader, 'the loader is hidden once loaded');
     });
 
-    test('it shows the stale rows while a new load is running', function (assert) {
+    test('it keeps the loader up for a load without a result', function (assert) {
       const ctrl = controller.call(this, []);
-      const taskInstance = { isRunning: true, value: ['new'] };
+      // A load that a newer one cancelled is finished, cancelled and not
+      // successful. Keying on isFinished would drop the loader and leave the
+      // table on its "Geen organisatie" message while the new load runs.
       ctrl.model = {
-        loadMembershipsTaskInstance: taskInstance,
-        loadedRelatedOrganizations: ['previous'],
+        loadMembershipsTaskInstance: {
+          isRunning: false,
+          isFinished: true,
+          isCanceled: true,
+          isSuccessful: false,
+          isError: false,
+          value: null,
+        },
       };
 
-      assert.deepEqual(
+      assert.true(ctrl.showTableLoader, 'the cancelled load keeps the loader');
+      assert.strictEqual(
         ctrl.relatedOrganizations,
-        ['previous'],
-        'the previous rows are used while the task runs',
+        undefined,
+        'a cancelled load shows no rows',
       );
+      assert.strictEqual(
+        ctrl.filteredRelatedOrganizations,
+        undefined,
+        'the table gets no content, so it drops its footer',
+      );
+    });
 
-      // A new tracked model object invalidates the getters, like Ember
-      // provides when the route's model hook runs again.
+    test('it shows the loader for a queued load', function (assert) {
+      const ctrl = controller.call(this, []);
+      // keepLatest cancels the running load and queues the next one. A queued
+      // instance reports isRunning false until it starts, so only looking at
+      // isRunning would drop the loader and leave the previous rows on screen.
       ctrl.model = {
-        ...ctrl.model,
-        loadMembershipsTaskInstance: { isFinished: true, value: ['new'] },
+        loadMembershipsTaskInstance: {
+          isRunning: false,
+          isFinished: false,
+          value: null,
+        },
       };
 
-      assert.deepEqual(
+      assert.true(ctrl.showTableLoader, 'the queued load shows the loader');
+      assert.strictEqual(
         ctrl.relatedOrganizations,
-        ['new'],
-        'the finished result is used',
+        undefined,
+        'no rows are shown for a load without a result',
       );
     });
 
@@ -181,6 +214,17 @@ module(
       };
 
       assert.true(ctrl.hasErrored);
+      assert.strictEqual(
+        ctrl.relatedOrganizations,
+        undefined,
+        'a failed load shows no rows',
+      );
+      assert.false(ctrl.showTableLoader, 'the loader stops on a failure');
+      assert.strictEqual(
+        ctrl.filteredRelatedOrganizations,
+        undefined,
+        'the table gets no content, so it drops its footer',
+      );
     });
   },
 );
