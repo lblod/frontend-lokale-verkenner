@@ -19,28 +19,32 @@
               @model.organization.isAndere
             )
           )
-        )
-      }}
-        <SecuredArea>
-          <:edit>
-            <AuLink
-              @route="organizations.organization.related-organizations.edit"
-              @skin="button-secondary"
-              @icon="pencil"
-              @iconAlignment="left"
-            >
-              Bewerk
-            </AuLink>
-          </:edit>
-          <:readOnly>
-            <ReportWrongData />
-          </:readOnly>
-        </SecuredArea>
-      {{/if}}
-    </:action>
-  </PageHeader>
+        }}
+          <SecuredArea>
+            <:edit>
+              <AuLink
+                @route="organizations.organization.related-organizations.edit"
+                @skin="button-secondary"
+                @icon="pencil"
+                @iconAlignment="left"
+              >
+                Bewerk
+              </AuLink>
+            </:edit>
+            <:readOnly>
+              <ReportWrongData />
+            </:readOnly>
+          </SecuredArea>
+        {{/if}}
+      </:action>
+    </PageHeader>
 
-  <div class="au-o-box">
+    <p>
+      Dit register bevat enkel organisaties die in regelgeving als afzonderlijke
+      organisatietypes worden omschreven. Dit register brengt uitsluitend de
+      onderlinge relaties tussen deze opgenomen organisatietypes in kaart.
+    </p>
+
     {{#if @model.organization.isWorshipAdministrativeUnit}}
       <div>
         Om de gerelateerde gemeenten te zien, ga naar
@@ -70,19 +74,15 @@
       @onReset={{this.resetFilters}}
     />
 
-    <p>
-      Dit register bevat enkel organisaties die in regelgeving als afzonderlijke
-      organisatietypes worden omschreven. Dit register brengt uitsluitend de
-      onderlinge relaties tussen deze opgenomen organisatietypes in kaart.
-    </p>
+    <div>
+      <RelatedOrganizationsViewTable
+        @rows={{this.filteredRelatedOrganizations}}
+        @isLoading={{this.showTableLoader}}
+        id="relatedOrganizations"
+        @sort={{this.sort}}
+        @page={{this.page}}
+        @size={{this.size}}
+      />
+    </div>
   </div>
-
-  <RelatedOrganizationsViewTable
-    @rows={{this.filteredRelatedOrganizations}}
-    @isLoading={{this.showTableLoader}}
-    id="relatedOrganizations"
-    @sort={{this.sort}}
-    @page={{this.page}}
-    @size={{this.size}}
-  />
 </div>
