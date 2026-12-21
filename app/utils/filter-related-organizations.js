@@ -1,4 +1,4 @@
-import { RELATION_STATUS } from 'frontend-organization-portal/utils/relation-status';
+import { RELATION_STATUS } from 'frontend-lokale-verkenner/utils/relation-status';
 
 /**
  * Filter the rows of the related organizations table on the relation status

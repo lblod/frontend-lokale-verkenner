@@ -1,6 +1,6 @@
 import { module, test } from 'qunit';
-import { RELATION_STATUS } from 'frontend-organization-portal/utils/relation-status';
-import { filterRelatedOrganizations } from 'frontend-organization-portal/utils/filter-related-organizations';
+import { RELATION_STATUS } from 'frontend-lokale-verkenner/utils/relation-status';
+import { filterRelatedOrganizations } from 'frontend-lokale-verkenner/utils/filter-related-organizations';
 
 function row(organizationName, values = {}) {
   return {

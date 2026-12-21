@@ -1,7 +1,7 @@
 import { module, test } from 'qunit';
-import { setupTest } from 'frontend-organization-portal/tests/helpers';
-import IndexController from 'frontend-organization-portal/controllers/organizations/organization/related-organizations/index';
-import { RELATION_STATUS } from 'frontend-organization-portal/utils/relation-status';
+import { setupTest } from 'frontend-lokale-verkenner/tests/helpers';
+import IndexController from 'frontend-lokale-verkenner/controllers/organizations/organization/related-organizations/index';
+import { RELATION_STATUS } from 'frontend-lokale-verkenner/utils/relation-status';
 
 function row(name, values = {}) {
   return {

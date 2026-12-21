@@ -1,7 +1,7 @@
 import Controller from '@ember/controller';
 import { action } from '@ember/object';
 import { tracked } from '@glimmer/tracking';
-import { filterRelatedOrganizations } from 'frontend-organization-portal/utils/filter-related-organizations';
+import { filterRelatedOrganizations } from 'frontend-lokale-verkenner/utils/filter-related-organizations';
 
 export default class OrganizationsOrganizationRelatedOrganizationsIndexController extends Controller {
   queryParams = [
