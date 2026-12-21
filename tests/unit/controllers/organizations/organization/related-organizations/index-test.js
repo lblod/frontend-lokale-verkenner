@@ -169,5 +169,18 @@ module(
         'the finished result is used',
       );
     });
+
+    test('it reports a failed load', function (assert) {
+      const ctrl = controller.call(this, []);
+      ctrl.model = {
+        loadMembershipsTaskInstance: {
+          isFinished: true,
+          isSuccessful: false,
+          isError: true,
+        },
+      };
+
+      assert.true(ctrl.hasErrored);
+    });
   },
 );

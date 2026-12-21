@@ -60,6 +60,10 @@ export default class OrganizationsOrganizationRelatedOrganizationsIndexControlle
     return this.model.loadMembershipsTaskInstance.isRunning;
   }
 
+  get hasErrored() {
+    return this.model.loadMembershipsTaskInstance?.isError;
+  }
+
   reset() {
     this.selectedRoleLabel = undefined;
     this.startDate = undefined;

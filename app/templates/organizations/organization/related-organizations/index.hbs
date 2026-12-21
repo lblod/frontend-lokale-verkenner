@@ -78,6 +78,7 @@
       <RelatedOrganizationsViewTable
         @rows={{this.filteredRelatedOrganizations}}
         @isLoading={{this.showTableLoader}}
+        @isErrored={{this.hasErrored}}
         id="relatedOrganizations"
         @sort={{this.sort}}
         @page={{this.page}}
