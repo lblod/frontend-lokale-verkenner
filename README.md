@@ -343,10 +343,11 @@ is shown.
   `POST /change-requests/:id/steps`). It rejects with a `ChangeRequestError`
   whose message says why not, in Dutch.
 - `permissions(targetId)` asks `GET /change-requests/permissions?target=…`
-  whether the session may edit an organisation and returns
-  `{ canEdit, rules }`, `rules` being the names of the policy rules that
-  granted it. When the check itself fails (no answer, an error status, a body
-  that is not JSON) the organisation is treated as read-only.
+  whether the session may edit an organisation or delete its saved relationships
+  and returns `{ canEdit, canDeleteRelationships, rules }`, `rules` being the
+  names of the policy rules that granted it. When the check itself fails
+  (no answer, an error status, a body that is not JSON) the organisation is
+  treated as read-only.
 - `loadPermissions(targetId)` fetches and keeps that answer per organisation;
   `canEditOrganization(targetId)` reads it. The organisation route loads the
   permissions in its model hook, so a child route's guard can ask

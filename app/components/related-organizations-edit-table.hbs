@@ -143,20 +143,22 @@
           {{/let}}
         </td>
         <td>
-          <AuButton
-            @alert={{true}}
-            @disabled={{or
-              membership.isNotRemovableByUser
-              @removeRelatedOrganization.isRunning
-            }}
-            @loading={{@removeRelatedOrganization.isRunning}}
-            @icon="bin"
-            @iconAlignment="left"
-            @skin="link"
-            {{on "click" (perform @removeRelatedOrganization membership)}}
-          >
-            Verwijder
-          </AuButton>
+          {{#if (or membership.isNew @canDeleteRelationships)}}
+            <AuButton
+              @alert={{true}}
+              @disabled={{or
+                membership.isNotRemovableByUser
+                @removeRelatedOrganization.isRunning
+              }}
+              @loading={{@removeRelatedOrganization.isRunning}}
+              @icon="bin"
+              @iconAlignment="left"
+              @skin="link"
+              {{on "click" (perform @removeRelatedOrganization membership)}}
+            >
+              Verwijder
+            </AuButton>
+          {{/if}}
         </td>
       {{/unless}}
     </c.body>
