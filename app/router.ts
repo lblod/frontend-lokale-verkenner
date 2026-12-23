@@ -11,6 +11,9 @@ Router.map(function () {
 
   this.route('mock-login');
 
+  // ACM/IDM redirects here after a switch logout to start the login again
+  this.route('switch-login');
+
   this.route('auth', { path: '/authorization' }, function () {
     this.route('callback');
     this.route('login');
