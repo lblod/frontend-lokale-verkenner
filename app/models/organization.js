@@ -31,6 +31,7 @@ const CLASSIFICATION_CODES_WITHOUT_REQUIRED_CONTENT_THEMES = [
 ];
 
 export default class OrganizationModel extends AgentModel {
+  @attr uri;
   @attr name;
   @attr legalName;
   @attr('string-set') alternativeName; // Note: changing to plural breaks stuff
