@@ -10,6 +10,10 @@
         ({{@model.organization.classification.label}})
       </:subtitle>
       <:action>
+        <RapportExport
+          @organizationId={{@model.organization.id}}
+          @page="related-organizations"
+        />
         {{#if
           (not
             (or

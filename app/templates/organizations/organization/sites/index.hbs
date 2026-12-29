@@ -7,6 +7,7 @@
   <:subtitle>{{@model.organization.abbName}}
     ({{@model.organization.classification.label}})</:subtitle>
   <:action>
+    <RapportExport @organizationId={{@model.organization.id}} @page="sites" />
     {{#if (editable-contact-data @model.organization)}}
       <SecuredArea>
         <:edit>

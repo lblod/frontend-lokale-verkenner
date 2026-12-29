@@ -7,6 +7,10 @@
   <:subtitle>{{@model.organization.abbName}}
     ({{@model.organization.classification.label}})</:subtitle>
   <:action>
+    <RapportExport
+      @organizationId={{@model.organization.id}}
+      @page="change-events"
+    />
     <SecuredArea>
       <:edit>
         <Button::New @route="organizations.organization.change-events.new" />

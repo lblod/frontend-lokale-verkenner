@@ -16,6 +16,10 @@
         ({{@model.organization.classification.label}})
       </:subtitle>
       <:action>
+        <RapportExport
+          @organizationId={{@model.organization.id}}
+          @page="core-data"
+        />
         {{#unless @model.organization.isRepresentativeBody}}
           <ReportWrongData />
           <SecuredArea>
