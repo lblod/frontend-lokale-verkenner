@@ -7,19 +7,23 @@
   <:subtitle>{{@model.organization.abbName}}
     ({{@model.organization.classification.label}})</:subtitle>
   <:action>
+    <SecuredArea>
+      <:edit>
+        <Button::New @route="organizations.organization.change-events.new" />
+      </:edit>
+    </SecuredArea>
+  </:action>
+  <:menu>
     <RapportExport
       @organizationId={{@model.organization.id}}
       @page="change-events"
     />
     <SecuredArea>
-      <:edit>
-        <Button::New @route="organizations.organization.change-events.new" />
-      </:edit>
       <:readOnly>
-        <ReportWrongData />
+        <ReportWrongData @menuItem={{true}} />
       </:readOnly>
     </SecuredArea>
-  </:action>
+  </:menu>
 </PageHeader>
 
 {{#if @model.pendingRequests.length}}

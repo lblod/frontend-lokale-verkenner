@@ -10,10 +10,6 @@
         ({{@model.organization.classification.label}})
       </:subtitle>
       <:action>
-        <RapportExport
-          @organizationId={{@model.organization.id}}
-          @page="related-organizations"
-        />
         {{#if
           (not
             (or
@@ -35,12 +31,31 @@
                 Bewerk
               </AuLink>
             </:edit>
-            <:readOnly>
-              <ReportWrongData />
-            </:readOnly>
           </SecuredArea>
         {{/if}}
       </:action>
+      <:menu>
+        <RapportExport
+          @organizationId={{@model.organization.id}}
+          @page="related-organizations"
+        />
+        {{#if
+          (not
+            (or
+              @model.organization.isDistrict
+              @model.organization.isProvince
+              @model.organization.isRepresentativeBody
+              @model.organization.isAndere
+            )
+          )
+        }}
+          <SecuredArea>
+            <:readOnly>
+              <ReportWrongData @menuItem={{true}} />
+            </:readOnly>
+          </SecuredArea>
+        {{/if}}
+      </:menu>
     </PageHeader>
 
     <p>
