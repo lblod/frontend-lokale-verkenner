@@ -1,9 +1,20 @@
-<AuHelpText>
-  Zie je een fout in de data?
+{{#if @menuItem}}
   <AuLinkExternal
+    @icon="mail"
     href="mailto:{{config
       'contactEmail'
     }}?subject={{this.subject}}&body={{this.body}}"
-  >Meld het ons!
-  </AuLinkExternal>
-</AuHelpText>
+    role="menuitem"
+    data-test-report-wrong-data
+  >Fout in de data melden</AuLinkExternal>
+{{else}}
+  <AuHelpText>
+    Zie je een fout in de data?
+    <AuLinkExternal
+      href="mailto:{{config
+        'contactEmail'
+      }}?subject={{this.subject}}&body={{this.body}}"
+    >Meld het ons!
+    </AuLinkExternal>
+  </AuHelpText>
+{{/if}}
