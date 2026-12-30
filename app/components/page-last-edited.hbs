@@ -1,6 +1,30 @@
 <AuButtonGroup class="au-c-button-group--align-right">
   {{yield}}
-  {{#if this.canSeeHistory}}
+  {{#if @hasMenu}}
+    {{! The secondary actions of the page, with "Bekijk wijzigingen" among them. }}
+    <AuDropdown
+      @title="Acties"
+      @skin="secondary"
+      @alignment="right"
+      role="menu"
+      data-test-page-actions
+    >
+      {{yield to="menu"}}
+      {{#if this.canSeeHistory}}
+        <AuButton
+          @skin="link"
+          @icon="eye"
+          @disabled={{not this.result.request}}
+          role="menuitem"
+          aria-haspopup="dialog"
+          data-test-view-last-change
+          {{on "click" this.openDetails}}
+        >
+          Bekijk wijzigingen
+        </AuButton>
+      {{/if}}
+    </AuDropdown>
+  {{else if this.canSeeHistory}}
     <AuButton
       @skin="secondary"
       @icon="eye"

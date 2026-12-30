@@ -11,8 +11,10 @@
             @organization={{@historyOrganization}}
             @recordIds={{@historyRecordIds}}
             @date={{@historyDate}}
+            @hasMenu={{has-block "menu"}}
           >
-            {{yield to="action"}}
+            <:default>{{yield to="action"}}</:default>
+            <:menu>{{yield to="menu"}}</:menu>
           </PageLastEdited>
         </div>
       {{else}}
