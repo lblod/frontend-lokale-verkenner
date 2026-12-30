@@ -1,46 +1,14 @@
-<div
-  class="au-u-flex au-u-flex--column au-u-flex--align-end"
-  data-test-rapport-export
->
-  {{#if this.isDownloading}}
-    <AuButton
-      @skin="secondary"
-      @loading={{true}}
-      @loadingMessage="Rapport wordt gemaakt"
-      data-test-export-loading
-    />
-  {{else}}
-    <AuDropdown
-      @title="Download rapport"
-      @skin="secondary"
-      @alignment="right"
-      role="menu"
-      data-test-export-menu
-    >
-      <AuButton
-        @skin="link"
-        @icon="download"
-        role="menuitem"
-        {{on "click" (fn this.download "xlsx")}}
-        data-test-download-xlsx
-      >Excel (.xlsx)</AuButton>
-      <AuButton
-        @skin="link"
-        @icon="download"
-        role="menuitem"
-        {{on "click" (fn this.download "csv")}}
-        data-test-download-csv
-      >CSV (.csv)</AuButton>
-    </AuDropdown>
-  {{/if}}
-
-  {{#if this.hasFailed}}
-    <p
-      class="au-u-margin-top-tiny au-u-margin-bottom-none"
-      role="alert"
-      data-test-export-error
-    >
-      Het rapport kon niet gemaakt worden. Probeer het later opnieuw.
-    </p>
-  {{/if}}
-</div>
+<AuButton
+  @skin="link"
+  @icon="download"
+  role="menuitem"
+  {{on "click" (fn this.download "xlsx")}}
+  data-test-download-xlsx
+>Download Excel (.xlsx)</AuButton>
+<AuButton
+  @skin="link"
+  @icon="download"
+  role="menuitem"
+  {{on "click" (fn this.download "csv")}}
+  data-test-download-csv
+>Download CSV (.csv)</AuButton>
