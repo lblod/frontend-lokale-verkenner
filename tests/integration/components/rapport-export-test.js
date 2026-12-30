@@ -1,5 +1,5 @@
 import { module, test } from 'qunit';
-import { click, render, waitFor, waitUntil } from '@ember/test-helpers';
+import { click, render, waitUntil } from '@ember/test-helpers';
 import { hbs } from 'ember-cli-htmlbars';
 import sinon from 'sinon';
 import { setupRenderingTest } from 'frontend-lokale-verkenner/tests/helpers';
@@ -126,7 +126,7 @@ module('Integration | Component | rapport-export', function (hooks) {
     this.day = new Date().toISOString().slice(0, 10);
     this.download = async (format) => {
       const count = files.length;
-      await click('[data-test-export-menu] button');
+      await click('[data-test-menu] button');
       await click(`[data-test-download-${format}]`);
       // The Excel writer is loaded on demand, which the test helpers do not wait for.
       await waitUntil(() => files.length > count);
@@ -145,19 +145,20 @@ module('Integration | Component | rapport-export', function (hooks) {
     sinon.restore();
   });
 
-  test('it is one button that offers Excel and CSV', async function (assert) {
-    await render(hbs`<RapportExport @organizationId="gent" @page="sites" />`);
+  test('it offers Excel and CSV as menu items', async function (assert) {
+    await render(
+      hbs`<AuDropdown @title="Acties" data-test-menu><RapportExport @organizationId="gent" @page="sites" /></AuDropdown>`,
+    );
 
-    assert.dom('[data-test-export-menu]').hasText('Download rapport');
-    assert.dom('[data-test-download-xlsx]').doesNotExist();
-
-    await click('[data-test-export-menu] button');
-    assert.dom('[data-test-download-xlsx]').hasText('Excel (.xlsx)');
-    assert.dom('[data-test-download-csv]').hasText('CSV (.csv)');
+    await click('[data-test-menu] button');
+    assert.dom('[data-test-download-xlsx]').hasText('Download Excel (.xlsx)');
+    assert.dom('[data-test-download-csv]').hasText('Download CSV (.csv)');
   });
 
   test('sites: one row per site, each starting with the organisation', async function (assert) {
-    await render(hbs`<RapportExport @organizationId="gent" @page="sites" />`);
+    await render(
+      hbs`<AuDropdown @title="Acties" data-test-menu><RapportExport @organizationId="gent" @page="sites" /></AuDropdown>`,
+    );
 
     assert.deepEqual(await this.csv(), [
       '\uFEFFURI organisatie,KBO-nummer,OVO-nummer,Naam organisatie,Type vestiging,Primair correspondentieadres,Adres,Provincie,Primair telefoonnummer,Secundair telefoonnummer,E-mail,Website',
@@ -178,7 +179,7 @@ module('Integration | Component | rapport-export', function (hooks) {
 
   test('core data: one row with the fields of the page', async function (assert) {
     await render(
-      hbs`<RapportExport @organizationId="gent" @page="core-data" />`,
+      hbs`<AuDropdown @title="Acties" data-test-menu><RapportExport @organizationId="gent" @page="core-data" /></AuDropdown>`,
     );
 
     const [header, row, end] = await this.csv();
@@ -198,7 +199,7 @@ module('Integration | Component | rapport-export', function (hooks) {
       changeEventResult('Fusie van gemeenten'),
     );
     await render(
-      hbs`<RapportExport @organizationId="gent" @page="change-events" />`,
+      hbs`<AuDropdown @title="Acties" data-test-menu><RapportExport @organizationId="gent" @page="change-events" /></AuDropdown>`,
     );
 
     const lines = await this.csv();
@@ -239,7 +240,7 @@ module('Integration | Component | rapport-export', function (hooks) {
       ],
     };
     await render(
-      hbs`<RapportExport @organizationId="gent" @page="related-organizations" />`,
+      hbs`<AuDropdown @title="Acties" data-test-menu><RapportExport @organizationId="gent" @page="related-organizations" /></AuDropdown>`,
     );
 
     const lines = await this.csv();
@@ -264,7 +265,7 @@ module('Integration | Component | rapport-export', function (hooks) {
       changeEventResult('Twee\nregels'),
     ];
     await render(
-      hbs`<RapportExport @organizationId="gent" @page="change-events" />`,
+      hbs`<AuDropdown @title="Acties" data-test-menu><RapportExport @organizationId="gent" @page="change-events" /></AuDropdown>`,
     );
 
     const csv = (await this.csv()).join('\r\n');
@@ -274,7 +275,9 @@ module('Integration | Component | rapport-export', function (hooks) {
   });
 
   test('excel is a zip file named after the page, the organisation and the day', async function (assert) {
-    await render(hbs`<RapportExport @organizationId="gent" @page="sites" />`);
+    await render(
+      hbs`<AuDropdown @title="Acties" data-test-menu><RapportExport @organizationId="gent" @page="sites" /></AuDropdown>`,
+    );
 
     const { name, blob } = await this.download('xlsx');
     const bytes = new Uint8Array(await blob.arrayBuffer());
@@ -283,37 +286,45 @@ module('Integration | Component | rapport-export', function (hooks) {
     assert.deepEqual([...bytes.slice(0, 2)], [0x50, 0x4b], 'a zip file');
   });
 
-  test('it shows that the report is being made', async function (assert) {
+  test('a toast shows that the report is being made, also after the menu has closed', async function (assert) {
+    const toaster = this.owner.lookup('service:toaster');
     let answer;
     this.request.callsFake(() => new Promise((resolve) => (answer = resolve)));
-    await render(hbs`<RapportExport @organizationId="gent" @page="sites" />`);
+    await render(
+      hbs`<AuDropdown @title="Acties" data-test-menu><RapportExport @organizationId="gent" @page="sites" /></AuDropdown>`,
+    );
 
-    await click('[data-test-export-menu] button');
-    click('[data-test-download-csv]');
-    await waitFor('[data-test-export-loading]');
-    assert.dom('[data-test-export-menu]').doesNotExist();
+    await click('[data-test-menu] button');
+    await click('[data-test-download-csv]');
+    assert.dom('[data-test-download-csv]').doesNotExist('the menu has closed');
+    assert.deepEqual(
+      toaster.toasts.map((toast) => toast.title),
+      ['Rapport wordt gemaakt'],
+    );
 
     answer({ content: GENT });
-    await waitFor('[data-test-export-menu]');
-    assert.strictEqual(this.files.length, 1);
+    await waitUntil(() => this.files.length === 1);
+    assert.strictEqual(toaster.toasts.length, 0);
   });
 
-  test('a failed download says so and can be tried again', async function (assert) {
+  test('a failed download says so in a toast and can be tried again', async function (assert) {
+    const toaster = this.owner.lookup('service:toaster');
     sinon.stub(console, 'error');
     this.request.onFirstCall().rejects(new Error('no connection'));
-    await render(hbs`<RapportExport @organizationId="gent" @page="sites" />`);
+    await render(
+      hbs`<AuDropdown @title="Acties" data-test-menu><RapportExport @organizationId="gent" @page="sites" /></AuDropdown>`,
+    );
 
-    await click('[data-test-export-menu] button');
+    await click('[data-test-menu] button');
     await click('[data-test-download-csv]');
-    assert
-      .dom('[data-test-export-error]')
-      .hasText(
-        'Het rapport kon niet gemaakt worden. Probeer het later opnieuw.',
-      );
+    await waitUntil(() => toaster.toasts.length === 1);
+    assert.deepEqual(
+      toaster.toasts.map((toast) => [toast.options.type, toast.title]),
+      [['error', 'Het rapport kon niet gemaakt worden']],
+    );
     assert.strictEqual(this.files.length, 0);
 
     await this.download('csv');
-    assert.dom('[data-test-export-error]').doesNotExist();
     assert.strictEqual(this.files.length, 1);
   });
 });
