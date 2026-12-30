@@ -60,6 +60,50 @@ module('Integration | Component | page-last-edited', function (hooks) {
     assert.dom('[data-test-view-last-change]').doesNotExist();
   });
 
+  test('with a menu, the history opens from the "Acties" menu next to the page\'s own items', async function (assert) {
+    await render(hbs`
+      <PageLastEdited
+        @page="core-data"
+        @organization="organization-1"
+        @date="2026-12-09T12:00:00Z"
+        @hasMenu={{true}}
+      >
+        <:default><AuButton data-test-edit>Bewerk</AuButton></:default>
+        <:menu><AuButton data-test-own-item>Download</AuButton></:menu>
+      </PageLastEdited>
+    `);
+
+    assert.dom('[data-test-edit]').exists('the main action stays a button');
+    assert.dom('[data-test-page-actions]').hasText('Acties');
+    assert.dom('[data-test-view-last-change]').doesNotExist();
+    assert.dom('[data-test-page-last-edited]').includesText('09-12-2026');
+
+    await click('[data-test-page-actions] button');
+    assert.dom('[data-test-page-actions] [data-test-own-item]').exists();
+    assert
+      .dom('[data-test-page-actions] [data-test-view-last-change]')
+      .hasText('Bekijk wijzigingen');
+  });
+
+  test('with a menu, a reader gets the menu without the history', async function (assert) {
+    this.owner.lookup('service:current-session').roles = [reader];
+
+    await render(hbs`
+      <PageLastEdited
+        @page="core-data"
+        @organization="organization-1"
+        @hasMenu={{true}}
+      >
+        <:menu><AuButton data-test-own-item>Download</AuButton></:menu>
+      </PageLastEdited>
+    `);
+
+    await click('[data-test-page-actions] button');
+    assert.dom('[data-test-own-item]').exists();
+    assert.dom('[data-test-view-last-change]').doesNotExist();
+    assert.dom('[data-test-page-last-edited]').doesNotExist();
+  });
+
   test('the history controls keep their space while requests load', async function (assert) {
     const { promise, resolve } = Promise.withResolvers();
     this.owner.register(

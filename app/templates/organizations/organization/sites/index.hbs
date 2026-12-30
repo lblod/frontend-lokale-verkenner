@@ -19,14 +19,21 @@
             Nieuw
           </AuLink>
         </:edit>
+      </SecuredArea>
+    {{/if}}
+  </:action>
+  <:menu>
+    <RapportExport @organizationId={{@model.organization.id}} @page="sites" />
+    {{#if (editable-contact-data @model.organization)}}
+      <SecuredArea>
         <:readOnly>
-          <ReportWrongData />
+          <ReportWrongData @menuItem={{true}} />
         </:readOnly>
       </SecuredArea>
     {{else}}
-      <ReportWrongData />
+      <ReportWrongData @menuItem={{true}} />
     {{/if}}
-  </:action>
+  </:menu>
 </PageHeader>
 
 <AuDataTable @content={{this.sites}} @noDataMessage="Geen vestigingen" as |t|>

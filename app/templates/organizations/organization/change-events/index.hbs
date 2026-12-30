@@ -11,11 +11,19 @@
       <:edit>
         <Button::New @route="organizations.organization.change-events.new" />
       </:edit>
-      <:readOnly>
-        <ReportWrongData />
-      </:readOnly>
     </SecuredArea>
   </:action>
+  <:menu>
+    <RapportExport
+      @organizationId={{@model.organization.id}}
+      @page="change-events"
+    />
+    <SecuredArea>
+      <:readOnly>
+        <ReportWrongData @menuItem={{true}} />
+      </:readOnly>
+    </SecuredArea>
+  </:menu>
 </PageHeader>
 
 {{#if @model.pendingRequests.length}}

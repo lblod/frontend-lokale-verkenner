@@ -1,6 +1,6 @@
 import { module, test } from 'qunit';
 import sinon from 'sinon';
-import { currentURL, visit } from '@ember/test-helpers';
+import { click, currentURL, visit } from '@ember/test-helpers';
 import config from 'frontend-lokale-verkenner/config/environment';
 import { authenticateSession } from 'ember-simple-auth/test-support';
 import { setupApplicationTest } from 'frontend-lokale-verkenner/tests/helpers';
@@ -115,6 +115,25 @@ module('Acceptance | module menu', function (hooks) {
 
     assert.strictEqual(currentURL(), '/organisaties');
     assert.dom('[data-test-loket-link]').hasAttribute('href', loketUrl);
+  });
+
+  test('the switch-login route sends an authenticated visitor to the index', async function (assert) {
+    await visit('/switch-login');
+
+    assert.strictEqual(currentURL(), '/organisaties');
+  });
+
+  test('the account menu offers switching organisations next to logging out', async function (assert) {
+    await visit('/organisaties');
+
+    await click('[data-test-dropdown-button]');
+
+    assert
+      .dom('[role="menu"] a[href="/authorization/switch"]')
+      .hasText('Wissel van organisatie');
+    assert
+      .dom('[role="menu"] a[href="/authorization/logout"]')
+      .hasText('Afmelden');
   });
 
   test("a gemeente's organization page offers no Bestuursorganen or Leidinggevenden link", async function (assert) {

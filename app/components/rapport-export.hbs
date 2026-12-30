@@ -1,0 +1,14 @@
+<AuButton
+  @skin="link"
+  @icon="download"
+  role="menuitem"
+  {{on "click" (fn this.download "xlsx")}}
+  data-test-download-xlsx
+>Download Excel (.xlsx)</AuButton>
+<AuButton
+  @skin="link"
+  @icon="download"
+  role="menuitem"
+  {{on "click" (fn this.download "csv")}}
+  data-test-download-csv
+>Download CSV (.csv)</AuButton>

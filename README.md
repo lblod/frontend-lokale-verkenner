@@ -278,6 +278,17 @@ the login page first. With `EMBER_LOKET_URL` set on the frontend container
 from it) the navigation bar starts with a "← Loket" link; without it no link
 is shown.
 
+### Switching organisations
+
+The account menu in the header offers "Wissel van organisatie"
+(`/authorization/switch`) next to "Afmelden". A mock-login session goes back
+to `/mock-login`; an ACM/IDM session is invalidated and sent to ACM/IDM with
+`switch=true` and `post_logout_redirect_uri` set to `switchRedirectUrl`
+(`{{OAUTH_SWITCH_URL}}` in the config, filled from `EMBER_OAUTH_SWITCH_URL`
+on the frontend container). Set that variable to
+`https://<host>/switch-login`: ACM/IDM returns there after the switch logout,
+and the `switch-login` route starts the login again.
+
 ### The `change-requests` service
 
 `app/services/change-requests.js`:

@@ -17,7 +17,6 @@
       </:subtitle>
       <:action>
         {{#unless @model.organization.isRepresentativeBody}}
-          <ReportWrongData />
           <SecuredArea>
             <:edit>
               <div class="au-u-text-right">
@@ -34,6 +33,15 @@
           </SecuredArea>
         {{/unless}}
       </:action>
+      <:menu>
+        <RapportExport
+          @organizationId={{@model.organization.id}}
+          @page="core-data"
+        />
+        {{#unless @model.organization.isRepresentativeBody}}
+          <ReportWrongData @menuItem={{true}} />
+        {{/unless}}
+      </:menu>
     </PageHeader>
 
     <DataCard>
